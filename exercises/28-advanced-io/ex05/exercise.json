@@ -1,0 +1,20 @@
+{
+  "id": "28-advanced-io/ex05",
+  "num": 5,
+  "title": "Compare sorted files via process substitution",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `sorted-same.sh FILE1 FILE2` that compares the unique lines of FILE1 and FILE2 after sorting them in the C locale, using process substitution with `diff`. If the sorted unique contents are identical print `same` and exit 0; otherwise print `different` and exit 1. Missing/unreadable FILE1 or FILE2 prints `sorted-same.sh: cannot read: <FILE>` on stderr (the first unreadable one) and exits 1 with no stdout. Wrong argument count prints `usage: sorted-same.sh FILE1 FILE2` on stderr and exits 2. Ignore duplicate lines within a file; line order does not matter.",
+  "requirements": [
+    "Files differing only in line order or duplicate lines are reported as same.",
+    "Files with different unique sets print different and exit 1.",
+    "Missing file prints the read message and exits 1; usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 2` and both files exist and are readable before comparing.",
+    "Use `if diff -q <(LC_ALL=C sort -u -- \"$1\") <(LC_ALL=C sort -u -- \"$2\") >/dev/null; then` to choose the branch.",
+    "Print same/different and `exit 0` or `exit 1`; load both file variables before using `--` inside process substitution."
+  ],
+  "solution_explanation": "Process substitution gives diff two temporary readable paths without creating named temp files. Sorting with `-u` in the C locale normalizes order and duplicates, and diff's status cleanly selects the reported result and exit code."
+}

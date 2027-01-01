@@ -1,0 +1,20 @@
+{
+  "id": "26-functions/ex05",
+  "num": 5,
+  "title": "Recursive GCD",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `gcd.sh A B` that prints `gcd=<value>` where value is the greatest common divisor of non-negative integers A and B (digits only, leading zeros allowed). Use a recursive function `gcd` that calls itself. gcd(0,0) is 0, gcd(n,0) is n and gcd(0,n) is n. Negative values, non-digits, or wrong argument count print `usage: gcd.sh A B` on stderr and exit 2 with no stdout.",
+  "requirements": [
+    "Recursive Euclidean algorithm returns the correct GCD for any non-negative pair.",
+    "Leading zeros are decimal; zero cases follow the definitions.",
+    "Negative, non-numeric or wrong argument count exits 2 with usage."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate with `^[0-9]+$` and convert with `10#`.",
+    "Define `gcd() { local a=$1 b=$2; if [ \"$b\" -eq 0 ]; then printf '%s' \"$a\"; else gcd \"$b\" $((a % b)); fi; }`.",
+    "Capture `result=$(gcd \"$a\" \"$b\")` and print `gcd=$result`."
+  ],
+  "solution_explanation": "Using printf without a newline inside gcd makes the recursive result a clean single value for command substitution; the base case when b is 0 returns a, which also handles both arguments zero."
+}

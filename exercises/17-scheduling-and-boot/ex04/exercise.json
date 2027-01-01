@@ -1,0 +1,21 @@
+{
+  "id": "17-scheduling-and-boot/ex04",
+  "num": 4,
+  "title": "Mock systemd unit parser",
+  "difficulty": "Hard",
+  "minutes": 15,
+  "prompt": "Before systemd runs a unit it has to read it. In this exercise you write a small **unit parser** that extracts the three key directives from a `.service` file whose path is passed as `$1`.\n\nRead the file section by section (`[Unit]`, `[Service]`, `[Install]`, …) and collect:\n\n- `Description` from the **`[Unit]`** section only,\n- `ExecStart` from the **`[Service]`** section only,\n- `WantedBy` from the **`[Install]`** section only.\n\nAlways print exactly three lines, in this order, using lowercase output keys:\n\n```text\ndescription=<value>\nexec_start=<value>\nwanted_by=<value>\n```\n\nIf a value is missing print nothing after `=`. Exit with status **0** only when all three values were found (non-empty); otherwise exit with status **1** (after printing the three lines).\n\nExample: this unit\n\n```ini\n[Unit]\nDescription=Nightly backup\n\n[Service]\nType=oneshot\nExecStart=/usr/local/bin/backup.sh\n\n[Install]\nWantedBy=multi-user.target\n```\n\nproduces:\n\n```text\ndescription=Nightly backup\nexec_start=/usr/local/bin/backup.sh\nwanted_by=multi-user.target\n```\n\nRules: ignore blank lines and comment lines starting with `#` or `;`. Trim spaces around values. A line without `=` is ignored. A directive that appears in the wrong section (for example `ExecStart=` inside `[Unit]`) must be ignored.",
+  "requirements": [
+    "Read the unit file path from `$1` and track the current `[Section]` while reading.",
+    "Print exactly `description=`, `exec_start=` and `wanted_by=` lines, in that order, with values from the correct sections only.",
+    "Ignore blank lines, comments (`#`, `;`), lines without `=`, and directives placed in the wrong section.",
+    "Exit 0 when all three values are non-empty; exit 1 otherwise (still printing all three lines)."
+  ],
+  "fixtures": [],
+  "hints": [
+    "In `awk`, keep a `section` variable. When a line matches `/^[ \\t]*\\[/`, strip the leading `[` and everything from `]` onward with `sub`, then `next`.",
+    "For `key=value` lines use `eq = index($0, \"=\")`; `key = substr($0, 1, eq - 1)` and `val = substr($0, eq + 1)`. Trim both with two `gsub` calls (`/^[ \\t]+/` and `/[ \\t]+$/`).",
+    "Store `desc`, `exec` and `wanted` in variables when `section` and `key` both match. Print them in an `END` block, and finish that block with `if (desc == \"\" || exec == \"\" || wanted == \"\") exit 1`."
+  ],
+  "solution_explanation": "The `awk` program keeps the current section, splits each `key=value` line at the first `=`, trims whitespace, and stores only the three directives when they appear in their proper section. The `END` block prints the three summary lines and sets the exit status. The checker runs the parser on a complete unit, on a unit missing `ExecStart` (with a decoy `ExecStart` in `[Unit]`) where it must exit 1, and on a unit with an extra section and a value containing spaces."
+}

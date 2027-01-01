@@ -1,0 +1,46 @@
+{
+  "id": "16-path-environment-and-packages",
+  "num": 16,
+  "part": "A",
+  "title": "PATH, Environment and Packages",
+  "tagline": "How commands are found, how variables reach child processes, what startup files do, and how packages install into PATH.",
+  "level": "Beginner",
+  "minutes": 45,
+  "prerequisites": [
+    "01-unix-shell-and-help",
+    "05-permissions-and-users"
+  ],
+  "objectives": [
+    "Explain PATH lookup order and inspect names with type, command -v and hash.",
+    "Distinguish shell variables from exported environment variables and control inheritance.",
+    "Describe Bash startup files, aliases, functions and source versus child execution.",
+    "Customize PS1 and inspect shell options with $- and set -o.",
+    "Explain package manager families and keep PATH clean, ordered and duplicate-free."
+  ],
+  "sections": [
+    {
+      "file": "01-how-commands-are-found.md",
+      "title": "How the Shell Finds a Command"
+    },
+    {
+      "file": "02-environment-variables.md",
+      "title": "Shell Variables, Environment and export"
+    },
+    {
+      "file": "03-startup-files-and-functions.md",
+      "title": "Startup Files, Aliases, Functions and source"
+    },
+    {
+      "file": "04-prompts-and-shell-state.md",
+      "title": "Prompts and Shell Options"
+    },
+    {
+      "file": "05-packages-and-path-hygiene.md",
+      "title": "Packages, Package Managers and PATH Hygiene"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "15-system-info-and-disks/ex02",
+  "num": 2,
+  "title": "Filesystem capacity alerts",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `disk-alert.sh THRESHOLD` that reads `df -Pk`-style lines from stdin (first line header; data columns: filesystem, 1024-blocks, used, available, capacity%, mounted-on). For each row whose numeric capacity (with `%` removed) is greater than or equal to THRESHOLD, print `ALERT <mounted-on> <capacity>%`. End with `checked=<rows> alerts=<alerts>`. THRESHOLD must be an integer 0–100; otherwise print `usage: disk-alert.sh THRESHOLD` on stderr and exit 2.",
+  "requirements": [
+    "Rows at or above the threshold print an ALERT line in input order, followed by the summary.",
+    "Rows below the threshold count as checked but not alerted.",
+    "Header-only/empty input prints `checked=0 alerts=0`; bad threshold exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate threshold digits and 0–100 before reading.",
+    "In awk, skip line 1, strip `%` from field 5, compare numerically `+ 0 >= limit`.",
+    "Increment checked for every data row and alerts only on match; print totals in END."
+  ],
+  "solution_explanation": "awk processes each data row, counts checked, and compares numeric capacity after deleting `%`. The `END` block always prints the summary, including for empty input."
+}

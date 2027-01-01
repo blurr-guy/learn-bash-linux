@@ -1,0 +1,120 @@
+{
+  "module": "38-c-processes-and-signals",
+  "title": "C Processes and Signals — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "fork return",
+      "prompt": "What does `fork()` return in the newly created child process?",
+      "options": [
+        "The child's PID",
+        "0",
+        "-1",
+        "The parent's PID"
+      ],
+      "answer": 1,
+      "explanation": "`fork` returns 0 in the child, the child PID in the parent and -1 on error."
+    },
+    {
+      "id": "q02",
+      "type": "fill",
+      "topic": "pid call",
+      "prompt": "Which C function returns the process ID of the calling process?",
+      "accept": [
+        "getpid",
+        "getpid()"
+      ],
+      "explanation": "`getpid()` returns the caller's PID; `getppid()` returns the parent's PID."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "exec return",
+      "prompt": "If `execvp` succeeds, it never returns to the calling code.",
+      "answer": true,
+      "explanation": "A successful exec replaces the process image, so the old program's stack and code are gone."
+    },
+    {
+      "id": "q04",
+      "type": "output",
+      "topic": "status macro",
+      "prompt": "Given `int status` from `waitpid`, which macro extracts the exit code after `WIFEXITED(status)` is true? Use the name only.",
+      "accept": [
+        "WEXITSTATUS"
+      ],
+      "explanation": "`WEXITSTATUS(status)` yields the child's exit code (0–255)."
+    },
+    {
+      "id": "q05",
+      "type": "mcq",
+      "topic": "signal type",
+      "prompt": "Which declaration is appropriate for a flag modified by a signal handler and read in the main loop?",
+      "options": [
+        "`int flag;`",
+        "`static volatile sig_atomic_t flag;`",
+        "`char *flag;`",
+        "`double flag;`"
+      ],
+      "answer": 1,
+      "explanation": "Signal-shared flags must be `volatile sig_atomic_t` so accesses are not optimized away and are atomic with respect to signals."
+    },
+    {
+      "id": "q06",
+      "type": "fill",
+      "topic": "pipe ends",
+      "prompt": "What does `read` return on a pipe after all write ends have been closed?",
+      "accept": [
+        "0"
+      ],
+      "explanation": "Zero bytes read signals end-of-file once no writers remain."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "safe handler actions",
+      "prompt": "Which actions are safe or appropriate inside a signal handler? Select all that apply.",
+      "options": [
+        "Set a `volatile sig_atomic_t` flag and return",
+        "Call `write` with a prebuilt message",
+        "Call `_exit(status)`",
+        "Call `printf` with a formatted message"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Flags, `write` and `_exit` are async-signal-safe; `printf` is not safe inside a handler."
+    },
+    {
+      "id": "q08",
+      "type": "mcq",
+      "topic": "zombie",
+      "prompt": "What is a zombie process?",
+      "options": [
+        "A process that is blocked on a pipe read",
+        "An exited child whose exit status has not been collected by its parent",
+        "A process with PID 0",
+        "A process killed by SIGKILL"
+      ],
+      "answer": 1,
+      "explanation": "Until the parent calls wait/waitpid, the kernel keeps the exited child's entry in the process table."
+    },
+    {
+      "id": "q09",
+      "type": "order",
+      "topic": "pipe between parent and child",
+      "prompt": "Put the steps for sending data from a child to a parent through a pipe in order.",
+      "items": [
+        "Call pipe(fds) to create the read and write ends",
+        "Call fork() to create the child process",
+        "Child closes fds[0] and writes bytes to fds[1]",
+        "Child closes fds[1] and exits",
+        "Parent closes fds[1] and reads from fds[0] until EOF",
+        "Parent calls waitpid to reap the child"
+      ],
+      "explanation": "Both processes must close the ends they do not use; closing the last write end lets the parent's read return 0 at EOF before it reaps the child."
+    }
+  ]
+}

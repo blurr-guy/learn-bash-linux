@@ -1,0 +1,45 @@
+{
+  "id": "02-filesystem-and-paths",
+  "num": 2,
+  "part": "A",
+  "title": "The Filesystem and Paths",
+  "tagline": "One tree, one root, one route to every file: learn where UNIX keeps things and how to say exactly which file you mean.",
+  "level": "Beginner",
+  "minutes": 40,
+  "objectives": [
+    "Describe the single-rooted filesystem tree and the purpose of the main FHS directories.",
+    "Distinguish absolute from relative paths and build either form with ., .., ~ and /.",
+    "Navigate confidently with pwd and cd, including cd with no argument and cd -.",
+    "Choose ls options such as -l, -a, -h, -R, -t, -r, -S, -d, -1 and -F to answer a specific question.",
+    "Read tree-style output and explain why /bin is usually a symbolic link to /usr/bin."
+  ],
+  "prerequisites": [
+    "01-unix-shell-and-help"
+  ],
+  "sections": [
+    {
+      "file": "01-the-filesystem-is-a-tree.md",
+      "title": "One Tree, One Root: The Shape of the Filesystem"
+    },
+    {
+      "file": "02-the-standard-directory-layout.md",
+      "title": "The Standard Directory Layout (FHS)"
+    },
+    {
+      "file": "03-absolute-relative-and-cd.md",
+      "title": "Absolute and Relative Paths, and Moving with cd"
+    },
+    {
+      "file": "04-reading-a-listing.md",
+      "title": "Reading a Listing: ls and Its Flags"
+    },
+    {
+      "file": "05-mapping-a-tree.md",
+      "title": "Mapping a Tree: tree, Recursion, and Links"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

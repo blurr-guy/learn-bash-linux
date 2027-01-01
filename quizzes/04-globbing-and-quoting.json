@@ -1,0 +1,139 @@
+{
+  "module": "04-globbing-and-quoting",
+  "title": "Globbing and Quoting — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "Wildcards",
+      "prompt": "In a directory containing `a.txt`, `ab.txt`, `b.txt` and `c.log`, what does `printf '%s\\n' ?.txt` print?",
+      "options": [
+        "a.txt, ab.txt, b.txt",
+        "a.txt, b.txt",
+        "a.txt only",
+        "c.log"
+      ],
+      "answer": 1,
+      "explanation": "`?` matches exactly one character before `.txt`, so five-character names `a.txt` and `b.txt` match; `ab.txt` has two characters before the dot."
+    },
+    {
+      "id": "q02",
+      "type": "mcq",
+      "topic": "Character classes",
+      "prompt": "What does `[!0-9]` match in a glob?",
+      "options": [
+        "A digit from 0 to 9",
+        "Any one character that is not a digit",
+        "A literal exclamation mark then a digit",
+        "Zero or more digits"
+      ],
+      "answer": 1,
+      "explanation": "A leading `!` or `^` inside brackets negates the set, so it matches exactly one character outside `0-9`."
+    },
+    {
+      "id": "q03",
+      "type": "output",
+      "topic": "Brace expansion",
+      "prompt": "What does `printf '%s\\n' {a,b}{1,2}` print on one line (space-separated)?",
+      "accept": [
+        "a1 a2 b1 b2",
+        "a1 a2 b1 b2\n"
+      ],
+      "explanation": "Two lists multiply: the rightmost brace varies fastest, giving a1, a2, b1, b2."
+    },
+    {
+      "id": "q04",
+      "type": "mcq",
+      "topic": "Quoting",
+      "prompt": "Which command prints the literal text `hello $USER`?",
+      "options": [
+        "echo \"hello $USER\"",
+        "echo 'hello $USER'",
+        "echo hello $USER",
+        "echo hello \\$USER-only"
+      ],
+      "answer": 1,
+      "explanation": "Single quotes disable variable expansion, so `$USER` is printed literally. Double quotes would expand it; backslash-dollar outside quotes also works if written as `echo hello \\$USER`."
+    },
+    {
+      "id": "q05",
+      "type": "truefalse",
+      "topic": "Quoting",
+      "prompt": "Double quotes still allow `$variable` and `$(command)` expansion, but prevent word splitting and globbing.",
+      "answer": true,
+      "explanation": "That is exactly the split: double quotes allow parameter, command and arithmetic expansion while suppressing splitting and pathname expansion."
+    },
+    {
+      "id": "q06",
+      "type": "multi",
+      "topic": "Safe expansion",
+      "prompt": "Which forms preserve a variable's value as one word with spaces intact and no glob expansion? Select all that apply.",
+      "options": [
+        "\"$f\"",
+        "$f",
+        "'$f'",
+        "\"${f}\""
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explanation": "Quoting the expansion (`\"$f\"` or `\"${f}\"`) keeps it as one word. Unquoted `$f` splits and globs; `'$f'` is the literal characters dollar-f, not the value."
+    },
+    {
+      "id": "q07",
+      "type": "mcq",
+      "topic": "Braces vs globs",
+      "prompt": "What is the key difference between `file{1,2}.txt` and `file[12].txt`?",
+      "options": [
+        "They are identical in every context",
+        "Braces generate `file1.txt file2.txt` unconditionally; `[12]` matches existing filenames with one of those characters",
+        "Braces only work with numbers",
+        "Brackets run before variable expansion"
+      ],
+      "answer": 1,
+      "explanation": "Brace expansion is purely textual and runs early regardless of what exists. Bracket globbing is pathname expansion that runs later and matches only existing names."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "Expansion order",
+      "prompt": "Put the Bash expansion steps in the order they happen for a simple command.",
+      "items": [
+        "Brace expansion and tilde expansion",
+        "Parameter, command and arithmetic expansion",
+        "Word splitting on IFS",
+        "Pathname expansion (globbing)",
+        "Quote removal"
+      ],
+      "explanation": "Braces and tilde come first; parameter/command/arithmetic expansions follow; then unquoted results are split and globbed; finally quotes are removed."
+    },
+    {
+      "id": "q09",
+      "type": "fill",
+      "topic": "Unmatched globs",
+      "prompt": "With default Bash settings, what word does `printf '%s\\n' *.nope` print if no `.nope` file exists?",
+      "accept": [
+        "*.nope",
+        "the pattern itself",
+        "itself",
+        "literal *.nope"
+      ],
+      "explanation": "Unmatched patterns are left unchanged on the command line unless `nullglob` or `failglob` is set."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Hostile names",
+      "prompt": "Which command safely removes a file named `-rf` in the current directory?",
+      "options": [
+        "rm -rf",
+        "rm -f ./-rf",
+        "rm ./-rf and rm -- -rf both work",
+        "rm '-rf' only"
+      ],
+      "answer": 2,
+      "explanation": "`./-rf` is not option-like because it starts with `.`, and `--` ends option parsing so `-rf` is treated as an operand. Both forms work; quoting alone does not stop option parsing."
+    }
+  ]
+}

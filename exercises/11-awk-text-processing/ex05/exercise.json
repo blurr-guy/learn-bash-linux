@@ -1,0 +1,21 @@
+{
+  "id": "11-awk-text-processing/ex05",
+  "num": 5,
+  "title": "Data-quality audit of employees.csv",
+  "difficulty": "Hard",
+  "minutes": 12,
+  "prompt": "`employees.csv` is deliberately messy: it has a header, some rows with quoted commas such as `2,\"Doe, Jane\",Marketing,58000,2020-11-03`, spaces around a name, and a blank line. A plain `awk -F,` would read the quoted rows with **six** fields and a shifted salary column.\n\nBefore reporting payroll, audit the file. Treat the first line as the header, then examine every remaining line (`rows`). A data line is **valid** when it has exactly 5 fields and field 4 is entirely digits; otherwise it is **malformed** (this includes blank lines). Sum field 4 of valid lines only.\n\nPrint exactly five lines:\n\n```text\nrows 16\nvalid 12\nmalformed 4\npayroll 715000\naverage 59583.33\n```\n\n`rows` counts the lines after the header (including the blank one), `average` is `payroll / valid` printed with `%.2f`.",
+  "requirements": [
+    "Skip only the header (`NR > 1`) and count every remaining line, including the blank line, in `rows`.",
+    "Use `NF == 5` and a digit test such as `$4 ~ /^[0-9]+$/` to decide validity; do not hard-code the counts or the payroll.",
+    "Print `rows`, `valid`, `malformed`, `payroll` (integer) and `average` (`%.2f`) in that order.",
+    "Print exactly five lines, exit 0 and write nothing to standard error."
+  ],
+  "fixtures": ["employees.csv"],
+  "hints": [
+    "With `-F,`, the header is `NR == 1` and `NF` is the number of fields awk actually sees after splitting on every comma. For the quoted rows `NF` is 6, and for the blank line `NF` is 0.",
+    "Structure the rule as `NR > 1 { rows++; if (NF == 5 && $4 ~ /^[0-9]+$/) { valid++; pay += $4 } else { mal++ } }` and print everything in `END`.",
+    "There are 16 lines after the header: 15 employees and one blank line. Three employees have quoted commas, so 12 are valid and 4 are malformed; add `$4` only inside the valid branch."
+  ],
+  "solution_explanation": "For each line after the header, `rows` is incremented. Only lines with exactly five fields and an all-digits `$4` contribute to `valid` and `pay`; everything else — the three rows whose quoted commas push `NF` to 6 and the blank line — increments `mal`. In END, `pay / valid` is 715000 / 12 = 59583.333… printed as 59583.33. The checker compares stdout with expected/11-awk-text-processing/ex05.out."
+}

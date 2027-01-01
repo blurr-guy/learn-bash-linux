@@ -1,0 +1,20 @@
+{
+  "id": "12-perl-for-text/ex06",
+  "num": 6,
+  "title": "Join names and scores",
+  "difficulty": "Challenge",
+  "minutes": 16,
+  "prompt": "Write a script that joins two files by numeric id and prints a score report.\n\nUsage: `join-scores.sh NAMES SCORES`\n\n- `NAMES` has lines `id name` (id is a positive integer, name has no spaces).\n- `SCORES` has zero or more lines `id score` (score is an integer). Ids in SCORES that are not in NAMES are ignored. Repeated ids in SCORES are summed.\n- Print one line per id found in NAMES, ordered by id ascending numerically: `<name> <total>`. An id with no scores gets total `0`.\n- Wrong argument count: print `usage: join-scores.sh NAMES SCORES` on stderr and exit 2.\n- Either argument not a regular file: print `join-scores.sh: not a file: <path>` on stderr and exit 1.\n- Exit 0 on success; write nothing to stderr.",
+  "requirements": [
+    "Every name from NAMES appears exactly once, in ascending numeric id order, with its summed score (or 0).",
+    "Unknown ids in SCORES are ignored; duplicate ids in SCORES are added together.",
+    "Bad usage exits 2 and a missing input file exits 1, each with the specified stderr message."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate the two arguments and both files in Bash before starting Perl.",
+    "Pass both paths to `perl -e '...' \"$1\" \"$2\"` and read them from `@ARGV`: load names into a hash with totals initialised to 0, then add scores for ids that exist in the names hash.",
+    "Sort ids with `sort { $a <=> $b } keys %name` so numeric order puts 2 before 10."
+  ],
+  "solution_explanation": "The first pass builds `%name` and initialises `%total` to zero, so only known ids survive later. The second pass accumulates scores guarded by `exists`. Sorting keys numerically and printing inside the loop produces the report; Bash checks arguments first so error cases never reach Perl."
+}

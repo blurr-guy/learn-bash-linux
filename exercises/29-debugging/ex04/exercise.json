@@ -1,0 +1,20 @@
+{
+  "id": "29-debugging/ex04",
+  "num": 4,
+  "title": "Recursive syntax scan",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `syntax-scan.sh DIR` that recursively finds all regular files under DIR whose names end in `.sh`, sorted by path in C byte order (`LC_ALL=C`), and checks each with `bash -n` (suppressing diagnostics). Print one line per file in that order: `ok <path>` or `fail <path>`, where `<path>` is the path as produced by `find` starting with DIR as given. Then print `ok=<count> fail=<count>` and exit 0 when fail is 0, otherwise exit 1. If DIR is missing or not a directory print `syntax-scan.sh: not a directory: <DIR>` on stderr and exit 1 with no stdout. Wrong argument count prints `usage: syntax-scan.sh DIR` on stderr and exits 2. Handle spaces, tabs and newlines in file names robustly, ignore non-regular files (such as directories named `x.sh`), and print `ok=0 fail=0` for a directory with no matches.",
+  "requirements": [
+    "Nested `.sh` files are found and printed in C-sorted path order with exact paths; other extensions and directories named `.sh` are ignored.",
+    "Spaces in paths work; the summary report appears after all file lines and exit status reflects failures.",
+    "Empty directories print only `ok=0 fail=0`; missing DIR exits 1 with the exact message; wrong usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and `[ -d \"$1\" ]` before scanning.",
+    "Use `while IFS= read -r -d '' f; do ...; done < <(find \"$dir\" -type f -name '*.sh' -print0 | LC_ALL=C sort -z)`.",
+    "In the loop, `if bash -n \"$f\" 2>/dev/null; then ... else ... fi` updates two counters; after the loop print the summary and finish with `[ \"$bad\" -eq 0 ]`."
+  ],
+  "solution_explanation": "`find -print0` emits NUL-terminated paths and `read -r -d ''` consumes them safely, while process substitution keeps counters in the current shell. Adding a trailing `;` on the final test makes the exit status reflect failures without an explicit `exit`."
+}

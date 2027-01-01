@@ -1,0 +1,20 @@
+{
+  "id": "37-c-libraries-and-gdb/ex01",
+  "num": 1,
+  "title": "Static library builder",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `build-static.sh DIR N` that creates a small static-library project in DIR and runs it. Validate N as a decimal integer from 0 to 10000 (leading zeros allowed) and print the result using the canonical value. If DIR exists as a non-directory or cannot be created print `build-static.sh: cannot create: <DIR>` on stderr and exit 1 with no stdout. Write `DIR/include/calc.h` declaring `int square(int n);`, `DIR/calc.c` defining it, `DIR/main.c` printing `square=<square(N)>`, compile `calc.c` to an object, archive it with `ar rcs DIR/lib/libcalc.a`, compile `main.c`, link `DIR/app` using `-L DIR/lib -lcalc` (library after object files), run it, and leave the project files and archive in DIR. Use `gcc -std=c11 -Wall -Wextra -Werror`. Wrong argument count, empty DIR or invalid N prints `usage: build-static.sh DIR N` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "N=7 prints `square=49`; N=0 prints `square=0`; leading zeros such as 012 are accepted and produce square=144.",
+    "The header, source files, archive, object and executable exist in DIR; the archive contains `calc.o`.",
+    "Invalid N (non-numeric or above 10000), missing arguments and empty arguments print usage with exit 2; a plain file as DIR prints cannot-create with exit 1 and empty stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 2`, non-empty DIR and `^0*([0-9]{1,5})$`; convert `n=$((10#${BASH_REMATCH[1]}))` and require `n <= 10000`. Check DIR is not an existing non-directory and `mkdir -p` it.",
+    "Create `$dir/include` and `$dir/lib` directories with `mkdir -p`. Write `calc.h`, `calc.c` and `main.c` with quoted here-documents; use an unquoted here-document or `-D` macro to embed canonical n in `main.c` if you want, or print with `%d` from a constant.",
+    "Compile `calc.c` with `-I\"$dir/include\" -c` to an object in `$dir/build/calc.o`, run `ar rcs \"$dir/lib/libcalc.a\" \"$dir/build/calc.o\"`, compile and link `main.o` with `\"$dir/lib/libcalc.a\"` (or `-L\"$dir/lib\" -lcalc`) into `$dir/app`, then run `\"$dir/app\"`."
+  ],
+  "solution_explanation": "Separating the library object, archive and program object shows the static archive workflow directly. Passing the archive or `-L`/`-l` after `main.o` respects the linker's left-to-right symbol resolution. Keeping include and lib subdirectories mirrors a conventional project layout and lets the header be found with `-I`."
+}

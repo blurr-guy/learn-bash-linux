@@ -1,0 +1,46 @@
+{
+  "id": "33-security-and-sysadmin-scripts",
+  "num": 33,
+  "part": "B",
+  "title": "Security and Sysadmin Scripts",
+  "tagline": "Parse auth logs, verify SHA-256 manifests, audit permissions with find/stat and handle secrets and untrusted input defensively.",
+  "level": "Advanced",
+  "minutes": 60,
+  "prerequisites": [
+    "18-networking-tools",
+    "30-script-safety-and-style"
+  ],
+  "objectives": [
+    "Treat arguments, log lines and file names as untrusted; validate and avoid eval.",
+    "Summarise failed and accepted authentication attempts by client address.",
+    "Generate and verify SHA-256 manifests, distinguishing mismatch from missing files.",
+    "Audit world-writable, setuid and setgid regular files read-only with find/stat.",
+    "Keep secrets and temporary state private and clean."
+  ],
+  "sections": [
+    {
+      "file": "01-threat-model.md",
+      "title": "Threat Model for Local Scripts"
+    },
+    {
+      "file": "02-auth-log-analysis.md",
+      "title": "Analysing Authentication Logs"
+    },
+    {
+      "file": "03-checksum-integrity.md",
+      "title": "Integrity Checks with sha256sum"
+    },
+    {
+      "file": "04-permission-audits.md",
+      "title": "Permission Audits with find and stat"
+    },
+    {
+      "file": "05-secrets-and-safe-temps.md",
+      "title": "Secrets, Redaction and Safe Temporary State"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

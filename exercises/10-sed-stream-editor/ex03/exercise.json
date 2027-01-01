@@ -1,0 +1,20 @@
+{
+  "id": "10-sed-stream-editor/ex03",
+  "num": 3,
+  "title": "Print a regex range",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `range.sh FILE START END` that prints the input lines from the first line matching the basic regular expression START through the next line matching END, inclusive, using sed addresses. Only the first such block is printed. If START never matches, print nothing and exit 0. If START matches but END never follows, print through the last line and exit 0. Wrong argument count prints `usage: range.sh FILE START END` on stderr and exits 2; missing/unreadable FILE prints `range.sh: cannot read: <FILE>` on stderr and exits 1.",
+  "requirements": [
+    "Lines from the first START match through the next END match are printed in order, both matched lines included.",
+    "No output if START never matches; if END never matches, output runs to end of file.",
+    "Bad usage exits 2; an unreadable file exits 1."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 3` and readability of `$1` first.",
+    "Pass the addresses with `sed -n \"/$2/,/$3/p\" -- \"$1\"`.",
+    "Quote the sed script carefully; basic regular expressions work here, so plain words like BEGIN and END are fine."
+  ],
+  "solution_explanation": "The sed range address `/START/,/END/` begins printing at the first START match and keeps printing until an END match is seen. With `-n`, other lines never print; if START has no match, sed prints nothing."
+}

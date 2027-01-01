@@ -1,0 +1,20 @@
+{
+  "id": "27-exit-codes-and-traps/ex02",
+  "num": 2,
+  "title": "Report pipeline stage statuses",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `stage-status.sh CODE1 CODE2 CODE3` that validates each argument as an integer 0–125 (leading zeros allowed). It runs a pipeline of three `bash -c \"exit CODE\"` stages with `pipefail` enabled, captures PIPESTATUS immediately, and prints `pipefail=<status of pipeline>` then `stages=<s1> <s2> <s3>`. The script itself exits 0 after printing the report. Any invalid argument or wrong argument count prints `usage: stage-status.sh CODE1 CODE2 CODE3` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "Three exit codes produce a report naming the pipeline status and all three stage statuses in order.",
+    "With codes 3 0 5, pipefail is 5 and stages line is `stages=3 0 5`.",
+    "With all zeros, pipefail is 0; invalid or missing arguments exit 2 with usage."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate all three codes before running the pipeline.",
+    "Run `set -o pipefail; bash -c \"exit $a\" | bash -c \"exit $b\" | bash -c \"exit $c\"`; immediately `pf=$?; s=(\"${PIPESTATUS[@]}\")`.",
+    "Print with printf and end with exit 0 (disable errexit or use `||`? Since the pipeline can fail, run the report under `set +e` or collect status safely)."
+  ],
+  "solution_explanation": "Strict mode and pipefail would abort on a failing pipeline, so either disable errexit while running the pipeline or guard it with `|| true` carefully—the solution copies PIPESTATUS immediately after the pipeline and derives the pipefail status from it, because any assignment resets `$?` and PIPESTATUS. Validation up front guarantees no partial report on bad arguments."
+}

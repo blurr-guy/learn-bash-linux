@@ -1,0 +1,20 @@
+{
+  "id": "20-variables-and-expansion/ex01",
+  "num": 1,
+  "title": "Swap two values",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `swap.sh A B` that swaps two arguments and prints `first=<original B>` and `second=<original A>` on two lines. Values containing spaces must be preserved. With anything other than exactly two arguments print `usage: swap.sh A B` on stderr and exit 2.",
+  "requirements": [
+    "Output has exactly two lines with the values exchanged.",
+    "Spaces and special characters inside the values are preserved.",
+    "Wrong argument count prints usage on stderr and exits 2 with no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 2` before reading the arguments.",
+    "Save `a=$1 b=$2`, then swap using a temporary variable: `tmp=$a; a=$b; b=$tmp`.",
+    "Print with `printf 'first=%s\\nsecond=%s\\n' \"$a\" \"$b\"`."
+  ],
+  "solution_explanation": "A temporary variable plus quoted assignments swaps the strings without losing spaces or glob characters; printf prints them literally."
+}

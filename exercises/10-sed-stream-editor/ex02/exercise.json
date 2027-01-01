@@ -1,0 +1,20 @@
+{
+  "id": "10-sed-stream-editor/ex02",
+  "num": 2,
+  "title": "Strip comments and trailing spaces",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `clean-lines.sh FILE` that prints FILE with the following sed-style cleaning: on every line remove everything from the first `#` to the end of the line, remove trailing spaces and tabs, and then omit lines that are empty after cleaning. Other lines print unchanged in order. Exit 0 even if nothing is printed. Wrong argument count prints `usage: clean-lines.sh FILE` on stderr and exits 2; a missing or unreadable file prints `clean-lines.sh: cannot read: <FILE>` and exits 1.",
+  "requirements": [
+    "Comments are removed from the first `#`; surrounding text stays, and `#` inside a word also starts a comment.",
+    "Trailing whitespace is removed and blank-after-cleaning lines disappear.",
+    "Exit 0 with no matches; missing file exits 1 with the message; wrong usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$#`, then `[ -f \"$1\" ] && [ -r \"$1\" ]` before running sed.",
+    "Use three `-e` expressions: delete `#.*`, trim trailing `[[:space:]]`, delete `^$`.",
+    "Quote the expressions in single quotes and pass `-- \"$1\"`."
+  ],
+  "solution_explanation": "Each `-e` is applied in order to the pattern space. Stripping comments before trimming means a line that held only a comment becomes empty and is then deleted by `/^$/d`."
+}

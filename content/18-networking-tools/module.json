@@ -1,0 +1,46 @@
+{
+  "id": "18-networking-tools",
+  "num": 18,
+  "part": "A",
+  "title": "Networking Tools and Config Files",
+  "tagline": "Read the files that map names to addresses and ports, then use the classic network tools to test reachability, DNS and HTTP.",
+  "level": "Intermediate",
+  "minutes": 45,
+  "prerequisites": [
+    "15-system-info-and-disks"
+  ],
+  "objectives": [
+    "Explain IP addresses, ports, DNS and HTTP well enough to read a network command.",
+    "Read and edit-follow the configuration files /etc/hosts, /etc/resolv.conf, /etc/services, /etc/protocols and /etc/nsswitch.conf.",
+    "Describe the hostname resolution order and how nsswitch.conf controls it.",
+    "Use ping, dig, host and nslookup to test reachability and DNS records without jumping to conclusions.",
+    "Inspect local sockets and probe ports with ss and nc, and understand their options and exit codes.",
+    "Make HTTP requests with curl, read status codes and headers, and diagnose using ip addr and ip route."
+  ],
+  "sections": [
+    {
+      "file": "01-tcpip-in-one-page.md",
+      "title": "TCP/IP in One Page: Addresses, Ports, DNS and HTTP"
+    },
+    {
+      "file": "02-config-files-under-etc.md",
+      "title": "The Files That Decide Where Names Go"
+    },
+    {
+      "file": "03-ping-dig-and-dns.md",
+      "title": "Testing Reachability and Names: ping, dig, host, nslookup"
+    },
+    {
+      "file": "04-sockets-and-ports.md",
+      "title": "Sockets, Ports, and Who Is Listening"
+    },
+    {
+      "file": "05-curl-and-http.md",
+      "title": "Talking HTTP with curl"
+    },
+    {
+      "file": "06-ip-route-cheatsheet.md",
+      "title": "ip, Routes, and the Cheat Sheet"
+    }
+  ]
+}

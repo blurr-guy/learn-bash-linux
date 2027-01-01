@@ -1,0 +1,23 @@
+{
+  "id": "03-files-inodes-and-links/ex01",
+  "num": 1,
+  "title": "Sizes and names from the inode",
+  "difficulty": "Easy",
+  "minutes": 6,
+  "prompt": "Write a script that takes one or more filenames as arguments and prints one line per argument:\n\n```text\n<name> <bytes> bytes mode=<octal-mode>\n```\n\nUse `stat` so the size and mode come from the inode, not from reading the content. Print the argument exactly as the caller wrote it (not with any directory prefix added). If no argument is given, print `usage: sizes FILE...` to standard error and exit 2. Ignore nothing silently: if an argument does not exist, print `sizes: no such file: <name>` to standard error and keep processing the remaining arguments, then exit 1 at the end.",
+  "requirements": [
+    "Each existing argument produces one stdout line `NAME BYTES bytes mode=OCTAL` using `stat`.",
+    "The name is printed as given on the command line; the mode is the octal form printed by `stat -c '%a'`.",
+    "Missing arguments do not stop the loop: report them on stderr, continue, and exit 1 if any failed.",
+    "With no arguments print `usage: sizes FILE...` to stderr and exit 2."
+  ],
+  "fixtures": [
+    "text"
+  ],
+  "hints": [
+    "Loop with `for f in \"$@\"; do …; done` after checking `$#`.",
+    "`stat -c '%s' \"$f\"` gives bytes and `stat -c '%a' \"$f\"` gives the octal mode; guard the call with `if stat -c '%s' \"$f\" >/dev/null 2>&1`.",
+    "Track failures with a counter or `rc=0`; `printf '%s %s bytes mode=%s\\n' \"$f\" \"$(stat -c '%s' \"$f\")\" \"$(stat -c '%a' \"$f\")\"` prints the line."
+  ],
+  "solution_explanation": "`stat` reads the inode, so the script works without opening file contents. The loop continues after a missing file, remembers failure in `rc`, and exits 2 before the loop when `$#` is 0."
+}

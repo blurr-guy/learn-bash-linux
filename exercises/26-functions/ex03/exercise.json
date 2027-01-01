@@ -1,0 +1,20 @@
+{
+  "id": "26-functions/ex03",
+  "num": 3,
+  "title": "Division with status",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `divmod.sh A B` using a function `divmod` that prints `q=<quotient> r=<remainder>` for integer division truncated toward zero. A and B are decimal integers (optional leading minus, leading zeros allowed). Division or modulo by zero prints `divmod.sh: division by zero` on stderr and exits 3 with no stdout. Non-integer operand or wrong argument count prints `usage: divmod.sh A B` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "Results truncate toward zero: -7 divided by 2 gives q=-3 r=-1.",
+    "Leading zeros are decimal; negative divisors work with quotient/remainder consistent with Bash arithmetic.",
+    "Zero divisor exits 3 with exact message; invalid operands or usage exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate both arguments with `^-?[0-9]+$` and normalize signs with `10#`.",
+    "In the script check B=0 before calling the function and exit 3.",
+    "Define `divmod() { local a=$1 b=$2; printf 'q=%d r=%d\\n' \"$((a / b))\" \"$((a % b))\" }`."
+  ],
+  "solution_explanation": "Pre-validating and checking the divisor keeps the function simple and error-free. Bash integer arithmetic truncates toward zero and remainder matches the dividend's sign, which is exactly the requested behavior."
+}

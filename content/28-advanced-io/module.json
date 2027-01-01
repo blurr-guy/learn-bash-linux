@@ -1,0 +1,46 @@
+{
+  "id": "28-advanced-io",
+  "num": 28,
+  "part": "B",
+  "title": "Advanced I/O",
+  "tagline": "Control file descriptors, here-documents, here-strings, process substitution and named pipes, and format output with printf.",
+  "level": "Advanced",
+  "minutes": 55,
+  "prerequisites": [
+    "27-exit-codes-and-traps",
+    "07-pipes-and-filters"
+  ],
+  "objectives": [
+    "Open, duplicate and close extra file descriptors with exec and redirections.",
+    "Feed commands with quoted or expanding here-documents and here-strings.",
+    "Use process substitution for diff/comm and current-shell while loops.",
+    "Coordinate processes with named pipes safely using temp directories and traps.",
+    "Format output with printf and control reads with timeouts, counts and delimiters."
+  ],
+  "sections": [
+    {
+      "file": "01-file-descriptors.md",
+      "title": "File Descriptors and exec Redirections"
+    },
+    {
+      "file": "02-heredocs-and-herestrings.md",
+      "title": "Here-documents and Here-strings"
+    },
+    {
+      "file": "03-process-substitution.md",
+      "title": "Process Substitution"
+    },
+    {
+      "file": "04-named-pipes.md",
+      "title": "Named Pipes (FIFOs)"
+    },
+    {
+      "file": "05-printf-and-read-details.md",
+      "title": "printf, read and mapfile Details"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# config/rules.tsv — extension to category folder map for Capstone C3.
+#
+# One lower-case extension per line, then a tab, then the destination folder.
+# The finished organize.sh may read this file; command-line behaviour still
+# follows brief.md. Unknown extensions go to other/.
+
+txt	documents
+md	documents
+pdf	documents
+doc	documents
+docx	documents
+jpg	images
+jpeg	images
+png	images
+gif	images
+csv	data
+json	data
+tsv	data
+tar	archives
+gz	archives
+tgz	archives
+zip	archives
+xz	archives
+bz2	archives
+sh	scripts
+py	scripts
+c	scripts

@@ -1,0 +1,140 @@
+{
+  "module": "08-finding-and-searching",
+  "title": "Finding Files and Searching Text — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "find by name",
+      "prompt": "Which command finds every **regular file** under `src` whose name ends in `.C` or `.c`, ignoring case, at any depth?",
+      "options": [
+        "`find src -type f -name '*.c'`",
+        "`find src -type f -iname '*.c'`",
+        "`find src -iname '*.c'`",
+        "`find src -type f -path '*.c'`"
+      ],
+      "answer": 1,
+      "explanation": "`-type f` restricts to regular files and `-iname` matches the basename case-insensitively, so both `.c` and `.C` match. Option A is case-sensitive and would miss `.C`. Option C drops `-type f`, so directories whose names end in `.c` would also be printed. Option D uses `-path`, which matches the whole path rather than the basename and would miss files at the top of `src`."
+    },
+    {
+      "id": "q02",
+      "type": "output",
+      "topic": "grep counting",
+      "prompt": "What number does this pipeline print?",
+      "code": "printf 'alpha\\nbeta\\nALPHA\\n' | grep -ci alpha",
+      "codeLang": "bash",
+      "accept": [
+        "2"
+      ],
+      "placeholder": "a number",
+      "explanation": "`-c` prints the count of matching lines, and `-i` ignores case. Lines 1 and 3 (`alpha` and `ALPHA`) both match, so the output is `2`. `-c` counts matching lines, not occurrences, so a single line containing `alpha` three times would still count once."
+    },
+    {
+      "id": "q03",
+      "type": "multi",
+      "topic": "find tests",
+      "prompt": "Which expressions select **regular files larger than 1 MiB that were modified more than 7 days ago**? (Select all that apply.)",
+      "options": [
+        "`-type f -size +1M -mtime +7`",
+        "`-type f -size +1M -mtime -7`",
+        "`-type f -size +1M -mmin +10080`",
+        "`-type f -size 1M -mtime +7`"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "`-size +1M` means strictly larger than 1 MiB (1024 × 1024 bytes) and `-mtime +7` means older than seven 24-hour periods. Option C expresses the same age in minutes (7 × 24 × 60 = 10080). Option B uses `-mtime -7`, which means modified *within* the last 7 days — the opposite. Option D uses `-size 1M` without `+`, which matches files in the 1 MiB bucket, not everything larger."
+    },
+    {
+      "id": "q04",
+      "type": "truefalse",
+      "topic": "find time tests",
+      "prompt": "`find . -mtime 0` lists files modified since midnight today.",
+      "answer": false,
+      "explanation": "`-mtime` counts complete 24-hour periods backwards from the moment `find` runs. `-mtime 0` means the file was modified within the last 24 hours, which may cross several calendar days. To mean \"since midnight\" you would need `-newermt` with today's date (GNU) or a marker file, not `-mtime`."
+    },
+    {
+      "id": "q05",
+      "type": "mcq",
+      "topic": "safe file names",
+      "prompt": "A directory contains files named `report final.txt` and `new⏎line.txt` (with a literal newline). Which pipeline passes every `.txt` file to `grep` as **one intact argument**?",
+      "options": [
+        "`find . -name '*.txt' | xargs grep needle`",
+        "`find . -name '*.txt' -print0 | xargs -0 grep needle`",
+        "`for f in $(find . -name '*.txt'); do grep needle \"$f\"; done`",
+        "`find . -name '*.txt' | while read -r f; do grep needle $f; done`"
+      ],
+      "answer": 1,
+      "explanation": "`-print0` separates paths with NUL bytes and `xargs -0` reads that format, so spaces, quotes and newlines stay inside a single argument. Option A uses newline-separated output and whitespace splitting, so `report final.txt` becomes two arguments and the newline name becomes two records. Option C has the same word-splitting trap inside `$(...)`. Option D splits on the pipeline's newlines (breaking the newline name) and then leaves `$f` unquoted, splitting `report final.txt` at the space as well."
+    },
+    {
+      "id": "q06",
+      "type": "fill",
+      "topic": "grep exit status",
+      "prompt": "What exit status does `grep 'FATAL' app.log` return when `app.log` exists and is readable, but no line contains `FATAL`?",
+      "accept": [
+        "1"
+      ],
+      "explanation": "`grep` returns `0` when at least one line matches, `1` when the file was searched successfully but no line matched, and `2` for an actual error such as a missing file or bad option. A script with `set -e` must therefore guard `grep` when \"no match\" is a normal outcome."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "grep output options",
+      "prompt": "Which `grep` options print **file names**? (Select all that apply.)",
+      "options": [
+        "`-l`",
+        "`-L`",
+        "`-c`",
+        "`-o`",
+        "`-h`"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "`-l` prints the names of files with at least one matching line; `-L` prints the names of files with no matching line. `-c` prints a count of matching lines (prefixed with file names only when several files are searched), `-o` prints only the matching part of each line, and `-h` suppresses file names."
+    },
+    {
+      "id": "q08",
+      "type": "mcq",
+      "topic": "find -exec",
+      "prompt": "What is the difference between `find . -name '*.log' -exec wc -l {} \\;` and `find . -name '*.log' -exec wc -l {} +`?",
+      "options": [
+        "The first runs `wc -l` once per file; the second batches as many paths as possible into each invocation",
+        "The first follows symbolic links; the second does not",
+        "The first prints the commands without running them; the second runs them",
+        "The first only matches regular files; the second matches directories too"
+      ],
+      "answer": 0,
+      "explanation": "`\\;` terminates one `-exec` invocation per matched path, so `wc` runs once for each log file. `+` groups paths into a few large argument lists, exactly like `xargs`, which is much faster when the command accepts many files. Both forms are safe for odd file names; neither follows symlinks or implies `-type f`."
+    },
+    {
+      "id": "q09",
+      "type": "output",
+      "topic": "grep -w",
+      "prompt": "What does this command print?",
+      "code": "printf 'cat\\nconcat\\ncat2\\n' | grep -w cat",
+      "codeLang": "bash",
+      "accept": [
+        "cat"
+      ],
+      "placeholder": "exact output",
+      "explanation": "`-w` requires the match to be a whole word: it must not be immediately preceded or followed by a letter, digit or underscore. `cat` on line 1 qualifies. In `concat`, the letters `con` precede `cat`; in `cat2`, the digit `2` follows it, so both are rejected."
+    },
+    {
+      "id": "q10",
+      "type": "order",
+      "topic": "safe deletion",
+      "prompt": "Put the steps for safely deleting stale `.tmp` files under `build/` in the correct order.",
+      "items": [
+        "Write the `find build -type f -name '*.tmp'` expression with a `-print` action",
+        "Run it and read the list to confirm every path is one you intend to remove",
+        "Add `-print0 | xargs -0 -r rm --` or replace `-print` with `-delete` once the scope is verified",
+        "Confirm the files are gone and that files outside the scope still exist"
+      ],
+      "explanation": "Deletion is irreversible and `find` prints nothing unless told to. The safe workflow proves the expression with `-print` before any destructive action, uses a NUL-safe or `-delete` mechanism scoped to `build/`, and verifies afterwards that only the intended files were removed. Testing on a narrow starting directory and confirming the result protects against a typo in `-name` or a wrong start path."
+    }
+  ]
+}

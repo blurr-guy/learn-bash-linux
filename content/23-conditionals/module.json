@@ -1,0 +1,45 @@
+{
+  "id": "23-conditionals",
+  "num": 23,
+  "part": "B",
+  "title": "Conditionals",
+  "tagline": "Make decisions with if/elif/else, test and [[ ]], combine commands with && and ||, branch on patterns with case and extract matches with =~.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "prerequisites": [
+    "20-variables-and-expansion"
+  ],
+  "objectives": [
+    "Branch on command exit status with if, elif and else.",
+    "Choose between [ ] and [[ ]] and use string, numeric and file tests correctly.",
+    "Combine commands with &&, || and ! without misusing them as boolean values.",
+    "Dispatch on shell patterns with case and match regular expressions with =~ and BASH_REMATCH.",
+    "Avoid quoting, spacing and numeric-comparison pitfalls."
+  ],
+  "sections": [
+    {
+      "file": "01-if-elif-else.md",
+      "title": "Branching with if, elif and else"
+    },
+    {
+      "file": "02-test-brackets.md",
+      "title": "test, [ ] and [[ ]]"
+    },
+    {
+      "file": "03-logical-operators.md",
+      "title": "Combining Conditions with &&, || and !"
+    },
+    {
+      "file": "04-case-statements.md",
+      "title": "Multi-way Branching with case"
+    },
+    {
+      "file": "05-regex-match.md",
+      "title": "Conditional Regular Expressions with =~"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

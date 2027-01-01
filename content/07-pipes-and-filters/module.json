@@ -1,0 +1,46 @@
+{
+  "id": "07-pipes-and-filters",
+  "num": 7,
+  "part": "A",
+  "title": "Pipes and Filters",
+  "tagline": "Connect small commands into one text-processing machine: pipes, sort, uniq, wc, cut, tr, paste, head, tail, tee and column.",
+  "level": "Beginner",
+  "minutes": 45,
+  "prerequisites": [
+    "06-streams-and-redirection"
+  ],
+  "objectives": [
+    "Connect commands with | and explain exit status, pipefail and pipeline subshells.",
+    "Sort lines numerically, lexicographically and by key, and count duplicates with uniq.",
+    "Select columns with cut, translate characters with tr, summarise with wc and combine files with paste.",
+    "Use head, tail and tee to slice streams, skip headers and save intermediate results.",
+    "Format aligned tables for humans with column and nl without parsing formatted output.",
+    "Build deterministic multi-stage pipelines and avoid the classic sort/uniq and quoting mistakes."
+  ],
+  "sections": [
+    {
+      "file": "01-what-is-a-pipe.md",
+      "title": "What a Pipe Is: Joining stdout to stdin"
+    },
+    {
+      "file": "02-sort-and-uniq.md",
+      "title": "sort and uniq: Ordering and Counting"
+    },
+    {
+      "file": "03-wc-cut-tr-paste.md",
+      "title": "wc, cut, tr, and paste: Columns and Characters"
+    },
+    {
+      "file": "04-head-tail-and-tee-in-pipelines.md",
+      "title": "head, tail, and tee in Pipelines"
+    },
+    {
+      "file": "05-column-and-formatting.md",
+      "title": "Formatting Tables: column and Friends"
+    },
+    {
+      "file": "06-building-pipelines-and-cheatsheet.md",
+      "title": "Building Pipelines, Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

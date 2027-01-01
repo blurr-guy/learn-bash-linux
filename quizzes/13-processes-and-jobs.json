@@ -1,0 +1,138 @@
+{
+  "module": "13-processes-and-jobs",
+  "title": "Processes and Jobs — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "Processes",
+      "prompt": "What is the difference between a program and a process?",
+      "options": [
+        "A program is running; a process is a file",
+        "A program is an executable file; a process is a running instance with a PID",
+        "They are synonyms",
+        "A process is a thread; a program is a process"
+      ],
+      "answer": 1,
+      "explanation": "The executable file on disk is the program; loading and running it creates a process with its own PID, memory and descriptors."
+    },
+    {
+      "id": "q02",
+      "type": "mcq",
+      "topic": "fork/exec",
+      "prompt": "Which system call replaces the program image of the calling process while keeping its PID?",
+      "options": [
+        "fork",
+        "exec",
+        "wait",
+        "kill"
+      ],
+      "answer": 1,
+      "explanation": "`exec` replaces the current process image; `fork` creates a child; `wait` reaps a child."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "Builtins",
+      "prompt": "`cd` must be a shell builtin because an external program runs in a child process and cannot change the parent shell's directory.",
+      "answer": true,
+      "explanation": "A child's working-directory change affects only the child. Builtins run in the shell process itself."
+    },
+    {
+      "id": "q04",
+      "type": "fill",
+      "topic": "PID variable",
+      "prompt": "Which shell variable holds the PID of the shell itself?",
+      "accept": [
+        "$$",
+        "$$ PID"
+      ],
+      "explanation": "`$$` expands to the current shell PID; `$!` is the last background PID and `$?` the last status."
+    },
+    {
+      "id": "q05",
+      "type": "output",
+      "topic": "Background",
+      "prompt": "What does `sleep 0.1 & p=$!; wait \"$p\"; echo \"status=$?\"` print?",
+      "accept": [
+        "status=0",
+        "status=0\\n"
+      ],
+      "explanation": "The background sleep exits 0; `wait` returns that status in `$?`."
+    },
+    {
+      "id": "q06",
+      "type": "mcq",
+      "topic": "Signals",
+      "prompt": "Which statement about SIGKILL (9) is true?",
+      "options": [
+        "It can be caught and cleaned up",
+        "It cannot be caught, blocked or ignored",
+        "It pauses the process",
+        "It is the same as SIGTERM"
+      ],
+      "answer": 1,
+      "explanation": "The kernel terminates the process directly. SIGTERM can be handled; SIGSTOP/SIGTSTP pause."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "Job control",
+      "prompt": "Which statements about jobs and PIDs are correct? Select all that apply.",
+      "options": [
+        "`&` starts a command in the background",
+        "`$!` is the PID of the most recent background job",
+        "`jobs` lists jobs for the current shell",
+        "`wait $!` reaps the last background job and preserves its exit status"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "All four are true; job numbers like `%1` are shell-local, while `$!`/PID is known to the kernel."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "Starting a job",
+      "prompt": "Put the steps for safely running a background command and using its result in a script in order.",
+      "items": [
+        "Start the command with & and save its PID from $!",
+        "Do other work, or decide to wait immediately",
+        "Wait with wait \"$pid\" so the child is reaped",
+        "Inspect $? (or capture it) to learn the exit status"
+      ],
+      "explanation": "Without `wait`, the child becomes a zombie or is still running; `$?` after wait is its exit status."
+    },
+    {
+      "id": "q09",
+      "type": "mcq",
+      "topic": "Waiting",
+      "prompt": "What does `kill -0 \"$pid\"` do?",
+      "options": [
+        "Kills the process with signal 0",
+        "Checks whether the process exists without sending a signal",
+        "Resets the process priority",
+        "Waits for the process to exit"
+      ],
+      "answer": 1,
+      "explanation": "Signal 0 is a permission/existence check: exit 0 means the PID is valid and signalable, non-zero means missing or not permitted."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "No hangup",
+      "prompt": "Which command starts a long job that should survive terminal logout?",
+      "options": [
+        "cmd &",
+        "nohup cmd >out.log 2>&1 &",
+        "fg %1",
+        "wait"
+      ],
+      "answer": 1,
+      "explanation": "`nohup` ignores SIGHUP and shell redirection detaches output. Plain `&` can still receive SIGHUP when the terminal closes."
+    }
+  ]
+}

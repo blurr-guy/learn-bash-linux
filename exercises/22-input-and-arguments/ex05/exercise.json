@@ -1,0 +1,20 @@
+{
+  "id": "22-input-and-arguments/ex05",
+  "num": 5,
+  "title": "head-like tool with long options",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `take-lines.sh` implementing a small `head`: options `-n N`, `-nN`, `--lines N`, `--lines=N` (number of lines, default 5, integer 1–1000, leading zeros allowed), `-s` or `--skip-empty` (skip empty lines before counting), `-h` or `--help` (print `usage: take-lines.sh [-s] [-n N] [--] [FILE]` to stdout and exit 0), and `--` to end options. At most one FILE operand is allowed; with none or `-`, read stdin. Print the selected lines verbatim. Missing/unreadable FILE prints `take-lines.sh: cannot read: <FILE>` on stderr and exits 1; a second operand prints `take-lines.sh: unexpected argument: <arg>` on stderr and exits 2; an unknown option prints `take-lines.sh: unknown option: <token>` on stderr and exits 2; a missing option value prints `take-lines.sh: option <opt> requires a value` on stderr and exits 2; a bad or out-of-range N prints `take-lines.sh: bad N: <raw>` on stderr and exits 2. Errors produce no stdout.",
+  "requirements": [
+    "All four -n/--lines forms set the limit; -s/--skip-empty skips blank lines (exactly empty, no characters) and does not count them.",
+    "Output stops after N selected lines; fewer lines than N prints all of them, and a final line without newline is still printed with a newline.",
+    "Options may be clustered for flags (-sn2, -s -n 2); after `--` all remaining arguments are operands; each error message and exit status matches the specification."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Parse manually with `while [ \"$#\" -gt 0 ]` and a `case $tok in` covering long forms, `--`, and `-?*`; remember `shift` counts.",
+    "For short clusters like `-sn2`, loop over characters: flags s/n; when n appears, the rest of the token if non-empty is its value, otherwise take `$2`.",
+    "Collect at most one non-option operand, use `while IFS= read -r line || [ -n \"$line\" ]`, skip `[ -z \"$line\" ]` when skipping, and break when printed count reaches N."
+  ],
+  "solution_explanation": "A manual loop is needed because getopts cannot handle `--lines=N`. Parsing short clusters one character at a time supports `-sn2` and `-sn 2`, while explicit operand counting gives the precise unexpected-argument message. The read loop prints until the limit, preserving lines exactly."
+}

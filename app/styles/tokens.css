@@ -1,0 +1,125 @@
+/* Design tokens — "terminal meets man page".
+   Dark  = warm bash terminal (default)
+   Light = warm sand / soft paper */
+
+:root {
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "JetBrains Mono", "Fira Code",
+    Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --font-prose: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --wrap: 100%;
+  --header-h: 56px;
+  --status-h: 32px;
+
+  --step--2: 0.74rem;
+  --step--1: 0.84rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.35rem;
+  --step-3: 1.65rem;
+  --step-4: 2.1rem;
+  --step-5: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #17120F;
+  --bg-glow: radial-gradient(1100px 520px at 78% -10%, rgba(232, 210, 166, 0.10), transparent 62%),
+    radial-gradient(800px 420px at 0% 0%, rgba(246, 236, 201, 0.05), transparent 60%);
+  --bg-grid: rgba(232, 210, 166, 0.035);
+
+  --surface: #241B15;
+  --surface-2: #2C2119;
+  --surface-3: #35281E;
+  --border: #57412C;
+  --border-strong: #7C5D41;
+  --text: #FFF5E5;
+  --text-dim: #E9DAC4;
+  --muted: #BFA88F;
+  --accent: #E8D2A6;
+  --accent-strong: #F6ECC9;
+  --accent-ink: #17120F;
+  --accent-soft: rgba(232, 210, 166, 0.12);
+  --amber: #F0C27A;
+  --amber-soft: rgba(240, 194, 122, 0.12);
+  --red: #FF9A86;
+  --red-soft: rgba(255, 154, 134, 0.12);
+  --blue: #A9C7E8;
+  --blue-soft: rgba(169, 199, 232, 0.12);
+  --violet: #D7C3F5;
+  --violet-soft: rgba(215, 195, 245, 0.12);
+  --teal: #9FD9C8;
+  --teal-soft: rgba(159, 217, 200, 0.12);
+
+  --code-bg: #100C09;
+  --code-border: #3A2B1E;
+  --shadow: 0 20px 44px -28px rgba(0, 0, 0, 0.9);
+  --ring: 0 0 0 3px rgba(232, 210, 166, 0.45);
+
+  --dot-red: #ff5f57;
+  --dot-amber: #febc2e;
+  --dot-green: #28c840;
+
+  --syn-comment: #A8947D;
+  --syn-string: #B8D8A0;
+  --syn-var: #F2C98C;
+  --syn-num: #F0A38F;
+  --syn-kw: #C7D8EB;
+  --syn-fn: #E8D2A6;
+  --syn-op: #D8C4EF;
+  --syn-key: #C7D8EB;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #E8D2A6;
+  --bg-glow: radial-gradient(1000px 480px at 85% -10%, rgba(255, 245, 229, 0.42), transparent 60%),
+    linear-gradient(180deg, #F0DFBD, #E8D2A6);
+  --bg-grid: rgba(87, 65, 44, 0.045);
+
+  --surface: #F6ECC9;
+  --surface-2: #FFF5E5;
+  --surface-3: #E1CB9F;
+  --border: #C4A676;
+  --border-strong: #96764B;
+  --text: #241B15;
+  --text-dim: #3B2A1B;
+  --muted: #5E452B;
+  --accent: #5B3714;
+  --accent-strong: #3E250B;
+  --accent-ink: #FFF5E5;
+  --accent-soft: rgba(91, 55, 20, 0.11);
+  --amber: #7C4A05;
+  --amber-soft: rgba(124, 74, 5, 0.10);
+  --red: #A32219;
+  --red-soft: rgba(163, 34, 25, 0.085);
+  --blue: #1C4F7F;
+  --blue-soft: rgba(28, 79, 127, 0.09);
+  --violet: #543A96;
+  --violet-soft: rgba(84, 58, 150, 0.09);
+  --teal: #0B5E55;
+  --teal-soft: rgba(11, 94, 85, 0.09);
+
+  --code-bg: #FBF3E0;
+  --code-border: #D2B98A;
+  --shadow: 0 16px 34px -26px rgba(60, 42, 18, 0.4);
+  --ring: 0 0 0 3px rgba(91, 55, 20, 0.35);
+
+  --dot-red: #e0524a;
+  --dot-amber: #d99a1e;
+  --dot-green: #2f9e4f;
+
+  --syn-comment: #6B5B45;
+  --syn-string: #3E5E22;
+  --syn-var: #7A4308;
+  --syn-num: #9A2018;
+  --syn-kw: #1C4F7F;
+  --syn-fn: #6A4308;
+  --syn-op: #543A96;
+  --syn-key: #1C4F7F;
+}

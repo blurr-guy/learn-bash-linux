@@ -1,0 +1,20 @@
+{
+  "id": "09-regular-expressions/ex05",
+  "num": 5,
+  "title": "IPv4-style address validator",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `ipv4.sh ADDR...` that checks each argument as a dotted-quad address. Print one line per argument: `ok <addr>` when it has exactly four dot-separated parts and each part is 1 to 3 ASCII digits with numeric value 0-255, otherwise `bad <addr>`. At the end print `ok=<count> bad=<count>`. Exit 0. With no arguments print `usage: ipv4.sh ADDR...` on stderr and exit 2.",
+  "requirements": [
+    "Each argument produces one `ok` or `bad` line in order, followed by the totals line.",
+    "Parts with more than 3 digits, leading/trailing dots, non-digits or values above 255 are bad.",
+    "Empty octets, tabs and spaces inside an argument are bad; no arguments exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Use a regex or `[[ =~ ]]` loop; for range validation check each octet after verifying the shape.",
+    "Reject shape failures first with `[[ $addr =~ ^([0-9]{1,3}\\.){3}[0-9]{1,3}$ ]]`.",
+    "Split on dots using `IFS=. read -r a b c d <<< \"$addr\"` and test each in `0..255`."
+  ],
+  "solution_explanation": "A shape regex accepts only digits and dots in four groups of 1-3 digits. Numeric range checks then enforce 0-255, rejecting 999 and empty octets; counters produce the required totals."
+}

@@ -1,0 +1,137 @@
+{
+  "module": "05-permissions-and-users",
+  "title": "Permissions, Users, and Ownership — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "Reading a mode",
+      "prompt": "What is the octal equivalent of the mode `-rwxr-xr--`?",
+      "options": [
+        "754",
+        "755",
+        "764",
+        "744"
+      ],
+      "answer": 0,
+      "explanation": "Split the nine permission characters into triplets: owner `rwx` = 4+2+1 = 7, group `r-x` = 4+0+1 = 5, other `r--` = 4+0+0 = 4, giving 754. `755` would require other execute, `764` would give group read and write, and `744` would remove group execute."
+    },
+    {
+      "id": "q02",
+      "type": "output",
+      "topic": "chmod numeric mode",
+      "prompt": "A regular file has mode 644. What does `stat -c '%A' file` print after `chmod 640 file`?",
+      "accept": [
+        "-rw-r-----"
+      ],
+      "caseSensitive": true,
+      "placeholder": "type the ten-character mode",
+      "explanation": "`640` means owner `rw-`, group `r--`, other `---`, and the leading `-` marks a regular file. The result is `-rw-r-----`. Numeric mode sets all nine bits, so the former other-read bit is cleared."
+    },
+    {
+      "id": "q03",
+      "type": "mcq",
+      "topic": "umask",
+      "prompt": "With `umask 027`, what mode does a newly created regular file receive?",
+      "options": [
+        "640",
+        "750",
+        "660",
+        "600"
+      ],
+      "answer": 0,
+      "explanation": "New files start from base 666. The umask 027 removes group write (2) and all other bits (7): 666 & ~027 = 640 (`rw-r-----`). 750 is the mode a new **directory** would receive (777 & ~027). 660 would come from a umask of 006, and 600 from 077."
+    },
+    {
+      "id": "q04",
+      "type": "multi",
+      "topic": "Directory permissions",
+      "prompt": "Which statements about directory permissions are correct? (Select all that apply.)",
+      "options": [
+        "`r` lets you list the names in the directory",
+        "`w` lets you create, delete or rename directory entries",
+        "`x` lets you traverse the directory and open known paths inside it",
+        "`w` lets you modify the contents of every file in the directory"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "On a directory, read lists names, write changes entries, and execute permits traversal. Write on the directory does **not** grant write on the files themselves: file contents are governed by each file's own mode. This is also why you can delete a read-only file if its directory is writable."
+    },
+    {
+      "id": "q05",
+      "type": "truefalse",
+      "topic": "Recursive chmod",
+      "prompt": "`chmod -R 755 project` is a safe default because it gives the owner full control and lets everyone else read the project.",
+      "answer": false,
+      "explanation": "`-R` applies the same mode to every entry, so ordinary data files become executable (`755`). That is rarely intended and can hide mistakes. The safe pattern is `chmod -R a+rX project`, or separate `find -type d -exec chmod 755` and `find -type f -exec chmod 644` passes."
+    },
+    {
+      "id": "q06",
+      "type": "mcq",
+      "topic": "Setuid",
+      "prompt": "What does the setuid bit do on an executable file?",
+      "options": [
+        "The program runs with the effective UID of the file's owner",
+        "The program runs with the effective GID of the file's group",
+        "Only the owner may execute the program",
+        "The program is copied into memory and kept there after it exits"
+      ],
+      "answer": 0,
+      "explanation": "Setuid makes the process's effective UID equal the file owner's UID, which is how `passwd` can update `/etc/shadow`. Option B describes setgid, option C describes an ordinary execute bit, and option D is a folk memory of the historical sticky bit."
+    },
+    {
+      "id": "q07",
+      "type": "fill",
+      "topic": "Sticky bit",
+      "prompt": "Which `chmod` command sets the sticky bit on an existing directory named `shared`? Give the numeric form.",
+      "accept": [
+        "chmod 1777 shared",
+        "chmod 1777 ./shared",
+        "chmod 1777"
+      ],
+      "placeholder": "chmod …",
+      "explanation": "The leading `1` is the sticky bit, so `chmod 1777 shared` gives `drwxrwxrwt`. The symbolic equivalent is `chmod o+t shared`. On a shared writable directory the sticky bit stops users from deleting or renaming each other's entries."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "Permission checking",
+      "prompt": "Put the kernel's permission check into the order it actually uses.",
+      "items": [
+        "Compare the process's effective UID with the file's owner UID",
+        "If the owner does not match, compare the effective GID and supplementary groups with the file's group",
+        "If neither matches, use the other class",
+        "Apply the rwx bits of the first class that matched"
+      ],
+      "explanation": "The classes are checked owner, then group, then other, and the first match wins. The kernel does not combine bits from different classes, which is why a file with mode `---rwxrwx` gives its owner no access at all."
+    },
+    {
+      "id": "q09",
+      "type": "mcq",
+      "topic": "Account databases",
+      "prompt": "Why are password hashes normally stored in `/etc/shadow` rather than `/etc/passwd`?",
+      "options": [
+        "`/etc/passwd` must be world-readable for name lookups, while `/etc/shadow` can be restricted to privileged readers",
+        "`/etc/passwd` cannot store more than seven fields",
+        "`/etc/shadow` encrypts the hash so that even root cannot read it",
+        "Hashes in `/etc/passwd` would be deleted every time the password changes"
+      ],
+      "answer": 0,
+      "explanation": "Account metadata such as names, UIDs and home directories must be readable by many programs, so `/etc/passwd` is world-readable. A hash in that file would be available to any local user for offline guessing. Moving hashes and aging data to `/etc/shadow` restricts them to root and the shadow group. Root can still read shadow; it is not encrypted against root."
+    },
+    {
+      "id": "q10",
+      "type": "output",
+      "topic": "Symbolic chmod",
+      "prompt": "A file has mode 640. What octal mode results from `chmod o+r file`?",
+      "accept": [
+        "644"
+      ],
+      "placeholder": "type three digits",
+      "explanation": "Mode 640 is `rw-r-----`. Adding read for other changes the last digit from 0 to 4, giving 644 (`rw-r--r--`). Only the other class is touched; owner and group keep their existing bits."
+    }
+  ]
+}

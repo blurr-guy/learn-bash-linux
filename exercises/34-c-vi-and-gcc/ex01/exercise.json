@@ -1,0 +1,20 @@
+{
+  "id": "34-c-vi-and-gcc/ex01",
+  "num": 1,
+  "title": "Greeting compiler wrapper",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `run-hello.sh NAME` that compiles a small C program and runs it with NAME as a command-line argument. The C program must print `Hello, <NAME>!` followed by a newline using `printf` and `argv`. Compile with `gcc -std=c11 -Wall -Wextra -Werror` into a temporary directory that is removed on exit, so no files are left behind. Wrong argument count or an empty NAME prints `usage: run-hello.sh NAME` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "A simple name prints `Hello, <NAME>!` with the exact punctuation.",
+    "Names containing spaces and apostrophes pass through unchanged because the program reads `argv[1]`.",
+    "Missing or empty arguments print the usage line on stderr, exit 2 and produce no stdout or leftover files in the current directory."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and `[ -n \"$1\" ]` before creating anything; print usage to stderr and return 2.",
+    "Create `tmp=$(mktemp -d)` and `trap 'rm -rf -- \"$tmp\"' EXIT`. Write the C file inside `$tmp` with a quoted heredoc.",
+    "Compile `\"$tmp/hello.c\"` to `\"$tmp/hello\"` with the strict flags, then run `\"$tmp/hello\" \"$name\"` so the shell passes the name as one argument."
+  ],
+  "solution_explanation": "Writing the C source into a temporary directory keeps the working tree clean, and the EXIT trap removes both source and binary even on failure. Passing NAME as a separate quoted argument to the compiled program avoids generating C code with the user's text embedded in a string literal, so spaces and quotes are safe."
+}

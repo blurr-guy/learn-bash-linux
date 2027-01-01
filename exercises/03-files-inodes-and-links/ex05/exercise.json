@@ -1,0 +1,23 @@
+{
+  "id": "03-files-inodes-and-links/ex05",
+  "num": 5,
+  "title": "Safe cleanup of temporary files",
+  "difficulty": "Hard",
+  "minutes": 12,
+  "prompt": "Write `cleanup.sh` as a script that takes one directory argument and removes only temporary files and empty directories inside it:\n\n- A **temporary file** is a regular file whose name ends in `.tmp` anywhere at or below the given directory.\n- Dry run is the default: print `would remove <path>` for every file that would be deleted, then `would rmdir <path>` for every directory that would become or already is empty, deepest first. Change nothing.\n- With `--apply` as the first argument and the directory as the second (`cleanup.sh --apply DIR`), actually delete the `.tmp` files, then remove directories that are empty (never the top-level DIR itself), and print `removed <path>` and `rmdir <path>`.\n- Walk safely with `find ... -print0` and `read -d ''`; names contain spaces.\n- Refuse a missing directory: `cleanup.sh: not a directory: <path>` on stderr, exit 1. Usage errors print `usage: cleanup.sh [--apply] DIR` on stderr, exit 2.\n- Never touch anything that is not a `.tmp` regular file, and never remove the top-level directory.\n\nThe fixture `fakefs` is copied in; try it against `fakefs/tmp`.",
+  "requirements": [
+    "Support `cleanup.sh DIR` (dry run) and `cleanup.sh --apply DIR` (delete).",
+    "Dry run prints `would remove <path>` for each regular `.tmp` file and `would rmdir <path>` for each directory that would become or already is empty, deepest first; change nothing.",
+    "Apply mode prints `removed <path>` and `rmdir <path>` while performing the deletions; never remove the top-level directory or a symlink.",
+    "Missing or non-directory argument: `cleanup.sh: not a directory: <path>` on stderr, exit 1. Wrong usage: `usage: cleanup.sh [--apply] DIR` on stderr, exit 2."
+  ],
+  "fixtures": [
+    "fakefs"
+  ],
+  "hints": [
+    "Use `find \"$dir\" -type f -name '*.tmp' -print0 | sort -z` and `while IFS= read -r -d '' f; do … done < <(...)` so spaces survive.",
+    "For empty directories use `find \"$dir\" -mindepth 1 -depth -type d -empty -print0`. With `--apply`, run `rmdir` after deleting files so newly emptied directories are included.",
+    "Put the two passes (files, then directories) in a function that takes the mode (`dry` or `apply`) and prints the right verb; for dry run, simulate which directories would be empty by listing files to be removed — or simply run the file pass first, then list `-empty` directories *after* a dry-run check that assumes those files are gone. Easiest correct approach: in dry mode, create the report from `find` for files, and report directories where every file inside is a `.tmp` file or none exist."
+  ],
+  "solution_explanation": "The checker tests a tree with spaces in names, nested `.tmp` files and a keep file. Sorting `find -print0` output makes the report deterministic. Real deletion happens only after the mode check, and only `.tmp` regular files and empty directories below the root are passed to `rm`/`rmdir`."
+}

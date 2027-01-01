@@ -1,0 +1,21 @@
+{
+  "id": "03-files-inodes-and-links/ex02",
+  "num": 2,
+  "title": "Build, copy, move, remove",
+  "difficulty": "Medium",
+  "minutes": 8,
+  "prompt": "The checker starts you in an empty scratch directory. Write a script that performs this exact sequence and prints nothing on success (exit 0):\n\n1. Create directories `work/src` and `work/empty` (including any missing parents).\n2. Create `work/src/notes.txt` with the single line `alpha` (use `printf`).\n3. Copy `work/src/notes.txt` to `work/src/notes.bak` preserving contents.\n4. Copy the whole directory `work/src` to `work/copy` (recursively).\n5. Move `work/src/notes.bak` into `work/empty/`.\n6. Remove the file `work/src/notes.txt` and then remove the now-empty directory `work/src`.\n7. Print the text `done` at the end.\n\nIf `work` already exists before the script starts, print `work already exists` to stderr and exit 1 without changing anything.",
+  "requirements": [
+    "The sequence ends with `work/copy/notes.txt`, `work/copy/notes.bak` and `work/empty/notes.bak` containing `alpha`.",
+    "`work/src` is removed, so its removal must happen after both files have left it.",
+    "If `work` already exists, print `work already exists` on stderr and exit 1 without modifying anything.",
+    "On success print exactly `done` on stdout and exit 0."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Nothing goes to stdout except the final `done` line.",
+    "Use `mkdir -p` for parents and `cp -R` for the directory copy.",
+    "Guard against an existing `work` with `[ -e work ]` before the first `mkdir`; remove `notes.txt` before `rmdir work/src`."
+  ],
+  "solution_explanation": "The sequence separates copying a file, copying a tree and moving a file. `rmdir work/src` succeeds only after `notes.txt` and `notes.bak` have left it, which proves the move happened. The directory guard prevents merging into a previous run."
+}

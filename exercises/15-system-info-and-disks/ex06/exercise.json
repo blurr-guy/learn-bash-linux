@@ -1,0 +1,20 @@
+{
+  "id": "15-system-info-and-disks/ex06",
+  "num": 6,
+  "title": "Directory usage inventory",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `dir-usage.sh DIR` that reports how many **apparent bytes** of regular files live under each immediate subdirectory of DIR. For every immediate subdirectory (directories only, including hidden ones; skip plain files), recursively sum the byte sizes of regular files inside it (follow no symlinks). Print one line per subdirectory `<bytes> <name>` sorted by bytes descending then name ascending in byte order (LC_ALL=C). Finish with `total=<sum-of-all-subdir-bytes> dirs=<number-of-subdirectories>`. Directory with no subdirectories prints only `total=0 dirs=0`. Wrong usage prints `usage: dir-usage.sh DIR` on stderr and exit 2; a missing/non-directory argument prints `dir-usage.sh: not a directory: <DIR>` on stderr and exit 2.",
+  "requirements": [
+    "Each immediate subdirectory is listed once as `bytes name`, with recursive regular-file byte totals.",
+    "Sorting is total descending, then name ascending; symlinks and files directly in DIR are not counted.",
+    "Final total and dirs count are correct; empty dir prints only total=0 dirs=0; invalid usage/dir exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments and directory before processing.",
+    "List immediate subdirectories safely with `find \"$dir\" -mindepth 1 -maxdepth 1 -type d -print0` and read with `IFS= read -r -d ''`.",
+    "For each subdir, sum `find \"$d\" -type f -printf '%s\\n' | awk '{s+=$1} END{print s+0}'`; collect lines then `LC_ALL=C sort -k1,1nr -k2,2`, and accumulate total/dirs."
+  ],
+  "solution_explanation": "Looping over immediate directories with NUL-delimited find handles spaces and hidden names. Each subdir's find sums regular files only (symlinks skipped without -L), and awk supplies 0 for an empty subtree. Sorting the collected lines gives the report order while counters supply the summary."
+}

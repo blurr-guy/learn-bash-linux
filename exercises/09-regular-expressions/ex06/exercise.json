@@ -1,0 +1,20 @@
+{
+  "id": "09-regular-expressions/ex06",
+  "num": 6,
+  "title": "Unique email-like tokens",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `extract-emails.sh` that reads arbitrary text from stdin and prints every distinct email-like token, one per line, sorted in ascending byte order (LC_ALL=C). Exit 0. A token is a maximal sequence matching `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}`; surrounding punctuation that is not part of that pattern is not included (for example a trailing period after `.com` or `>`, `,`, `;`). Empty input prints nothing.",
+  "requirements": [
+    "All distinct matching tokens are printed once each, sorted in byte order.",
+    "Trailing sentence punctuation is excluded; dots inside the domain are included only when followed by letters.",
+    "Duplicates collapse to one line; non-matching text produces no output."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Use `grep -Eo` with the token pattern; `-o` stops at the first non-matching character.",
+    "Pipe to `LC_ALL=C sort -u`.",
+    "Remember `|| true` after grep so no matches still exit 0."
+  ],
+  "solution_explanation": "`grep -Eo` finds non-overlapping matching tokens anywhere in the stream. Because the token class excludes commas, angle brackets and semicolons, they naturally end a match; `sort -u` deduplicates in C byte order."
+}

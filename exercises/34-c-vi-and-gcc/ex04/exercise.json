@@ -1,0 +1,20 @@
+{
+  "id": "34-c-vi-and-gcc/ex04",
+  "num": 4,
+  "title": "C stdin counter",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `run-count.sh` that takes no arguments, compiles a C program that reads standard input, and runs it on the script's stdin. The C program must count lines, words and bytes and print one line `lines=<L> words=<W> chars=<C>`. A line is a newline byte, a word is a maximal run of non-whitespace bytes (use `isspace` on an `unsigned char`), and chars is the number of bytes read. Empty input prints all zeros, and input whose final line has no newline still counts its bytes and words without adding a line. Use the standard C types and format specifiers so large counts do not truncate on 64-bit systems. If any argument is supplied print `usage: run-count.sh` on stderr and exit 2 with no stdout. Compile with strict warnings and clean up temporary files.",
+  "requirements": [
+    "Empty input prints `lines=0 words=0 chars=0`; a single newline-terminated line reports the correct byte and word counts.",
+    "Multiple lines with blank lines and tabs count words and bytes correctly.",
+    "Passing any argument prints the usage line on stderr and exits 2 with no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Write a C program that loops `while ((c = getchar()) != EOF)`, increments a byte counter every time, increments the line counter when `c == '\\n'`, and maintains an `in_word` flag using `isspace((unsigned char)c)`.",
+    "When a non-space byte appears while `in_word` is false, set it true and increment words; on whitespace set `in_word = 0`. This naturally treats an unterminated final word correctly.",
+    "Declare counters as `unsigned long long` and print with `%llu`. In the wrapper validate `$# -eq 0`, write the C file into a `mktemp -d` directory, compile, and run `\"$tmp/count\"` without redirecting its stdin so it inherits the script's input."
+  ],
+  "solution_explanation": "Reading with `getchar()` returns an `int` that can hold `EOF`, avoiding the confusion between end-of-file and a valid byte. Tracking `in_word` makes word counting robust for leading spaces, repeated whitespace and a final line without a newline. Using `unsigned long long` and `%llu` prevents overflow on large streams, and running the compiled binary directly lets the shell pass standard input through unchanged."
+}

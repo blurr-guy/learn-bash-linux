@@ -1,0 +1,484 @@
+{
+  "id": "A",
+  "slug": "final-exam-a",
+  "title": "Final Exam A — Unix Foundations",
+  "summary": "A 75-minute paper over the UNIX foundations: the shell and help system, files, links and permissions, streams, filters, regular expressions, processes, archives, scheduling and networking.",
+  "minutes": 75,
+  "passPercent": 60,
+  "coverage": [
+    "01-unix-shell-and-help",
+    "02-filesystem-and-paths",
+    "03-files-inodes-and-links",
+    "04-globbing-and-quoting",
+    "05-permissions-and-users",
+    "06-streams-and-redirection",
+    "07-pipes-and-filters",
+    "08-finding-and-searching",
+    "09-regular-expressions",
+    "10-sed-stream-editor",
+    "11-awk-text-processing",
+    "12-perl-for-text",
+    "13-processes-and-jobs",
+    "14-archives-and-transfer",
+    "15-system-info-and-disks",
+    "16-path-environment-and-packages",
+    "17-scheduling-and-boot",
+    "18-networking-tools"
+  ],
+  "instructions": "**How to answer.** Section A, B and C are auto-graded: choose one option, select every correct option, or type the exact output or command. Section D is written: answer on paper first, then compare with the model answer and award yourself marks using the marking points.\n\n**Marks.** 29 questions, 100 marks. Sections A–C are worth 60 marks and are marked automatically; Section D is worth 40 marks and is self-marked. The pass mark is **60%**. Allow about 45 minutes for Sections A–C and 30 minutes for Section D.\n\n**Conventions.** Assume GNU/Linux with Bash unless a question says otherwise. The dataset is the lab's `students.txt` / `students.csv` (six records, total 509). Write commands exactly as you would type them; do not add a prompt.",
+  "sections": [
+    {
+      "id": "a",
+      "title": "Section A — Objective questions",
+      "kind": "objective",
+      "instructions": "Choose the best answer. Each question is worth 2 marks.",
+      "questions": [
+        {
+          "id": "a01",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Kernel, shell and terminal",
+          "prompt": "You type `ls -l` at the prompt and the shell runs `/usr/bin/ls`. Which statement correctly distinguishes the **terminal**, the **shell** and the **kernel**?",
+          "options": [
+            "The terminal interprets the command, the shell draws the window, and the kernel stores the manual pages.",
+            "The terminal displays text and forwards keystrokes; the shell parses and launches commands; the kernel schedules the process and performs file-system access.",
+            "The shell is part of the kernel, and the terminal is a utility stored in `/usr/bin`.",
+            "The kernel parses the command line, and the shell only displays output."
+          ],
+          "answer": 1,
+          "explanation": "The terminal is only the text window: it displays output and forwards keystrokes. The shell is the command interpreter that parses the line, expands variables and globs, and asks the kernel to run a program. The kernel is the privileged core that schedules the process and performs the file-system access. Options A and C swap these roles, and the shell is a user-space program, not part of the kernel."
+        },
+        {
+          "id": "a02",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Manual sections and help",
+          "prompt": "Which command opens the manual page that documents the **format** of `/etc/passwd`, rather than the `passwd` command?",
+          "options": [
+            "`man passwd`",
+            "`man 1 passwd`",
+            "`man 5 passwd`",
+            "`passwd --help`"
+          ],
+          "answer": 2,
+          "explanation": "Manual pages are grouped by section. Section 1 is commands, section 5 is file formats and configuration files. `man 5 passwd` therefore documents the fields of `/etc/passwd`; `man passwd` and `man 1 passwd` open the password-changing command, and `passwd --help` prints a short usage message for that command."
+        },
+        {
+          "id": "a03",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "PATH and command lookup",
+          "prompt": "You compile a program in the current directory, creating `hello`. Typing `hello` prints `hello: command not found`, but `./hello` runs it. Why?",
+          "options": [
+            "The current directory is not searched because it is not on `PATH`; `./hello` names the file explicitly.",
+            "The file is not executable, so only `./hello` can run it.",
+            "`hello` is a shell builtin that shadows the file.",
+            "The shebang line is missing, so the kernel refuses to run it by name."
+          ],
+          "answer": 0,
+          "explanation": "The shell searches only the directories listed in `PATH` for a bare command name, and the current directory is deliberately not on `PATH`. `./hello` contains a slash, so the shell treats it as an explicit path and executes that file. The binary is executable; the problem is lookup, not permission."
+        },
+        {
+          "id": "a04",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Inodes and links",
+          "prompt": "A file has one inode and two hard links, `a.txt` and `b.txt`. You run `rm a.txt`. What is the result?",
+          "options": [
+            "The data blocks are freed immediately and `b.txt` becomes a dangling name.",
+            "The link count drops to 1; the inode and data remain reachable as `b.txt`.",
+            "`b.txt` is converted into a symbolic link to `a.txt`.",
+            "The inode is renumbered and `b.txt` points to the new number."
+          ],
+          "answer": 1,
+          "explanation": "A hard link is another directory entry for the same inode. `rm a.txt` removes that name and decrements the inode's link count from 2 to 1; the inode and data blocks remain reachable through `b.txt`. Data are freed only when the link count reaches zero and no process holds the file open. A symbolic link would instead store a path and become dangling when its target disappears."
+        },
+        {
+          "id": "a05",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "chmod symbolic mode",
+          "prompt": "`notes.txt` currently has mode `-rw-r--r--`. Which command gives the owner execute permission and removes write permission from group and others, changing nothing else?",
+          "options": [
+            "`chmod u+x,go-w notes.txt`",
+            "`chmod u+x,go+w notes.txt`",
+            "`chmod +x notes.txt`",
+            "`chmod 755 notes.txt`"
+          ],
+          "answer": 0,
+          "explanation": "`u+x` adds execute for the owner, and `go-w` removes write for group and others. The file already has no write permission for group or others, so that part is a harmless no-op. `chmod +x` would add execute for all three classes, and `chmod 755` would also add group and other execute, which the question forbids."
+        },
+        {
+          "id": "a06",
+          "type": "multi",
+          "marks": 2,
+          "topic": "SUID, SGID and sticky bit",
+          "prompt": "Which statements about the special permission bits are correct? (Select all that apply.)",
+          "options": [
+            "SUID on an executable makes it run with the file owner's effective UID.",
+            "SGID on a directory makes new files inherit the directory's group.",
+            "The sticky bit on a world-writable directory lets only the file owner, the directory owner or root delete an entry.",
+            "SUID on a directory lets any user bypass read permission on the files inside it.",
+            "The sticky bit on a regular executable prevents it from being copied."
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "SUID makes an executable run with the file owner's effective UID, which is how `passwd` updates `/etc/shadow`. SGID on a directory makes new entries inherit the directory's group, which suits shared project directories. The sticky bit on a world-writable directory such as `/tmp` lets only the file owner, the directory owner or root remove or rename an entry. SUID has no meaning on a directory, and the sticky bit does not stop copying an executable."
+        },
+        {
+          "id": "a07",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Quoting",
+          "prompt": "Which command prints the five characters `$HOME` instead of the value of the variable?",
+          "options": [
+            "`echo $HOME`",
+            "`echo \"$HOME\"`",
+            "`echo '$HOME'`",
+            "`echo \"$(HOME)\"`"
+          ],
+          "answer": 2,
+          "explanation": "Single quotes preserve every character literally, so `$HOME` reaches `echo` as text. Double quotes and no quotes both expand the variable. `$(HOME)` is command substitution: the shell tries to run a command named `HOME`, which normally fails."
+        },
+        {
+          "id": "a08",
+          "type": "truefalse",
+          "marks": 2,
+          "topic": "Globbing",
+          "prompt": "In `ls *.txt`, the shell expands `*.txt` before `ls` starts; `ls` receives the matching file names as arguments.",
+          "answer": true,
+          "explanation": "Pathname expansion is performed by the shell during command-line processing. If three files match, the command the shell executes is effectively `ls one.txt two.txt three.txt`. The quotes matter: `ls '*.txt'` passes the literal pattern to `ls`, which then fails unless a file with that literal name exists."
+        },
+        {
+          "id": "a09",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Redirection order",
+          "prompt": "You want both standard output and standard error of `make` in `build.log`. Which redirection is correct?",
+          "options": [
+            "`make > build.log 2>&1`",
+            "`make 2>&1 > build.log`",
+            "`make 2> build.log > build.log`",
+            "`make > build.log 2> /dev/null`"
+          ],
+          "answer": 0,
+          "explanation": "Redirections are applied left to right. `> build.log` first points file descriptor 1 at the file; `2>&1` then makes descriptor 2 a duplicate of the current descriptor 1, so both streams go to the file. In `2>&1 > build.log`, stderr is duplicated onto the original terminal first and only stdout moves to the file. Opening the same file twice with `2> build.log > build.log` gives two independent offsets and can lose output."
+        },
+        {
+          "id": "a10",
+          "type": "output",
+          "marks": 2,
+          "topic": "Here-documents",
+          "prompt": "What does this command print?",
+          "code": "cat <<'EOF'\n$HOME $(pwd)\nEOF",
+          "codeLang": "bash",
+          "accept": [
+            "$HOME $(pwd)"
+          ],
+          "caseSensitive": true,
+          "placeholder": "type the exact output",
+          "explanation": "The delimiter `EOF` is quoted in `<<'EOF'`, which disables parameter expansion, command substitution and backslash processing in the body. The two lines are therefore passed literally to `cat`, so `$HOME` and `$(pwd)` are printed as typed."
+        },
+        {
+          "id": "a11",
+          "type": "multi",
+          "marks": 2,
+          "topic": "sort and uniq",
+          "prompt": "Which statements about `sort` and `uniq` are correct? (Select all that apply.)",
+          "options": [
+            "`uniq` only collapses duplicate lines that are adjacent, so the input is normally sorted first.",
+            "`sort -u` removes duplicates and can replace `sort | uniq` for that purpose.",
+            "`uniq -c` counts every occurrence even when equal lines are separated by other lines.",
+            "`uniq -d` prints only lines that occur more than once.",
+            "`uniq -c` sorts its output by descending count."
+          ],
+          "answer": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "`uniq` compares only adjacent lines, so equal lines must be brought together by `sort` first. `sort -u` sorts and removes duplicate lines in one step, which is equivalent to `sort | uniq` for simple deduplication. `uniq -d` prints only lines that occur more than once. `uniq -c` counts runs but does not sort by count, and it cannot count equal lines that are separated by other lines."
+        },
+        {
+          "id": "a12",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "df and du",
+          "prompt": "`df -h` reports that a file system is 91% full, but `du -sh /var/log` reports only 120M. Which explanation is best?",
+          "options": [
+            "`df` and `du` measure different things: `df` reports file-system blocks, while `du` sums the files reachable from the path; deleted-but-open files or other directories can explain the gap.",
+            "`du` is always wrong on ext4 file systems.",
+            "`df` counts only directories, so file data is invisible to it.",
+            "`du` reads the partition table instead of the file system."
+          ],
+          "answer": 0,
+          "explanation": "`df` reports block allocation and free space for a whole file system, while `du` walks the named path and sums file sizes. The two need not agree: other directories may hold the space, and a deleted file still held open by a process keeps its blocks allocated but is no longer visible to `du`. `du` is not wrong on ext4, `df` does not count only directories, and neither command reads the partition table."
+        },
+        {
+          "id": "a13",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "find and xargs",
+          "prompt": "Why is `find . -name '*.tmp' -print0 | xargs -0 rm` safer than `find . -name '*.tmp' | xargs rm`?",
+          "options": [
+            "`-print0` and `-0` use NUL separators, so spaces, quotes and newlines in file names are not split into separate arguments.",
+            "`-print0` makes `find` run faster.",
+            "`xargs -0` deletes directories recursively.",
+            "Plain `xargs` refuses to run `rm`."
+          ],
+          "answer": 0,
+          "explanation": "Without `-print0`, `find` separates names with newlines and `xargs` splits its input on blanks and newlines. A file called `my report.tmp` becomes two arguments, and a name containing a newline is split into two names. `-print0` emits NUL after each name and `xargs -0` reads NUL, so every name stays one argument. The options about speed, recursive deletion and refusal to run are not how these flags work."
+        },
+        {
+          "id": "a14",
+          "type": "truefalse",
+          "marks": 2,
+          "topic": "Regular expressions",
+          "prompt": "The ERE `ab*c` matches the string `ac`.",
+          "answer": true,
+          "explanation": "`b*` means zero or more occurrences of `b`, so `ac` matches with zero `b`s, as do `abc` and `abbbc`. Do not confuse it with `ab+c`, which requires at least one `b`, or `ab?c`, which allows zero or one."
+        },
+        {
+          "id": "a15",
+          "type": "fill",
+          "marks": 2,
+          "topic": "Regular expressions",
+          "prompt": "Write an extended regular expression (ERE) that matches a line consisting of exactly six digits and nothing else.",
+          "accept": [
+            "^[0-9]{6}$",
+            "^[[:digit:]]{6}$",
+            "^[0-9][0-9][0-9][0-9][0-9][0-9]$"
+          ],
+          "placeholder": "ERE",
+          "explanation": "`^` anchors the start and `$` the end, so a seventh digit cannot sneak in. `[0-9]{6}` or the POSIX class `[[:digit:]]{6}` matches exactly six digits; spelling the class out six times is equivalent. Without anchors, `[0-9]{6}` would also match inside a longer number."
+        },
+        {
+          "id": "a16",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Signals",
+          "prompt": "`kill 4256` is run by the owner of process 4256. Which signal is delivered by default, and what is its usual effect?",
+          "options": [
+            "SIGKILL; the process dies immediately and cannot react.",
+            "SIGTERM; a catchable request to terminate and clean up.",
+            "SIGINT; the same signal as Ctrl+C.",
+            "SIGHUP; the process reloads its configuration."
+          ],
+          "answer": 1,
+          "explanation": "`kill` without `-SIGNAL` sends SIGTERM (15). It is a polite request that a process can catch, clean up after, or ignore. SIGKILL (9) cannot be caught or ignored and should be a last resort; SIGINT is what Ctrl+C sends, and SIGHUP traditionally means the controlling terminal disappeared or a daemon should reload."
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "title": "Section B — Command output and syntax",
+      "kind": "objective",
+      "instructions": "Type the exact output or command. Each question is worth 3 marks.",
+      "questions": [
+        {
+          "id": "b01",
+          "type": "output",
+          "marks": 3,
+          "topic": "Permission decoding",
+          "prompt": "A long listing begins with `-rwxr-xr--`. Give the three-digit octal mode, without a leading zero.",
+          "accept": [
+            "754"
+          ],
+          "placeholder": "e.g. 644",
+          "explanation": "Read the nine permission characters in three groups: owner `rwx` = 4+2+1 = 7, group `r-x` = 4+0+1 = 5, others `r--` = 4+0+0 = 4. The leading `-` is the file type, not a permission, so the mode is 754."
+        },
+        {
+          "id": "b02",
+          "type": "output",
+          "marks": 3,
+          "topic": "awk totals",
+          "prompt": "The file `students.txt` contains the six lines shown below. What does the `awk` command print?",
+          "code": "# students.txt\nAmit CSE 85\nNeha IT 92\nRahul CSE 74\nPriya IT 88\nAnkit ECE 79\nRiya CSE 91\n\n$ awk '{ sum += $3 } END { print sum }' students.txt",
+          "codeLang": "bash",
+          "accept": [
+            "509"
+          ],
+          "placeholder": "number",
+          "explanation": "`awk` adds field 3 of every record: 85 + 92 + 74 + 88 + 79 + 91 = 509. The `END` block runs once after the last record, so `print sum` prints a single number."
+        },
+        {
+          "id": "b03",
+          "type": "fill",
+          "marks": 3,
+          "topic": "cron fields",
+          "prompt": "A backup must run every day at 02:15. Give the five crontab fields (minute, hour, day of month, month, day of week) only.",
+          "accept": [
+            "15 2 * * *",
+            "15 02 * * *"
+          ],
+          "placeholder": "five fields",
+          "explanation": "The five fields are minute 15, hour 2, every day of the month `*`, every month `*`, and every day of the week `*`. The line is therefore `15 2 * * *`. Putting the command after the fields is correct in a crontab, but the question asks for the schedule fields alone."
+        },
+        {
+          "id": "b04",
+          "type": "fill",
+          "marks": 3,
+          "topic": "Processes and jobs",
+          "prompt": "After `sleep 100 &`, the shell reports `[1] 4256`. Write the command that sends the default termination signal to that process **by PID**.",
+          "accept": [
+            "kill 4256",
+            "kill -TERM 4256",
+            "kill -15 4256",
+            "kill -s TERM 4256"
+          ],
+          "placeholder": "command",
+          "explanation": "In `[1] 4256`, `1` is the job number and `4256` is the process ID. `kill 4256` sends SIGTERM by default; `kill -TERM 4256` and `kill -15 4256` name the same signal explicitly. `kill %1` would use the job number instead, which the question excludes."
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "title": "Section C — Applied objective questions",
+      "kind": "objective",
+      "instructions": "Read the scenario and choose or type the best answer. Each question is worth 4 marks.",
+      "questions": [
+        {
+          "id": "c01",
+          "type": "mcq",
+          "marks": 4,
+          "topic": "Pipeline reasoning",
+          "prompt": "`students.csv` has the header `Roll,Name,Branch,Marks` followed by six rows: three CSE, two IT and one ECE. Which output does this pipeline produce?",
+          "code": "cut -d ',' -f 3 students.csv | tail -n +2 | sort | uniq -c",
+          "codeLang": "bash",
+          "options": [
+            "`3 CSE`, `1 ECE`, `2 IT`, one per line in that order",
+            "`2 CSE`, `1 ECE`, `3 IT`, one per line in that order",
+            "`3 CSE`, `2 IT`, `1 ECE`, one per line in that order",
+            "`6`, the total number of data rows"
+          ],
+          "answer": 0,
+          "explanation": "`cut -d ',' -f 3` selects the branch column, `tail -n +2` drops the header, `sort` groups equal branches, and `uniq -c` counts each run. The sorted branch names are CSE, ECE and IT, with counts 3, 1 and 2. The header would otherwise appear as a `Branch` line, and `uniq -c` without the sort would count only adjacent repeats."
+        },
+        {
+          "id": "c02",
+          "type": "output",
+          "marks": 4,
+          "topic": "sed captures",
+          "prompt": "What does this command print?",
+          "code": "printf '%s\\n' '2026-12-19' | sed -E 's#([0-9]{4})-([0-9]{2})-([0-9]{2})#\\3/\\2/\\1#'",
+          "codeLang": "bash",
+          "accept": [
+            "19/12/2026"
+          ],
+          "placeholder": "date",
+          "explanation": "`-E` enables extended regular expressions, and `#` is used as the `s` delimiter so the slashes in the replacement need no escaping. The three capture groups are year, month and day; `\\3/\\2/\\1` prints them in reverse order separated by slashes, giving `19/12/2026`."
+        },
+        {
+          "id": "c03",
+          "type": "mcq",
+          "marks": 4,
+          "topic": "Archives",
+          "prompt": "Which command creates `project-2026.tar.gz` from the directory `project/` using gzip compression?",
+          "options": [
+            "`tar -czf project-2026.tar.gz project`",
+            "`tar -xzf project-2026.tar.gz project`",
+            "`tar -cjf project-2026.tar.gz project`",
+            "`gzip project/ > project-2026.tar.gz`"
+          ],
+          "answer": 0,
+          "explanation": "`tar -czf archive name` means create (`c`), gzip (`z`), write to the following file (`f`), then archive `project`. `-x` extracts instead of creating, `-j` selects bzip2 rather than gzip, and piping a directory into `gzip` does not create a tar archive."
+        },
+        {
+          "id": "c04",
+          "type": "output",
+          "marks": 4,
+          "topic": "awk CSV averages",
+          "prompt": "`students.csv` contains the header `Roll,Name,Branch,Marks` and six data rows (three CSE, two IT, one ECE). What does this command print?",
+          "code": "awk -F ',' '$3 == \"CSE\" { sum += $4; n++ } END { printf \"%.2f\\n\", sum / n }' students.csv",
+          "codeLang": "bash",
+          "accept": [
+            "83.33"
+          ],
+          "placeholder": "number",
+          "explanation": "The pattern keeps only rows whose third comma-separated field is exactly `CSE`, so the header and the other branches are ignored. The three CSE marks are 85, 74 and 91, giving 250 / 3 = 83.3333; `printf \"%.2f\"` rounds that to `83.33`."
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "title": "Section D — Written answers",
+      "kind": "written",
+      "instructions": "Answer on paper first. Model answers and marking points are revealed after you submit.",
+      "questions": [
+        {
+          "id": "d01",
+          "type": "written",
+          "marks": 8,
+          "topic": "Filesystem hierarchy, inodes and links",
+          "prompt": "**(a)** State the purpose of `/etc`, `/var`, `/proc` and `/tmp` in the Filesystem Hierarchy Standard.\n**(b)** Explain what an inode stores and what a directory entry maps.\n**(c)** Compare a hard link and a symbolic link for `data.txt`: give the command that creates each, and state what happens to the second name when the original `data.txt` is deleted.",
+          "modelAnswer": "**(a) Directory roles**\n\n- `/etc` holds system-wide configuration files such as `/etc/passwd`, `/etc/fstab` and `/etc/hosts`. It is text configuration, not user data.\n- `/var` holds data that changes while the system runs: logs in `/var/log`, mail queues, spool directories, caches and databases.\n- `/proc` is a virtual file system provided by the kernel. It has no disk blocks; entries such as `/proc/1/status` and `/proc/meminfo` expose live process and kernel information.\n- `/tmp` is a world-writable scratch area for temporary files. Its sticky bit lets users delete only their own files, and cleaners may remove old entries at reboot.\n\n**(b) Inodes and directory entries**\n\nAn inode stores the metadata of one file: file type, permission bits, owner UID and group GID, size, link count, access/modification/status-change timestamps, and the locations of the data blocks. It does **not** store the file name. A directory is a table that maps each name to an inode number; the name is called a hard link to the inode.\n\n**(c) Hard link versus symbolic link**\n\n```bash\nln data.txt data-hard.txt       # hard link: second name for the same inode\nln -s data.txt data-soft.txt    # symbolic link: a file whose content is the path \"data.txt\"\n```\n\n| | Hard link | Symbolic link |\n|---|---|---|\n| Points to | the same inode | a path name |\n| After `rm data.txt` | data remain reachable as `data-hard.txt`; link count drops from 2 to 1 | `data-soft.txt` becomes a dangling link; opening it fails with `No such file or directory` |\n| Crosses file systems? | No | Yes |\n| Can link to a directory? | Not by ordinary users | Yes |\n",
+          "markingPoints": [
+            "Award 2 marks for the four directory roles; `/proc` must be described as virtual/kernel-provided.",
+            "Award 2 marks for inode contents (metadata and block pointers, not the name) and the name-to-inode mapping in a directory.",
+            "Award 2 marks for correct creation commands `ln data.txt data-hard.txt` and `ln -s data.txt data-soft.txt`.",
+            "Award 2 marks for the deletion behaviour: the hard link keeps the data through the remaining link; the symbolic link dangles."
+          ]
+        },
+        {
+          "id": "d02",
+          "type": "written",
+          "marks": 8,
+          "topic": "Permissions, umask and special bits",
+          "prompt": "A file `report.txt` has listing `-rw-r-----`, is owned by `amit`, and has group `devs`. A directory `shared` has listing `drwxrws---` with group `devs`.\n**(a)** Give the octal mode of `report.txt`.\n**(b)** Write a symbolic `chmod` command that adds execute permission for the owner and group and removes read permission for others, changing nothing else.\n**(c)** With `umask 027`, what mode does a newly created regular file get, and what mode does a newly created directory get?\n**(d)** Explain what the `s` in the directory mode does, and why members of `devs` also need group write permission on the directory to create files in it.",
+          "modelAnswer": "**(a)** `-` type, owner `rw-` = 4+2 = 6, group `r--` = 4, others `---` = 0. The octal mode is **640**.\n\n**(b)** ```bash\nchmod ug+x,o-r report.txt\n# or equivalently: chmod u+x,g+x,o-r report.txt\n```\n\nThe result is `-rwxr-x---`, octal 750.\n\n**(c)** A new file starts from 666 and a new directory from 777; the kernel clears the bits present in the umask (027 = group write, other read/write/execute).\n\n- File: `666 & ~027` = 666 with 020 and 007 removed = **640** (`-rw-r-----`).\n- Directory: `777 & ~027` = **750** (`drwxr-x---`).\n\nThe execute bit on a directory is what lets a user traverse it and reach entries inside.\n\n**(d)** The `s` in the group position is **SGID**. New files created in `shared` inherit the directory's group `devs` instead of the creator's primary group; new subdirectories also inherit the SGID bit so the rule continues down the tree. Directive: `chmod g+s shared` (or the numeric `2770`).\n\nCreating an entry means modifying the directory itself, which requires **write** permission on it. Group **execute** is also needed to enter and use the directory. Members therefore need `rwx` on the directory, hence `drwxrws---` (2770) with group `devs`.\n",
+          "markingPoints": [
+            "Award 2 marks for 640 with the 4/2/1 arithmetic shown.",
+            "Award 2 marks for a correct symbolic command such as `chmod ug+x,o-r report.txt` and the resulting 750.",
+            "Award 2 marks for umask results 640 (file) and 750 (directory), starting from 666 and 777.",
+            "Award 2 marks for SGID group inheritance on new files and subdirectories, plus the need for group write and execute on the directory."
+          ]
+        },
+        {
+          "id": "d03",
+          "type": "written",
+          "marks": 8,
+          "topic": "Streams, redirection and pipelines",
+          "prompt": "**(a)** Explain the difference between `>` and `>>`, and between `2>` and `2>&1`. Why does `cmd 2>&1 > out` not send standard error to `out`?\n**(b)** Write a here-document that feeds exactly three lines (`alpha`, `beta`, `gamma`) to `wc -l`, and state the output.\n**(c)** `students.txt` has six lines with fields `Name Branch Marks` (total marks 509). Write a pipeline that prints the three highest marks in descending order, and an `awk` program that prints the total and the average to four decimal places.",
+          "modelAnswer": "**(a) Redirection**\n\n- `>` opens and **truncates** the file, then points file descriptor 1 (stdout) at it. `>>` opens the file for **append** and creates it if missing.\n- `2> file` redirects file descriptor 2 (stderr). `2>&1` makes descriptor 2 a **duplicate of whatever descriptor 1 currently points to**.\n\nRedirections are applied left to right. In `cmd 2>&1 > out`, `2>&1` is evaluated first, while stdout still points to the terminal, so stderr is sent to the terminal. Then `> out` moves only stdout to `out`. To capture both, write `cmd > out 2>&1` (or `cmd &> out`).\n\n**(b) Here-document**\n\n```bash\nwc -l <<'EOF'\nalpha\nbeta\ngamma\nEOF\n```\n\nOutput: `3`. Quoting `'EOF'` prevents expansion inside the body; `<<-` would instead strip leading TABs from each line.\n\n**(c) Top three and totals**\n\n```bash\nsort -k3,3nr students.txt | head -n 3\n```\n\nMarks are field 3: `sort` orders by field 3 numerically and in reverse; `head -n 3` keeps `Neha IT 92`, `Riya CSE 91` and `Priya IT 88`, in that order.\n\n```awk\n{ sum += $3 }\nEND { printf \"total=%d average=%.4f\\n\", sum, sum / NR }\n```\n\nRunning `awk -f report.awk students.txt` prints `total=509 average=84.8333`. `NR` is 6 here; if a header line existed it would have to be skipped with `NR > 1` so it is not counted in the average.\n",
+          "markingPoints": [
+            "Award 2 marks for `>` truncate versus `>>` append, and for `2>&1` duplicating the current stdout.",
+            "Award 2 marks for explaining left-to-right order in `cmd 2>&1 > out` (stderr goes to the terminal) and the correct `> out 2>&1`.",
+            "Award 2 marks for a valid here-document and the output `3`.",
+            "Award 2 marks for the top-three pipeline and an `awk` END block producing total 509 and average 84.8333."
+          ]
+        },
+        {
+          "id": "d04",
+          "type": "written",
+          "marks": 8,
+          "topic": "Regular expressions, sed and Perl",
+          "prompt": "**(a)** Write extended regular expressions (EREs) for:\n1. a line containing only `UNIX`, `Linux` or `Solaris`;\n2. a string of exactly two uppercase letters followed by exactly four digits;\n3. the word `cat` or `dog`, optionally plural.\n**(b)** Given the line `2026-12-19`, write a `sed -E` command that prints `19/12/2026` using capture groups.\n**(c)** Explain the Perl binding operator `=~`. Write a one-liner that prints the lines of `students.txt` containing `CSE`, and a second one-liner that replaces every `UNIX` with `Linux`.",
+          "modelAnswer": "**(a) EREs**\n\n1. `^(UNIX|Linux|Solaris)$` — the group limits the alternation and the anchors force the whole line to be one of the three names.\n2. `^[A-Z]{2}[0-9]{4}$` — exactly two uppercase letters, then exactly four digits. `[[:upper:]]{2}[[:digit:]]{4}` is equivalent.\n3. `^(cat|dog)s?$` — `s?` allows zero or one plural `s`; without the group, `cat|dogs?` would match `cat` or `dog`/`dogs` but not `cats`.\n\n**(b) Reordering a date with sed**\n\n```bash\nprintf '%s\\n' '2026-12-19' | sed -E 's#([0-9]{4})-([0-9]{2})-([0-9]{2})#\\3/\\2/\\1#'\n```\n\n`-E` enables `+`, `?`, `|`, groups and `{n}` without backslashes. The three parenthesised groups capture year, month and day; in the replacement `\\1`, `\\2`, `\\3` refer to them, so the output is `19/12/2026`. The `#` delimiter avoids escaping the slashes.\n\n**(c) Perl**\n\nPerl's binding operator is `=~`, not `=`: `$line =~ /CSE/` asks whether the scalar `$line` matches the pattern. `!~` is the negated form. `=~` is also used by `s///` and `tr///`.\n\n```bash\nperl -ne 'print if /CSE/' students.txt\nperl -pe 's/UNIX/Linux/g' input.txt\n```\n\n`-n` wraps the program in a read loop without printing automatically, so `print if /CSE/` acts like `grep CSE`. `-p` also prints each line after the program runs, so the substitution appears in the output; `/g` replaces every occurrence on a line. Add `i` after the closing delimiter (`/unix/i`) for case-insensitive matching. Captures use `$1`, `$2`, as in `perl -ne 'print \"$1\\n\" if /ID: (\\d+)/'`.\n",
+          "markingPoints": [
+            "Award 2 marks for the three EREs: anchored alternation, two uppercase plus four digits, and optional plural.",
+            "Award 2 marks for the `sed -E` command with three capture groups and a reversed replacement.",
+            "Award 2 marks for explaining `=~` as the binding operator and the difference between `-ne` and `-pe`.",
+            "Award 2 marks for both correct one-liners, including global substitution with `/g`."
+          ]
+        },
+        {
+          "id": "d05",
+          "type": "written",
+          "marks": 8,
+          "topic": "Processes, cron and networking",
+          "prompt": "**(a)** A long job is started with `./analyse.sh &` and the shell prints `[1] 4256`. Explain the difference between `1` and `4256`, and give commands to list jobs, bring the job to the foreground, and keep it running after you log out.\n**(b)** Write a crontab line that runs `/opt/lab/bin/report.sh` at 02:15 every day and appends both standard output and standard error to `/var/log/report.log`. Explain why cron jobs should use absolute paths and explicit redirection.\n**(c)** For the host `db.example.com`, name the file that maps names to addresses locally and the file that lists DNS servers. Give one command to query DNS for the host and one command to show listening TCP sockets.",
+          "modelAnswer": "**(a) Job number and PID**\n\n`1` is the **job number** used by the shell's job-control commands (`%1`). `4256` is the **process ID** assigned by the kernel. They identify different things: a job can contain a pipeline of several processes, each with its own PID.\n\n```bash\njobs            # list jobs and their states\nfg %1           # bring job 1 to the foreground\nbg %1           # continue a stopped job in the background\nnohup ./analyse.sh > analyse.log 2>&1 &\ndisown %1       # optional: remove the job from the shell's table\n```\n\n`nohup` makes the process ignore SIGHUP and redirects output if stdout is a terminal; `disown` removes the job from the shell's table so logout does not send SIGHUP. A plain `&` job normally receives SIGHUP when the interactive shell exits.\n\n**(b) cron**\n\n```cron\n15 2 * * * /opt/lab/bin/report.sh >> /var/log/report.log 2>&1\n```\n\nFields: minute 15, hour 2, every day, every month, every weekday. Cron starts jobs with a minimal environment, a different current directory and no terminal. A bare command name may not be found because `PATH` is short, relative paths resolve somewhere unexpected, and unredirected output is mailed or discarded. Absolute paths and explicit `>> ... 2>&1` make the job predictable.\n\n**(c) Name resolution and sockets**\n\n- `/etc/hosts` maps names to addresses locally and is consulted before DNS in the usual `hosts: files dns` order from `/etc/nsswitch.conf`.\n- `/etc/resolv.conf` lists the DNS servers (`nameserver 192.0.2.53`) and search domains.\n- `dig db.example.com` (or `host db.example.com`, or `getent hosts db.example.com`) queries DNS.\n- `ss -ltn` lists listening TCP sockets with numeric ports; `ss -ltnp` adds the owning process when permitted.\n",
+          "markingPoints": [
+            "Award 2 marks for distinguishing job number 1 from PID 4256 and giving `jobs` and `fg %1`.",
+            "Award 2 marks for a logout-safe command using `nohup` or `disown`, with output redirected.",
+            "Award 2 marks for the exact cron line `15 2 * * *` plus the explanation of minimal PATH, cwd and redirection.",
+            "Award 2 marks for `/etc/hosts` and `/etc/resolv.conf`, plus one valid DNS query and `ss -ltn`."
+          ]
+        }
+      ]
+    }
+  ]
+}

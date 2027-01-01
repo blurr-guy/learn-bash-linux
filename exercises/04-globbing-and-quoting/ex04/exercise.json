@@ -1,0 +1,20 @@
+{
+  "id": "04-globbing-and-quoting/ex04",
+  "num": 4,
+  "title": "Preview a glob cleanup",
+  "difficulty": "Hard",
+  "minutes": 11,
+  "prompt": "Write a script `preview.sh DIR EXT` that previews removing files ending in `.EXT` directly inside DIR, without deleting anything.\n\n- Consider `DIR/*.EXT` exactly as the shell globs it (for example `preview.sh build tmp` looks at `build/*.tmp`). Only regular files are reported; directories or other non-regular matches are skipped.\n- Print `would remove <path>` for each regular matching file, where `<path>` is `DIR/*.EXT` expanded as the shell produces it (so it starts with the DIR argument).\n- Print the lines in ascending byte order (LC_ALL=C).\n- If there are no regular matching files, print exactly `no matches`.\n- EXT must be non-empty and contain no `/`; otherwise print `preview.sh: bad extension: <EXT>` on stderr and exit 2.\n- DIR missing or not a directory: print `preview.sh: not a directory: <DIR>` on stderr and exit 1. Wrong argument count: print `usage: preview.sh DIR EXT` on stderr and exit 2.",
+  "requirements": [
+    "Only regular files matching `DIR/*.EXT` are listed, each as `would remove <path>`.",
+    "Names with spaces are kept intact; a directory whose name matches `*.EXT` is skipped.",
+    "No matches prints `no matches`; bad extension exits 2; missing directory exits 1."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments, the extension (reject empty or containing `/`) and the directory before globbing.",
+    "Enable `shopt -s nullglob`, build `matches=(\"$dir\"/*.\"$ext\")`, and loop with `[ -f \"$f\" ] || continue`.",
+    "Collect the output lines in a temp file and sort them with `LC_ALL=C sort`; if the file is empty print `no matches`."
+  ],
+  "solution_explanation": "The array with `nullglob` safely holds names with spaces and disappears when nothing matches. Testing `-f` removes directories without touching them. Sorting the `would remove` lines in the C locale gives deterministic output; a non-empty file decides whether `no matches` is printed."
+}

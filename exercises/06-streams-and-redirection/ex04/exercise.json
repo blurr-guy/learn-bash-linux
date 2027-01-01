@@ -1,0 +1,20 @@
+{
+  "id": "06-streams-and-redirection/ex04",
+  "num": 4,
+  "title": "Keep raw input, print non-blank lines",
+  "difficulty": "Hard",
+  "minutes": 9,
+  "prompt": "Write a script that reads stdin and:\n- saves every input line, including blank and whitespace-only lines, to `raw.txt` unchanged;\n- prints only lines that contain at least one non-whitespace character to stdout, in order.\n\nThe script takes no arguments and exits 0. Blank lines and lines made only of spaces are dropped from stdout but kept in `raw.txt`.",
+  "requirements": [
+    "`raw.txt` is an exact copy of stdin.",
+    "stdout contains only the non-blank lines, each unchanged.",
+    "Whitespace-only lines (spaces or tabs) are not printed."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Use `tee raw.txt` first so both streams get the same input.",
+    "`awk 'NF'` prints a line only when it has at least one field (non-whitespace text).",
+    "Do not modify the kept lines; print `$0` exactly."
+  ],
+  "solution_explanation": "`tee` saves the unmodified input. The piped copy goes to awk, whose default field splitting treats spaces and tabs as separators, so `NF` is zero only for blank or whitespace-only lines."
+}

@@ -1,0 +1,115 @@
+{
+  "module": "35-c-projects-and-make",
+  "title": "C Projects and Make — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "default target",
+      "prompt": "Which target does plain `make` build by default?",
+      "options": [
+        "The target named `all` always",
+        "The first target that does not start with a dot",
+        "The `clean` target",
+        "Every target in the file"
+      ],
+      "answer": 1,
+      "explanation": "Make uses the first ordinary target as the default goal; convention puts `all` first."
+    },
+    {
+      "id": "q02",
+      "type": "fill",
+      "topic": "recipe prefix",
+      "prompt": "Which single character must recipe lines in a Makefile begin with?",
+      "accept": [
+        "tab",
+        "\\t"
+      ],
+      "explanation": "Recipes require a literal tab character, not spaces."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "phony target",
+      "prompt": "A target listed in `.PHONY` is always considered out of date, so its recipe runs even if a file with that name exists.",
+      "answer": true,
+      "explanation": "Phony targets bypass timestamp checks and prevent conflicts with real files."
+    },
+    {
+      "id": "q04",
+      "type": "fill",
+      "topic": "target automatic variable",
+      "prompt": "Which automatic variable expands to the current rule's target name?",
+      "accept": [
+        "$@"
+      ],
+      "explanation": "`$@` holds the target; `$<` is the first prerequisite and `$^` is all prerequisites."
+    },
+    {
+      "id": "q05",
+      "type": "fill",
+      "topic": "first prerequisite",
+      "prompt": "Which automatic variable expands to the first prerequisite of the current rule?",
+      "accept": [
+        "$<"
+      ],
+      "explanation": "`$<` names the first prerequisite, commonly the source file in a compile rule."
+    },
+    {
+      "id": "q06",
+      "type": "multi",
+      "topic": "good Makefile practice",
+      "prompt": "Which are good practices in a C project Makefile? Select all that apply.",
+      "options": [
+        "Use `CC ?= gcc` and `CFLAGS ?= ...` instead of hard-coding flags in every recipe",
+        "List included headers as prerequisites of object files or generate `.d` files",
+        "Mark `clean` and `all` as `.PHONY`",
+        "Use `rm -rf /` in clean to guarantee removal"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Variables, accurate header dependencies and `.PHONY` are good practice; destructive clean rules are dangerous and wrong."
+    },
+    {
+      "id": "q07",
+      "type": "mcq",
+      "topic": "pattern rule",
+      "prompt": "What does the pattern rule `%.o: %.c` describe?",
+      "options": [
+        "A rule that builds any matching `.o` from the corresponding `.c` file",
+        "A rule that runs only for files named `%.o`",
+        "A phony target for deleting objects",
+        "A variable named `%`"
+      ],
+      "answer": 0,
+      "explanation": "Pattern rules match stems: `main.o` can be built from `main.c`, with `$*` equal to `main`."
+    },
+    {
+      "id": "q08",
+      "type": "fill",
+      "topic": "immediate assignment",
+      "prompt": "Which assignment operator expands the right-hand side immediately when the variable is defined?",
+      "accept": [
+        ":="
+      ],
+      "explanation": "`:=` performs simple (immediate) expansion; `=` defers expansion until use."
+    },
+    {
+      "id": "q09",
+      "type": "order",
+      "topic": "rebuild after header edit",
+      "prompt": "Put the steps that make follow when you edit a header included by main.o and run make.",
+      "items": [
+        "Read the Makefile and choose the default goal",
+        "Compare modification times of targets and prerequisites",
+        "Notice that the edited header is newer than main.o",
+        "Run the recipe that recompiles main.c into main.o",
+        "Relink the executable because main.o is now newer than it"
+      ],
+      "explanation": "Make walks dependencies, compares timestamps, updates stale objects and then relinks the dependents."
+    }
+  ]
+}

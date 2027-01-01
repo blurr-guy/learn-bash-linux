@@ -1,0 +1,20 @@
+{
+  "id": "36-c-memory-management/ex04",
+  "num": 4,
+  "title": "Dynamic vector report",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `vector-report.sh FILE` that reads a text file of item lines and reports them sorted by name. Validate exactly one non-empty argument, else print `usage: vector-report.sh FILE` on stderr and exit 2 with no stdout. If FILE is missing, not a regular file or unreadable print `vector-report.sh: cannot read: <FILE>` on stderr and exit 1 with no stdout. Compile and run a C program that reads FILE line by line, stripping trailing newline and one trailing carriage return, skipping empty lines and lines whose first character is `#`, and parsing every other line as exactly two whitespace-separated fields: `name` matching `^[A-Za-z0-9_-]+$` with at most 31 bytes, and `value` a signed 64-bit decimal integer parseable by `strtoll`. On the first invalid line print `vector-report.sh: bad line <line-number>: <cleaned line>` on stderr and exit 2 with no stdout. Store valid entries in a heap-allocated array of structs that grows by doubling capacity with `realloc` (initial capacity 4; check every allocation), sort entries by name in C byte order with `qsort`, print one line per entry `item <name> value=<value>`, then `count=<n> total=<sum>`, and free all memory. An empty or comments-only file prints only `count=0 total=0`. The C program must read the FILE path from `argv[1]` and compile with `gcc -std=c11 -Wall -Wextra -Werror`.",
+  "requirements": [
+    "Valid files with comments, blank lines and unsorted items print entries in C byte order, followed by the correct count and total; negative values are included in the total.",
+    "CRLF line endings work; empty and comments-only files print only `count=0 total=0`; names with hyphens and underscores are preserved.",
+    "Missing or non-numeric values, extra fields and invalid names report the exact cleaned line with its physical line number and exit 2 with empty stdout; missing files/directories exit 1 with the cannot-read message; usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and non-empty FILE, then `[ -f \"$file\" ] && [ -r \"$file\" ]`. Write C with a temp dir and EXIT trap; use `fgets(line, sizeof line, fp)` and increment `lineno` for every read line.",
+    "Strip `\\n` and then one `\\r` at the end of the line, skip empty lines and `line[0] == '#'`. Parse with `sscanf(line, \"%31s %lld %c\", name, &value, &extra) == 2` and validate name bytes with `isalnum`/`_`/`-` manually (cast to `unsigned char` for `isalnum`). On error `fprintf(stderr, \"vector-report.sh: bad line %d: %s\\n\", lineno, line);` then free array and return 2.",
+    "Define `typedef struct { char name[32]; long long value; } Item;`. Grow with a temporary `realloc` when `count == cap`, copy name with `snprintf(items[count].name, sizeof items[count].name, \"%s\", name)`, then `qsort(items, count, sizeof *items, cmp)` where `cmp` uses `strcmp` on the name fields. Print items and total, then `free(items)`."
+  ],
+  "solution_explanation": "Reading lines into a fixed buffer and parsing with `sscanf` plus a trailing `%c` captures extra fields without writing a tokenizer. A struct array with separate count and capacity demonstrates dynamic growth and `qsort` comparator usage. Because output happens only after the whole file is parsed and sorted, a malformed line never leaves partial stdout; freeing the array on both success and error paths keeps ownership simple."
+}

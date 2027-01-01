@@ -1,0 +1,22 @@
+{
+  "id": "14-archives-and-transfer/ex04",
+  "num": 4,
+  "title": "Build, checksum, restore and verify a backup",
+  "difficulty": "Hard",
+  "minutes": 12,
+  "prompt": "Write a small backup routine that proves its own work. Starting from the `backup-src` fixture in your scratch directory, the script must:\n\n1. Create `backup.tar.gz` containing `backup-src`, excluding the `cache` directory.\n2. Save a SHA-256 manifest named `backup.tar.gz.sha256` in standard `sha256sum` output format (`<digest>  backup.tar.gz`).\n3. Extract the archive into a directory named `restore`, so the restored tree is `restore/backup-src/...`.\n4. Verify the manifest with `sha256sum -c` and compare the restored tree against `backup-src` (ignoring `cache`).\n\nPrint exactly four lines reporting the result:\n\n```text\nARCHIVE=backup.tar.gz\nFILES=6\nCHECKSUM=OK\nRESTORE=OK\n```\n\nUse the real results of the checks (print `CHECKSUM=OK` / `RESTORE=OK` only when the verification succeeds; otherwise the corresponding value is `FAIL`). `FILES` is the number of regular files stored in the archive.",
+  "requirements": [
+    "Run entirely inside the scratch directory using the relative paths `backup-src`, `backup.tar.gz`, `backup.tar.gz.sha256` and `restore`.",
+    "Exclude `cache` from `backup.tar.gz` (no cache member may be stored) and write a valid `sha256sum` manifest for the archive.",
+    "Extract the archive into `restore/` so `restore/backup-src` exists and matches `backup-src` without `cache`.",
+    "Print exactly the four lines in the order shown, with `FILES=6`, `CHECKSUM=OK` and `RESTORE=OK` for the fixture.",
+    "Exit with status 0 and write nothing to standard error."
+  ],
+  "fixtures": ["backup-src"],
+  "hints": [
+    "Build the archive with `tar -czf backup.tar.gz --exclude='cache' backup-src`, then `sha256sum backup.tar.gz > backup.tar.gz.sha256`. Create `restore` with `mkdir -p restore` before `tar -xzf backup.tar.gz -C restore`.",
+    "Count the regular files from `tar -tzf backup.tar.gz | grep -v '/$' | wc -l`. `sha256sum -c backup.tar.gz.sha256` succeeds when the digest matches; `diff -r -x cache backup-src restore/backup-src` succeeds when the restore is exact.",
+    "Use `if command; then printf 'CHECKSUM=OK\\n'; else printf 'CHECKSUM=FAIL\\n'; fi` around each check so the script prints the report and still exits 0. Remember the four `printf` lines for the labels."
+  ],
+  "solution_explanation": "The solution creates the gzip archive with the cache excluded, records its SHA-256 in standard manifest format, restores into `restore/` and then performs both verifications with `if`. Counting non-directory members gives six. The checker compares the four output lines, checks the archive with `gzip -t`, runs `sha256sum -c` independently, confirms no cache path was extracted or stored, and compares the restored tree with a pristine copy of the fixture minus `cache` using `diff -r`."
+}

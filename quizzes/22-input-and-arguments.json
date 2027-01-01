@@ -1,0 +1,109 @@
+{
+  "module": "22-input-and-arguments",
+  "title": "Input and Arguments — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "read -r",
+      "prompt": "Why is `read -r` preferred over plain `read` in scripts?",
+      "options": [
+        "It reads faster",
+        "It stops backslash escapes from being interpreted",
+        "It reads raw bytes without splitting",
+        "It ignores the newline"
+      ],
+      "answer": 1,
+      "explanation": "Without -r, a backslash escapes the next character and can join continuation lines; -r preserves the input literally."
+    },
+    {
+      "id": "q02",
+      "type": "mcq",
+      "topic": "IFS",
+      "prompt": "What does `IFS= read -r line` preserve compared with `read -r line`?",
+      "options": [
+        "Leading and trailing whitespace",
+        "Only tabs",
+        "Backslashes",
+        "Binary NUL bytes"
+      ],
+      "answer": 0,
+      "explanation": "An empty IFS disables field splitting and whitespace trimming, so the entire line goes unchanged into line."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "read EOF",
+      "prompt": "At end of file without a trailing newline, `read` assigns the partial line but returns non-zero.",
+      "answer": true,
+      "explanation": "That is why loops use `while IFS= read -r line || [ -n \"$line\" ]`."
+    },
+    {
+      "id": "q04",
+      "type": "output",
+      "topic": "shift",
+      "prompt": "What does `set -- a b c; shift 2; echo \"$# $1\"` print?",
+      "accept": [
+        "1 c",
+        "1 c\\n"
+      ],
+      "explanation": "shift 2 drops a and b, leaving one argument c."
+    },
+    {
+      "id": "q05",
+      "type": "fill",
+      "topic": "getopts",
+      "prompt": "Which variable holds the argument of an option that requires one in getopts?",
+      "accept": [
+        "OPTARG",
+        "$OPTARG"
+      ],
+      "explanation": "getopts stores the option argument in OPTARG."
+    },
+    {
+      "id": "q06",
+      "type": "mcq",
+      "topic": "getopts errors",
+      "prompt": "With `getopts ':n:' opt` and a missing argument to `-n`, what are opt and OPTARG?",
+      "options": [
+        ": and n",
+        "? and n",
+        "? and unset",
+        "n and empty"
+      ],
+      "answer": 0,
+      "explanation": "A leading colon selects silent mode: missing argument sets opt to `:` and OPTARG to the option letter."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "safe argument handling",
+      "prompt": "Which practices handle arguments and input safely? Select all that apply.",
+      "options": [
+        "Check `$#` before using `$1`",
+        "Forward arguments as `\"$@\"`",
+        "Use `--` before a filename that may start with -",
+        "Parse arguments with `eval` so all quoting is preserved"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Validation, quoting and `--` are safe. `eval` on user input enables command injection and should never be used for argument parsing."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "while read pipeline",
+      "prompt": "Put the steps of a safe file-reading loop in order.",
+      "items": [
+        "Redirect the file into the while loop",
+        "Read one line with IFS= read -r line",
+        "Also enter the body for a final unterminated line",
+        "Process the line in the current shell"
+      ],
+      "explanation": "`while IFS= read -r line || [ -n \"$line\" ]; do ...; done < file` keeps the loop in the current shell so variable updates persist."
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "module": "10-sed-stream-editor",
+  "title": "sed Stream Editor and Diffs — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "Substitution",
+      "prompt": "What does `sed 's/cat/dog/' file` do to a line containing `cat cat`?",
+      "options": [
+        "Replaces both cats",
+        "Replaces only the first cat on that line",
+        "Replaces cat only on line 1",
+        "Deletes the line"
+      ],
+      "answer": 1,
+      "explanation": "Without `g`, sed's substitution replaces only the first match on each line. `s/cat/dog/g` replaces all."
+    },
+    {
+      "id": "q02",
+      "type": "mcq",
+      "topic": "Flags",
+      "prompt": "Which command prints only lines 2 through 4 of file?",
+      "options": [
+        "sed '2,4p' file",
+        "sed -n '2,4p' file",
+        "sed '2,4d' file",
+        "sed -n '2,4' file"
+      ],
+      "answer": 1,
+      "explanation": "`-n` suppresses automatic printing and `2,4p` prints the inclusive address range."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "Deletion",
+      "prompt": "`sed '/^#/d' file` prints every line of file except those beginning with `#`.",
+      "answer": true,
+      "explanation": "The regex address selects comment lines, and `d` deletes them from the output stream; all other lines print by default."
+    },
+    {
+      "id": "q04",
+      "type": "output",
+      "topic": "Transliteration",
+      "prompt": "What does `printf 'abc\\\\n' | sed 'y/abc/xyz/'` print?",
+      "accept": [
+        "xyz",
+        "xyz\\n"
+      ],
+      "explanation": "`y` maps each character in the source set to the same position in the target set."
+    },
+    {
+      "id": "q05",
+      "type": "mcq",
+      "topic": "In-place",
+      "prompt": "What does `sed -i.bak 's/old/new/g' notes.txt` leave on disk?",
+      "options": [
+        "Only the edited notes.txt",
+        "Edited notes.txt and original notes.txt.bak",
+        "Only notes.txt.bak",
+        "An error unless -n is given"
+      ],
+      "answer": 1,
+      "explanation": "GNU sed treats `.bak` as the backup suffix: the original is renamed to notes.txt.bak and the edited stream is written to notes.txt."
+    },
+    {
+      "id": "q06",
+      "type": "fill",
+      "topic": "delimiter",
+      "prompt": "In `sed 's|/usr|/opt|g'`, which character is the sed substitution delimiter?",
+      "accept": [
+        "|",
+        "pipe",
+        "vertical bar"
+      ],
+      "explanation": "Any character can replace `/`; choose one absent from the pattern to avoid escaping."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "sed basics",
+      "prompt": "Which statements about sed are correct? Select all that apply.",
+      "options": [
+        "By default it reads input line by line and prints the pattern space",
+        "-n suppresses automatic printing",
+        "p prints the pattern space when reached",
+        "d prints the pattern space and exits"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Default sed prints each pattern space; `-n` disables that; `p` prints on demand; `d` deletes the pattern space and starts the next cycle without printing it."
+    },
+    {
+      "id": "q08",
+      "type": "mcq",
+      "topic": "diff",
+      "prompt": "What is diff's exit status when the two files differ?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "255"
+      ],
+      "answer": 1,
+      "explanation": "diff exits 0 for identical, 1 for different and 2 for trouble such as an unreadable file."
+    },
+    {
+      "id": "q09",
+      "type": "order",
+      "topic": "sed pipeline",
+      "prompt": "Order what sed does for each input line in a simple substitution.",
+      "items": [
+        "Read the next line into the pattern space",
+        "Apply the address check and commands in order",
+        "Print the pattern space unless -n is set or it was deleted",
+        "Clear the pattern space and start the next cycle"
+      ],
+      "explanation": "sed is a loop over lines: read, apply, print, repeat. Deletion skips the print step."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "comm",
+      "prompt": "With both files sorted, which command prints only the lines unique to the second file?",
+      "options": [
+        "comm -12 a b",
+        "comm -13 a b",
+        "comm -23 a b",
+        "comm -3 a b"
+      ],
+      "answer": 1,
+      "explanation": "Columns are 1=only a, 2=only b, 3=both. Suppress columns 1 and 3 with `-13` to keep only lines unique to b."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "19-first-script/ex05",
+  "num": 5,
+  "title": "Shell script sanity checker",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `check-script.sh FILE` that inspects a candidate shell script. Print two lines: `shebang=ok` if line 1 starts with `#!` and contains `bash`; `shebang=other` if line 1 starts with `#!` but does not contain `bash`; `shebang=missing` otherwise. Then run a Bash syntax check on FILE and print `syntax=ok` or `syntax=error`. Exit 0 when syntax is ok, 1 when syntax has errors. Wrong argument count prints `usage: check-script.sh FILE` on stderr and exit 2; a missing or unreadable FILE prints `check-script.sh: cannot read: <FILE>` on stderr and exits 1 with no stdout. Suppress any Bash diagnostic output.",
+  "requirements": [
+    "For readable files, the first output line is shebang=ok, shebang=other or shebang=missing according to line 1.",
+    "The second line is syntax=ok when `bash -n` succeeds, otherwise syntax=error.",
+    "Exit status is 0 after syntax=ok and 1 after syntax=error; bad FILE exits 1 earlier with no stdout; wrong usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments and `[ -f \"$1\" ] && [ -r \"$1\" ]` before printing anything.",
+    "Read only line 1 with `IFS= read -r first < \"$1\" || true`; use a `case` on `$first`: `'#!'*bash*` -> ok, `'#!'*` -> other, `*` -> missing.",
+    "Run `if bash -n \"$1\" 2>/dev/null; then ...` to set the syntax line and exit status."
+  ],
+  "solution_explanation": "Reading a single line detects the shebang without loading the file. Case globs check the `#!` prefix and whether `bash` appears in the line. `bash -n` with stderr suppressed gives an exit status that maps directly to syntax=ok or syntax=error and the script's exit code."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "11-awk-text-processing/ex02",
+  "num": 2,
+  "title": "Branch band report from students.csv",
+  "difficulty": "Medium",
+  "minutes": 8,
+  "prompt": "`students.csv` has a header line followed by one student per line:\n\n```csv\nRoll,Name,Branch,Marks\n101,Amit,CSE,85\n102,Neha,IT,92\n103,Rahul,CSE,74\n104,Priya,IT,88\n105,Ankit,ECE,79\n106,Riya,CSE,91\n```\n\nProduce a **branch-wise** report with awk: for each branch print the branch name, the number of students and the average mark to four decimal places. Print the branches in this fixed order: **CSE, IT, ECE**.\n\nThe exact expected output is:\n\n```text\nCSE 3 83.3333\nIT 2 90.0000\nECE 1 79.0000\n```",
+  "requirements": [
+    "Use awk with `-F,` (or `FS=\",\"`) and skip the header row.",
+    "Group the totals and counts in associative arrays keyed by the branch name (`$3`), summing marks from `$4`.",
+    "Print the three branches in the fixed order CSE, IT, ECE — do not rely on `for (b in array)` order.",
+    "Format each line as `%s %d %.4f`, exit 0 and print nothing to stderr."
+  ],
+  "fixtures": ["students.csv"],
+  "hints": [
+    "With `-F,` the branch is `$3` and the marks are `$4`. Skip the header with the pattern `NR > 1`.",
+    "Accumulate `sum[$3] += $4` and `cnt[$3]++` on each data row. In `END`, walk over the order you want instead of using `for (b in sum)`.",
+    "`split(\"CSE IT ECE\", order)` fills `order[1]`…`order[3]` with the fixed order. Then `for (i = 1; i <= 3; i++) printf \"%s %d %.4f\\n\", order[i], cnt[order[i]], sum[order[i]] / cnt[order[i]]`."
+  ],
+  "solution_explanation": "The pattern `NR > 1` excludes the CSV header. Each data record adds its marks to `sum[$3]` and increments `cnt[$3]`, so CSE gets 250/3, IT 180/2 and ECE 79/1. The `END` block iterates the explicit order array so the rows always appear as CSE, IT, ECE. The checker compares stdout with expected/11-awk-text-processing/ex02.out, which holds 83.3333, 90.0000 and 79.0000."
+}

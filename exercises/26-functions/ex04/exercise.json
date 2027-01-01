@@ -1,0 +1,20 @@
+{
+  "id": "26-functions/ex04",
+  "num": 4,
+  "title": "Palindrome checklist",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `palindrome.sh WORD...` with a function `is_palindrome` that returns 0 when its single argument reads the same forwards and backwards (ASCII case-insensitive, comparing only letters and digits) and 1 otherwise. For each WORD in order print `yes <WORD>` or `no <WORD>`, then print `palindromes=<YES>/<TOTAL>`. Empty arguments and whitespace-only arguments count as `no`. No arguments prints `usage: palindrome.sh WORD...` on stderr and exits 2.",
+  "requirements": [
+    "Case is ignored and spaces/punctuation are ignored when comparing, but the original WORD prints unchanged.",
+    "Empty or punctuation-only arguments print `no`.",
+    "Final line gives the number of yes results over total words."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Inside `is_palindrome`, build a filtered lowercase string with a loop over characters: keep `[a-z0-9]` only.",
+    "If filtered is empty return 1; otherwise compare characters from both ends or build the reversed string and compare.",
+    "Return 0/1 and in the main loop use `if is_palindrome \"$w\"; then yes=$((yes + 1)); echo \"yes $w\"; else echo \"no $w\"; fi`."
+  ],
+  "solution_explanation": "Filtering to lowercase alphanumerics makes the comparison ignore case and punctuation. The function communicates its result through the exit status, and the main loop keeps the original word for display and counts successes."
+}

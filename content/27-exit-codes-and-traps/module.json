@@ -1,0 +1,46 @@
+{
+  "id": "27-exit-codes-and-traps",
+  "num": 27,
+  "part": "B",
+  "title": "Exit Codes and Traps",
+  "tagline": "Return meaningful statuses, enforce strict mode and pipefail, inspect PIPESTATUS, and clean up reliably with traps and signals.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "prerequisites": [
+    "26-functions",
+    "06-streams-and-redirection"
+  ],
+  "objectives": [
+    "Use exit statuses and the conventional codes 0, 1, 2, 126, 127 and 128+N deliberately.",
+    "Apply set -euo pipefail safely and know its exceptions.",
+    "Inspect pipeline stage statuses with PIPESTATUS and pipefail.",
+    "Register EXIT, ERR and signal traps for cleanup and status preservation.",
+    "Send diagnostics to stderr and report failures consistently."
+  ],
+  "sections": [
+    {
+      "file": "01-exit-codes.md",
+      "title": "Exit Status and Exit Codes"
+    },
+    {
+      "file": "02-strict-mode.md",
+      "title": "Strict Mode: errexit, nounset and pipefail"
+    },
+    {
+      "file": "03-pipestatus.md",
+      "title": "Pipelines, PIPESTATUS and pipefail"
+    },
+    {
+      "file": "04-traps-and-cleanup.md",
+      "title": "Traps, Signals and Cleanup"
+    },
+    {
+      "file": "05-stderr-and-reporting.md",
+      "title": "Diagnostics on stderr and Reliable Reporting"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

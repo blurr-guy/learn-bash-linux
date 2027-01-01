@@ -1,0 +1,20 @@
+{
+  "id": "10-sed-stream-editor/ex06",
+  "num": 6,
+  "title": "Tidy a file in place with sed",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `tidy.sh FILE` that rewrites FILE in place (saving the original as FILE.orig) using sed with these transformations applied to each line in order:\n\n1. Strip leading spaces/tabs and trailing spaces/tabs.\n2. Collapse every internal run of spaces and tabs to a single space.\n3. Delete lines that are now empty.\n4. Replace every standalone word `OPEN` with `CLOSED`.\n5. If the file now contains at least one line, print `changed FILE lines=<N>` where N is the number of output lines; if it is empty, print `changed FILE lines=0`.\n\nWrong argument count prints `usage: tidy.sh FILE` on stderr and exits 2. A missing or unreadable file prints `tidy.sh: cannot read: <FILE>` on stderr and exits 1 without creating a backup.",
+  "requirements": [
+    "Leading/trailing whitespace is removed and internal space/tab runs collapse to one space.",
+    "Empty lines disappear; standalone OPEN becomes CLOSED but OPENING and REOPEN stay unchanged.",
+    "FILE.orig keeps the original; the count line reports output lines including zero; errors match the messages and exit codes."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$#`, regular file and readability before editing.",
+    "Use one `sed -E -i.orig` with multiple `-e` expressions; GNU sed `\\b` marks word boundaries for OPEN.",
+    "After sed succeeds, count lines of the new file with `wc -l < \"$1\"` trimmed for the summary."
+  ],
+  "solution_explanation": "Sequential `-e` expressions run in order on each line: trim both ends, squeeze runs, then delete empty lines. `\\bOPEN\\b` matches only the standalone token. `-i.orig` preserves the source. Command substitution with `wc -l` gives the final line count after deletions."
+}

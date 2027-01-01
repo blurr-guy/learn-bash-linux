@@ -1,0 +1,20 @@
+{
+  "id": "35-c-projects-and-make/ex02",
+  "num": 2,
+  "title": "Makefile for an existing source",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `make-build.sh DIR` for an existing single-source C project. DIR must be an existing directory containing `main.c`; otherwise print `make-build.sh: missing project: <DIR>` on stderr and exit 1 with no stdout. The script overwrites `DIR/Makefile` with a Makefile that uses `CC ?= gcc`, `CFLAGS ?= -std=c11 -Wall -Wextra -Werror`, builds `app` from `main.c` via an object file `main.o`, and has `all` and `clean` targets with `.PHONY: all clean`. `clean` must remove `app` and `main.o`. Build silently with `make -s -C DIR` (suppress build output); if make fails print `make-build.sh: build failed: <DIR>` on stderr and exit 1 with no stdout. On success run `DIR/app` normally so its stdout is the script's output. Wrong argument count or empty DIR prints `usage: make-build.sh DIR` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "A valid project builds `app` and `main.o`, prints the program's output, and the Makefile contains strict flags, a clean target and `.PHONY`.",
+    "Running `make -s -C DIR clean` removes both `app` and `main.o` while keeping `main.c`, and a subsequent `make -s -C DIR` rebuilds `app`.",
+    "A source with warnings fails the strict build with the build-failed message, exit 1 and empty stdout; missing projects, directories passed as plain files and wrong arguments produce the exact errors and exit codes."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and non-empty DIR; check `[ -d \"$dir\" ] && [ -f \"$dir/main.c\" ]` before writing anything.",
+    "Write the Makefile with a quoted here-document using real tabs. Make `app` depend on `main.o`, compile `main.o` from `main.c` with `$(CC) $(CFLAGS) -c -o $@ $<`, and link with `$(CC) $(CFLAGS) -o $@ $^`.",
+    "Run `if ! make -s -C \"$dir\" >/dev/null 2>&1; then ...; fi`, then execute `\"$dir/app\"`."
+  ],
+  "solution_explanation": "The existing `main.c` is kept untouched while the Makefile captures the build recipe. Separating compile and link rules produces the intermediate `main.o` that `clean` can remove, and suppressing make output keeps the script's stdout limited to the program. Checking project files up front prevents creating a Makefile in a directory that cannot be built."
+}

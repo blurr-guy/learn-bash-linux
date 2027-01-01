@@ -1,0 +1,20 @@
+{
+  "id": "14-archives-and-transfer/ex01",
+  "num": 1,
+  "title": "Archive the backup folder",
+  "difficulty": "Easy",
+  "minutes": 6,
+  "prompt": "The directory `backup-src` in your scratch directory is a small project tree with configuration, database scripts, docs and a cache folder. Bundle the **whole** directory into one gzip-compressed tar archive named `backup.tar.gz`, stored in the current directory, with the top-level directory `backup-src` preserved inside the archive.\n\nThen print a sorted list of the **regular files** stored in the archive (one per line, archive paths included). Directory entries end in `/` and must not be printed. The expected output for the fixture is:\n\n```text\nbackup-src/cache/thumb1.tmp\nbackup-src/cache/thumb2.tmp\nbackup-src/config/app.conf\nbackup-src/config/db.conf\nbackup-src/db/schema.sql\nbackup-src/db/students.sql\nbackup-src/docs/handbook.md\nbackup-src/docs/policy.txt\n```",
+  "requirements": [
+    "Create `backup.tar.gz` as a gzip-compressed tar archive of the relative directory `backup-src` (do not archive it by an absolute path).",
+    "Print every regular file member of the archive in sorted order, one path per line, without directory entries.",
+    "Exit with status 0 and write nothing to standard error."
+  ],
+  "fixtures": ["backup-src"],
+  "hints": [
+    "`tar -czf backup.tar.gz backup-src` creates the archive. To see what is inside without extracting, list it with `tar -tzf`.",
+    "Directory entries in `tar -tzf` output end with a slash. `grep -v '/$'` removes them, and `sort` puts the remaining file paths in order.",
+    "Pipe the listing into a filter: `tar -tzf backup.tar.gz | grep -v '/$' | sort`. The checker also extracts your archive and compares it with the fixture."
+  ],
+  "solution_explanation": "The script runs from the scratch directory, where `backup-src` is the copied fixture. `tar -czf backup.tar.gz backup-src` stores the whole tree with relative paths. Listing with `tar -tzf`, filtering out lines ending in `/` and sorting gives the required file list. The checker verifies the printed list, tests the gzip stream with `gzip -t`, extracts the archive into a fresh directory and compares the extracted `backup-src` with the fixture using `diff -r`."
+}

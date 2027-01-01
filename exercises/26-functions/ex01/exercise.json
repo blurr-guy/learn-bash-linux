@@ -1,0 +1,20 @@
+{
+  "id": "26-functions/ex01",
+  "num": 1,
+  "title": "Repeat using a function",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `repeat-fn.sh WORD N` with a function `repeat` that prints WORD exactly N times, one per line. N must be an integer from 1 to 20 inclusive (leading zeros allowed) and WORD must be non-empty. On success exit 0. Wrong argument count or invalid WORD/N prints `usage: repeat-fn.sh WORD N` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "The function prints one copy of WORD per line for N lines.",
+    "N with leading zeros works; WORD containing spaces is printed intact.",
+    "Empty WORD, non-numeric or out-of-range N, or wrong argument count exits 2 with usage."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 2`, `[ -n \"$1\" ]`, and `[[ $2 =~ ^[0-9]+$ ]]`; normalize N.",
+    "Define `repeat() { local word=$1 n=$2 i; for ((i=0; i<n; i++)); do printf '%s\\n' \"$word\"; done; }`.",
+    "Call `repeat \"$word\" \"$n\"` after validation."
+  ],
+  "solution_explanation": "A local `word` and `n` isolate the function's parameters from the script; `printf '%s\\n'` prints values literally and the loop runs the requested number of times."
+}

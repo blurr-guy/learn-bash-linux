@@ -1,0 +1,20 @@
+{
+  "id": "18-networking-tools/ex02",
+  "num": 2,
+  "title": "Port to service lookup",
+  "difficulty": "Medium",
+  "minutes": 9,
+  "prompt": "Write a script `port-info.sh FILE PORT` that searches a services-format file for entries on a numeric port.\n\n- Ignore blank lines and whole-line `#` comments. Each data line starts with `name port/proto [aliases...]`.\n- For every entry whose numeric port part equals PORT, print `<name> <port>/<proto>` in file order (for example `domain 53/tcp`).\n- If at least one entry matches, exit 0.\n- If none matches, print `port-info.sh: no service on port <PORT>` on stderr and exit 1.\n- Wrong argument count: print `usage: port-info.sh FILE PORT` on stderr and exit 2.",
+  "requirements": [
+    "Every matching service is printed in file order as `name port/proto`.",
+    "A port such as 53 may match both tcp and udp entries; both lines are printed.",
+    "No match exits 1 with the message on stderr; missing arguments exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Split the second field on `/` with `split($2, a, \"/\")` inside awk.",
+    "Compare the port part as a string: `if (a[1] == port)`; keep a `found` flag.",
+    "Print not-found in `END` to `/dev/stderr` and `exit 1`."
+  ],
+  "solution_explanation": "The services field combines port and protocol as `port/proto`, so splitting on `/` separates the numeric part from the protocol. Matching by the port part accepts both TCP and UDP entries, and the flag lets the END block decide between success and the exit-1 error."
+}

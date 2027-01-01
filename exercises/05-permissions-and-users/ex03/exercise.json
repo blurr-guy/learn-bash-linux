@@ -1,0 +1,21 @@
+{
+  "id": "05-permissions-and-users/ex03",
+  "num": 3,
+  "title": "umask laboratory",
+  "difficulty": "Medium",
+  "minutes": 8,
+  "prompt": "The umask decides the mode of every new file and directory. Write a script that takes a umask value as its only argument, applies it, creates one regular file and one directory, and prints their resulting modes in a fixed format.\n\nFor `./answer.sh 022` the output must be:\n\n```text\nfile 644\ndir 755\n```\n\nFor `./answer.sh 027` it must be:\n\n```text\nfile 640\ndir 750\n```\n\nStart from a clean slate each time: remove any previous `file.txt` and `dir` before creating them, because `umask` only affects objects created after it is set.",
+  "requirements": [
+    "Accept the umask as `$1` and apply it with the `umask` builtin.",
+    "Create `file.txt` with `printf` and a directory named `dir`.",
+    "Print exactly two lines: `file MODE` and `dir MODE`, using `stat -c '%a'` to obtain each mode.",
+    "Remove old `file.txt` and `dir` first so repeated runs are independent."
+  ],
+  "fixtures": [],
+  "hints": [
+    "`umask \"$1\"` sets the mask for the current shell and every command it starts. It does not change existing files.",
+    "New files start at 666 and directories at 777; the umask removes bits. To see the result, use `stat -c '%a' file.txt` after creating the file.",
+    "Use `rm -rf file.txt dir` before setting the umask. Then `printf 'new\\n' > file.txt`, `mkdir dir`, and two labelled `printf` lines around `$(stat -c '%a' ...)`."
+  ],
+  "solution_explanation": "The solution clears the previous objects, applies the requested umask, creates a file and a directory, and prints their modes with `stat`. The checker calls it with four different masks (022, 027, 077 and 002), so the script must genuinely apply the mask rather than printing one fixed pair of modes."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "28-advanced-io/ex04",
+  "num": 4,
+  "title": "printf numeric table",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `cube-table.sh N` that validates N as a decimal integer 1–12 (leading zeros allowed) and prints a table using printf. The first line is the header `  i   i^2     i^3`? No—print exactly these columns for i from 1 to N using `printf '%3d %5d %7d\\n'`: each line is the number, its square and its cube, right-aligned in widths 3, 5 and 7 with single spaces between columns. Precede the rows with the header line `  i   i^2     i^3` (literal text, no leading/trailing spaces). Wrong argument count or invalid/out-of-range N prints `usage: cube-table.sh N` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "Output begins with the exact header line, then one row per i from 1 to N.",
+    "Columns are right aligned at widths 3, 5 and 7 separated by single spaces; N=2 gives `  1     1       1` and `  2     4       8`.",
+    "Leading zeros work; invalid or out-of-range N exits 2 with usage."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate digits and range after `10#$1`.",
+    "Print the header with `printf '%s\\n' '  i   i^2     i^3'`.",
+    "Loop `for ((i=1; i<=n; i++)); do printf '%3d %5d %7d\\n' \"$i\" $((i*i)) $((i*i*i)); done`."
+  ],
+  "solution_explanation": "The literal header gives stable column titles, while the format string aligns each numeric column with exact widths. Arithmetic computes squares and cubes and validation prevents partial tables for bad input."
+}

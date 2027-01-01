@@ -1,0 +1,20 @@
+{
+  "id": "16-path-environment-and-packages/ex01",
+  "num": 1,
+  "title": "Which PATH entry wins",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `which-dir.sh PATHSTRING COMMAND` that splits PATHSTRING on `:` (skipping empty entries) and prints the first directory, exactly as written in PATHSTRING, that contains an executable regular file named COMMAND. If none matches print `not-found <COMMAND>` and exit 1. Wrong argument count prints `usage: which-dir.sh PATHSTRING COMMAND` on stderr and exits 2; an empty COMMAND or one containing `/` prints `which-dir.sh: bad command: <COMMAND>` on stderr and exits 2.",
+  "requirements": [
+    "The winning directory is printed alone on one line exactly as it appeared in PATHSTRING.",
+    "Directories are checked left to right; empty PATH entries are ignored and non-executable files or directories named COMMAND do not match.",
+    "No match prints `not-found <COMMAND>` and exits 1; invalid COMMAND or wrong argument count exits 2 with the exact message."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$#` and that `$2` is non-empty and has no slash.",
+    "Split with `IFS=: read -r -a entries <<< \"$1\"`, then loop and test `[ -f \"$d/$cmd\" ] && [ -x \"$d/$cmd\" ]`.",
+    "Remember the first match, break, then print it or print `not-found` and `exit 1`."
+  ],
+  "solution_explanation": "Paths are searched in order; testing both `-f` and `-x` implements the shell's executable-file rule, and empty entries are skipped for safety."
+}

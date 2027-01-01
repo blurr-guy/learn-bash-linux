@@ -1,0 +1,46 @@
+{
+  "id": "10-sed-stream-editor",
+  "num": 10,
+  "part": "A",
+  "title": "sed Stream Editor and Diffs",
+  "tagline": "Edit streams by rule with sed — substitution, addresses, captures and in-place changes — then compare files with diff and comm.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "prerequisites": [
+    "07-pipes-and-filters",
+    "09-regular-expressions"
+  ],
+  "objectives": [
+    "Explain sed's pattern-space loop and substitute first or all matches per line.",
+    "Select lines with numeric, last-line, regex and range addresses using -n, p and d.",
+    "Use captures, transliteration, multiple commands and in-place editing with backups.",
+    "Compare files with diff and relate sorted lists with comm column suppression.",
+    "Avoid the classic quoting, -n and escaping mistakes in sed and comm scripts."
+  ],
+  "sections": [
+    {
+      "file": "01-sed-model-substitute.md",
+      "title": "The sed Model and Substitution"
+    },
+    {
+      "file": "02-addresses-and-printing.md",
+      "title": "Addresses, Ranges, Deletion, and Quiet Mode"
+    },
+    {
+      "file": "03-regex-captures-and-commands.md",
+      "title": "Regex Addresses, Captures, and More Commands"
+    },
+    {
+      "file": "04-in-place-and-scripts.md",
+      "title": "In-Place Editing and Real sed Scripts"
+    },
+    {
+      "file": "05-diff-and-comm.md",
+      "title": "Comparing Files with diff and comm"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

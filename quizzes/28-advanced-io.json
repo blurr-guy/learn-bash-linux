@@ -1,0 +1,110 @@
+{
+  "module": "28-advanced-io",
+  "title": "Advanced I/O — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "fd",
+      "prompt": "Which file descriptor is standard error?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "0 is stdin, 1 stdout and 2 stderr."
+    },
+    {
+      "id": "q02",
+      "type": "output",
+      "topic": "redirection",
+      "prompt": "How many lines does `printf 'a\\tb\\n' | wc -l` print?",
+      "accept": [
+        "1",
+        "1\n"
+      ],
+      "explanation": "wc -l prints the number of newline characters, which is 1."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "heredoc",
+      "prompt": "`cat <<'EOF'` expands `$HOME` in the here-document body.",
+      "answer": false,
+      "explanation": "Quoting the delimiter disables expansion in the body."
+    },
+    {
+      "id": "q04",
+      "type": "mcq",
+      "topic": "process substitution",
+      "prompt": "Which construct keeps a while-read loop in the current shell?",
+      "options": [
+        "`cmd | while read -r x; do ...; done`",
+        "`while read -r x; do ...; done < <(cmd)`",
+        "`while read -r x; do ...; done <<< \"$(cmd)\"`",
+        "`for x in $(cmd); do ...; done`"
+      ],
+      "answer": 1,
+      "explanation": "Input redirection from process substitution runs the loop in the current shell; a pipeline puts it in a subshell."
+    },
+    {
+      "id": "q05",
+      "type": "fill",
+      "topic": "fd",
+      "prompt": "Which command closes file descriptor 3 in the current shell?",
+      "accept": [
+        "exec 3>&-",
+        "exec 3<&-",
+        "3>&-"
+      ],
+      "explanation": "`exec 3>&-` closes descriptor 3 persistently."
+    },
+    {
+      "id": "q06",
+      "type": "mcq",
+      "topic": "printf",
+      "prompt": "What does `printf '%05d' 42` print?",
+      "options": [
+        "42",
+        "00042",
+        "   42",
+        "42000"
+      ],
+      "answer": 1,
+      "explanation": "Width 5 with zero padding prints 00042."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "safe I/O",
+      "prompt": "Which statements are true? Select all that apply.",
+      "options": [
+        "`cmd >out 2>&1` sends both streams to out",
+        "`<<'EOF'` keeps dollar signs literal",
+        "A FIFO reader blocks until a writer opens the FIFO",
+        "`echo` is safer than `printf` for values starting with -"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Redirection order matters; quoted heredoc delimiters prevent expansion; FIFOs rendezvous; printf is safer than echo."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "here-string pipeline",
+      "prompt": "Put the steps to read a command's lines in the current shell safely in order.",
+      "items": [
+        "Write the producer command inside `< <(...)`",
+        "Attach it to the while loop's input redirection with a space",
+        "Read each line with `IFS= read -r line`",
+        "Update shell variables in the loop body"
+      ],
+      "explanation": "`done < <(cmd)` feeds the loop without a subshell, so counter or array updates persist."
+    }
+  ]
+}

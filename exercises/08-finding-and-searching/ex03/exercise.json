@@ -1,0 +1,21 @@
+{
+  "id": "08-finding-and-searching/ex03",
+  "num": 3,
+  "title": "Log triage report",
+  "difficulty": "Medium",
+  "minutes": 10,
+  "prompt": "It is 10 a.m. and two log sources need a quick health check: the small `fakefs/logs/` tree and the much larger `app.log`. Write a script that prints exactly five `key=value` lines:\n\n```text\nerror-lines=3\nerror-files=fakefs/logs/error.log\nnon-info=83\ntimeout-lines=9\nfirst-warn=2026-12-19T08:01:09Z [WARN] slow request\n```\n\nHow each value is defined:\n\n- `error-lines` — total number of lines containing the literal text `[ERROR]` across all `.log` files under `fakefs/logs`, searched recursively.\n- `error-files` — the path(s) of `.log` files under `fakefs/logs` that contain `[ERROR]`. In this tree exactly one file matches, so print that path.\n- `non-info` — number of lines in `app.log` that do **not** contain `INFO`.\n- `timeout-lines` — number of lines in `app.log` that contain `timeout`.\n- `first-warn` — the first line containing `[WARN]` when searching `fakefs/logs` recursively, printed without a file-name prefix.",
+  "requirements": [
+    "Search `fakefs/logs` recursively and only look at `*.log` files (use `--include='*.log'` or an equivalent filter).",
+    "Produce the counts with `grep` options such as `-c` and `-v`; do not count by hand.",
+    "Print exactly the five `key=value` lines shown, in the given order, with no blank lines and no extra spaces.",
+    "Write nothing to standard error and exit with status 0."
+  ],
+  "fixtures": ["fakefs", "app.log"],
+  "hints": [
+    "For `error-lines`, hide file names with `-h` so the recursive grep emits only matching lines, then pipe to `wc -l`. For `error-files`, use `grep -l` (names only) and `sort`. Remember the brackets are literal, so quote `'\\[ERROR\\]'`.",
+    "The two `app.log` numbers come from `grep -vc 'INFO' app.log` and `grep -c 'timeout' app.log`. For the warning line, `grep -rhm1 '\\[WARN\\]' fakefs/logs` stops after one match per file and suppresses the file-name prefix.",
+    "Build each line with `echo \"error-lines=$(grep -rh --include='*.log' '\\[ERROR\\]' fakefs/logs | wc -l)\"` and the same pattern for the other keys. `error-files` uses `grep -rl --include='*.log' '\\[ERROR\\]' fakefs/logs | sort`."
+  ],
+  "solution_explanation": "Recursive `grep -rh --include='*.log'` finds the three `[ERROR]` lines in `fakefs/logs/error.log` and hides file names so `wc -l` counts lines; `-l` lists the one matching file. In `app.log`, `-vc 'INFO'` counts the 83 non-INFO lines and `-c 'timeout'` counts 9 timeouts. `grep -rhm1` returns the single WARN line without a prefix. The checker compares all five lines exactly and checks the key values individually."
+}

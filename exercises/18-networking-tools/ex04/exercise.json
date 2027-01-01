@@ -1,0 +1,20 @@
+{
+  "id": "18-networking-tools/ex04",
+  "num": 4,
+  "title": "Resolver simulation with hosts and queries",
+  "difficulty": "Hard",
+  "minutes": 12,
+  "prompt": "Write a script `resolve-queries.sh HOSTS QUERIES` that simulates name resolution using only a hosts file.\n\n- `HOSTS` is in hosts-file format: IP first, then one or more names; blank lines and `#` comments (whole-line or trailing) are ignored. If a name appears more than once, the **first** mapping wins.\n- `QUERIES` has one hostname per line; blank lines and `#` comments are ignored. Only the first field is used as the name.\n- For each query, in file order, print `<name> -> <ip>` when the name is found in HOSTS, otherwise print `<name> -> dns`.\n- Exit 0 even when nothing matches. Wrong argument count prints `usage: resolve-queries.sh HOSTS QUERIES` on stderr and exits 2.",
+  "requirements": [
+    "Each valid query line produces `<name> -> <ip>` or `<name> -> dns` in query order.",
+    "First mapping for a name wins; comments and blank lines in either file are ignored.",
+    "An empty HOSTS file makes every query resolve to `dns`; wrong usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$#` and then use a Bash associative array `declare -A ip=()` for the hosts.",
+    "Strip trailing comments with `line=\"${line%%#*}\"`, skip empty lines, and split with `read -r -a parts <<< \"$line\"`.",
+    "Insert only if the key is not already set: `[ -n \"${ip[$name]+x}\" ] || ip[$name]=\"$addr\"`. Then loop over queries and print the match or `dns`."
+  ],
+  "solution_explanation": "A Bash associative array maps each name and alias to its IP; checking with `${ip[$name]+x}` lets the first mapping survive later duplicates. Query lines are read the same way, keeping the first field after stripping comments. Because both files are read by explicit loops, an empty hosts file needs no special case."
+}

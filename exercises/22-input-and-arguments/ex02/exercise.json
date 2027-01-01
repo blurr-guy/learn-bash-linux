@@ -1,0 +1,20 @@
+{
+  "id": "22-input-and-arguments/ex02",
+  "num": 2,
+  "title": "Sum scores from a file",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `field-sum.sh FILE` that reads lines from FILE with fields separated by whitespace. Blank lines and lines whose first non-space character is `#` are ignored. Every other line must contain exactly `name score` where score consists only of digits (0 or more digits; any integer value is accepted). For each valid line print `name=<name> score=<score>` on stdout, updating a running count and sum. After the last line print `count=<N> total=<SUM>`. If a data line is malformed (wrong field count or non-digit score), print `field-sum.sh: bad line <physical-line-number>: <line>` on stderr and exit 1 immediately (lines before it may already be printed). Missing/unreadable FILE prints `field-sum.sh: cannot read: <FILE>` on stderr and exits 1; wrong argument count prints `usage: field-sum.sh FILE` on stderr and exits 2.",
+  "requirements": [
+    "Comments and blank lines are skipped while physical line numbers still count them.",
+    "Valid lines print name and score as given followed by count and total at the end.",
+    "A malformed data line stops with the exact message and exit 1; bad usage or missing file uses their own messages and statuses."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments and readability first.",
+    "Use `while IFS= read -r line || [ -n \"$line\" ]` with a physical line counter; skip `^[[:space:]]*$` and `^[[:space:]]*#`.",
+    "For data lines use `read -r name score extra <<< \"$line\"` and require `-n \"$score\"`, empty extra, and `[[ $score =~ ^[0-9]+$ ]]`; use `$((10#$score))` when adding."
+  ],
+  "solution_explanation": "Reading the line raw and splitting it with `read -r name score extra <<<` detects extra fields through the third variable. The physical counter increments before skips so diagnostics report the real line number, and `10#` prevents octal interpretation of scores with leading zeros."
+}

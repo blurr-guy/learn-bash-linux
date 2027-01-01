@@ -1,0 +1,23 @@
+{
+  "id": "08-finding-and-searching/ex01",
+  "num": 1,
+  "title": "Inventory by name and type",
+  "difficulty": "Easy",
+  "minutes": 5,
+  "prompt": "The directory `fakefs/` is a small practice project tree. Write a script that produces a four-part inventory of it, one section per file kind, so a teammate can see what is in the tree at a glance.\n\nThe output must look exactly like this (the order of entries inside each section is byte-sorted):\n\n```text\nLOGS:\nfakefs/logs/app1.log\nfakefs/logs/app2.log\nfakefs/logs/error.log\nfakefs/logs/run.log\nSCRIPTS:\nfakefs/scripts/backup.sh\nfakefs/scripts/deploy.sh\nfakefs/scripts/hello.sh\nfakefs/scripts/lib.sh\nHEADERS:\nfakefs/projects/alpha/include/util.h\nREADMES:\nfakefs/README.md\nfakefs/projects/alpha/README.md\nfakefs/projects/beta/README.md\n```",
+  "requirements": [
+    "Print the heading `LOGS:` followed by every regular file under `fakefs` whose name ends in `.log`, one path per line, sorted.",
+    "Print the heading `SCRIPTS:` followed by every regular `.sh` file under `fakefs`, sorted.",
+    "Print the heading `HEADERS:` followed by every regular `.h` file under `fakefs`, sorted.",
+    "Print the heading `READMES:` followed by every regular file whose name starts with `readme`, ignoring case, sorted.",
+    "Print nothing else, write nothing to standard error, and exit with status 0.",
+    "Only regular files may appear: a directory that happens to match a name pattern must not be listed."
+  ],
+  "fixtures": ["fakefs"],
+  "hints": [
+    "Each section is one `find fakefs -type f` search followed by `sort`, with an `echo` for the heading before it. For example, the logs section looks for `-name '*.log'`.",
+    "Use `-name '*.log'`, `-name '*.sh'` and `-name '*.h'` for the first three sections. The README search needs case-insensitive matching: `-iname 'readme*'`. Quote every pattern so the shell does not expand it.",
+    "Your script has eight lines: `echo \"LOGS:\"`, `find fakefs -type f -name '*.log' | sort`, then the same echo-plus-find pair for `SCRIPTS:` with `-name '*.sh'`, `HEADERS:` with `-name '*.h'`, and `READMES:` with `-iname 'readme*'`."
+  ],
+  "solution_explanation": "Each `find` walks the `fakefs` tree once, restricts results to regular files with `-type f`, matches the basename with `-name` or `-iname`, and pipes paths to `sort` so the listing is stable. The checker compares the complete stdout with the expected inventory, so a missing heading, an extra blank line, a directory match, or a missing case-insensitive README causes a failure."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "23-conditionals/ex06",
+  "num": 6,
+  "title": "Token classifier with regex and case",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `token.sh TOKEN` that prints one line `kind=<kind>` for a single argument TOKEN. Classification order matters: the empty string is empty; a single character in `+-*/%` is operator; `0x` or `0X` followed by only hex digits `[0-9A-Fa-f]` is hex; an integer (optional leading `-`, then digits, leading zeros allowed) is int; a valid shell identifier `[A-Za-z_][A-Za-z0-9_]*` is ident; anything else is other. Wrong argument count prints `usage: token.sh TOKEN` on stderr and exits 2 with no stdout. Success always exits 0.",
+  "requirements": [
+    "Order decides ambiguous tokens: `-` is operator, `-12` is int, `0x1F` is hex, `0x` is other.",
+    "Identifiers must start with a letter or underscore; keywords like `if` are still ident tokens.",
+    "Everything unmatched, including whitespace and `+5`, is other; missing or extra arguments exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1`; assign `t=$1`.",
+    "Use case for the earliest rules: `'')`, `[+*/%-])` (as pattern `[+*/%-]`), `0[xX]*`.",
+    "For hex and int use `[[ =~ ]]`; for ident use a case pattern `[A-Za-z_]*` plus a regex for full validation."
+  ],
+  "solution_explanation": "Using a `case` with early branches handles empty, single operators and the 0x prefix cleanly before regex validation refines hex and integers. This order prevents `-` from being mistaken for an int prefix and keeps `0x` from being called other before inspection."
+}

@@ -1,0 +1,139 @@
+{
+  "module": "03-files-inodes-and-links",
+  "title": "Files, Inodes, and Links — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "File types",
+      "prompt": "A long listing starts with `lrwxrwxrwx`. What kind of file is it?",
+      "options": [
+        "A regular file with full permissions",
+        "A symbolic link",
+        "A directory",
+        "A socket"
+      ],
+      "answer": 1,
+      "explanation": "The first character `l` means symbolic link. The `rwxrwxrwx` permissions shown are a placeholder: a symlink's own mode is ignored and access is checked against its target."
+    },
+    {
+      "id": "q02",
+      "type": "mcq",
+      "topic": "Inodes",
+      "prompt": "Which item is stored in an inode rather than in the directory's data blocks?",
+      "options": [
+        "The filename",
+        "The owner, permissions and pointers to data blocks",
+        "The inode number of the parent directory",
+        "The contents of the file"
+      ],
+      "answer": 1,
+      "explanation": "A directory entry maps a filename to an inode number. The inode holds metadata (type, mode, owner, size, timestamps, link count) and block pointers; file contents live in data blocks."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "Hard links",
+      "prompt": "After removing one of two hard-linked names, the remaining name can still read the data, and the link count drops from 2 to 1.",
+      "answer": true,
+      "explanation": "Both names point to the same inode. Removing one directory entry decrements the link count; the data is freed only when the count reaches zero and no process keeps the file open."
+    },
+    {
+      "id": "q04",
+      "type": "mcq",
+      "topic": "Symbolic links",
+      "prompt": "`ln -s docs/guide.md guide-link` is run from a project directory. What happens if you then move `docs/guide.md` to `docs/manual.md`?",
+      "options": [
+        "`guide-link` still opens the file because it tracks the inode",
+        "`guide-link` becomes a dangling link because it stores the path `docs/guide.md`",
+        "The link is removed automatically",
+        "`guide-link` points to `docs/manual.md`"
+      ],
+      "answer": 1,
+      "explanation": "A symlink stores a pathname string, not an inode. Moving the target leaves `guide-link` pointing at a path that no longer exists. A hard link would have survived the move."
+    },
+    {
+      "id": "q05",
+      "type": "fill",
+      "topic": "rmdir",
+      "prompt": "`mkdir -p a/b` creates `a/b`; `rmdir a` then fails with `Directory not empty` because `b` is still inside. What single command removes the empty directory `b` without removing `a`? (Use a relative path.)",
+      "accept": [
+        "rmdir a/b",
+        "rmdir -- a/b"
+      ],
+      "explanation": "`rmdir a/b` removes the empty leaf directory, after which `a` could also be removed with `rmdir a`."
+    },
+    {
+      "id": "q06",
+      "type": "order",
+      "topic": "Deletion safety",
+      "prompt": "Order these steps so that a script deletes only the `.tmp` files in a directory and nothing else.",
+      "items": [
+        "Check that the directory is set and non-empty (for example with `${dir:?}`)",
+        "Preview the matches with `printf '%s\\n' \"$dir\"/*.tmp`",
+        "Quote the glob and use `rm -i -- \"$dir\"/*.tmp` inside the directory that holds it",
+        "Verify with `ls -la \"$dir\"` that only intended files were removed"
+      ],
+      "explanation": "Validate the variable first so an empty value cannot expand to `/*`, preview the exact match list, delete with a quoted glob and `--`, then verify the result."
+    },
+    {
+      "id": "q07",
+      "type": "mcq",
+      "topic": "Reading files",
+      "prompt": "You want to display a 2 GB log file, search inside it, and quit without loading it all into a pipe. Which command is designed for that?",
+      "options": [
+        "`cat big.log`",
+        "`less big.log`",
+        "`echo big.log`",
+        "`file big.log`"
+      ],
+      "answer": 1,
+      "explanation": "`less` is a pager: it reads the file lazily, lets you search with `/pattern` and quit with `q`. `cat` would dump the whole file to the terminal; `file` only inspects the type."
+    },
+    {
+      "id": "q08",
+      "type": "output",
+      "topic": "tail",
+      "prompt": "What does `tail -n +2 data.csv` print? Answer with the number of the first line it prints.",
+      "accept": [
+        "2",
+        "line 2",
+        "line 2 onward",
+        "from line 2"
+      ],
+      "explanation": "With `+N`, `tail` starts at line N instead of counting from the end, so `tail -n +2 data.csv` prints everything from line 2 onward — the usual way to skip a CSV header."
+    },
+    {
+      "id": "q09",
+      "type": "multi",
+      "topic": "File metadata",
+      "prompt": "Which of these can you learn with `stat report.txt` without reading `report.txt`'s contents? Select all that apply.",
+      "options": [
+        "Inode number and link count",
+        "File size and permission bits",
+        "Last modification time",
+        "Whether the text contains the word 'UNIX'"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "`stat` reports inode metadata: number, type, mode, owner, size, link count and timestamps. Finding a word requires reading the data blocks (for example with `grep`)."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Copying and moving",
+      "prompt": "Which statement about `mv` is TRUE?",
+      "options": [
+        "`mv` always makes a fresh copy of the data, even inside one filesystem",
+        "`mv` into a different filesystem copies the data and then removes the source name",
+        "`mv` refuses to overwrite an existing destination unless you pass `-f`",
+        "`mv` can only rename files, never directories"
+      ],
+      "answer": 1,
+      "explanation": "Within one filesystem `mv` renames a directory entry. Across filesystems it must copy the data to the new location and delete the source. By default it overwrites an existing destination; `-i` asks and `-n` refuses."
+    }
+  ]
+}

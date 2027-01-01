@@ -1,0 +1,20 @@
+{
+  "id": "38-c-processes-and-signals/ex03",
+  "num": 3,
+  "title": "Signal counter",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `signal-count.sh NAME COUNT` that validates NAME as exactly `USR1` or `USR2`, and COUNT as a decimal integer from 1 to 1000 (leading zeros allowed, canonical value used). Compile a C program that installs a `sigaction` handler for the chosen signal, increments a `static volatile sig_atomic_t` counter in the handler, raises that signal COUNT times with `raise`, and prints `signal=SIG<NAME> handled=<count>` on stdout, exiting 0. Wrong argument count, empty arguments, an unsupported NAME or a COUNT outside 1–1000 print `usage: signal-count.sh USR1|USR2 COUNT` on stderr and exit 2 with no stdout. Compile with `gcc -std=c11 -Wall -Wextra -Werror` in a temporary directory cleaned on exit.",
+  "requirements": [
+    "`USR1 1` prints `signal=SIGUSR1 handled=1`; `USR2 5` prints `signal=SIGUSR2 handled=5`.",
+    "Leading zeros such as `003` are accepted and printed as `handled=3`; the maximum `1000` prints `handled=1000`.",
+    "`TERM`, `USR3`, empty names, count `0`, count `1001`, non-numeric counts and wrong argument counts print usage on stderr with exit 2 and no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 2`, `case \"$1\" in USR1|USR2) ;; *) usage ;; esac`, and match `$2` with `^0*([0-9]{1,4})$`; convert and require `1 <= count <= 1000`.",
+    "In C create `struct sigaction sa; memset(&sa, 0, sizeof sa); sa.sa_handler = on_signal; sigemptyset(&sa.sa_mask); sa.sa_flags = SA_RESTART;` and install it for `SIGUSR1` or `SIGUSR2` based on `strcmp(argv[1], \"USR1\")`.",
+    "Use `static volatile sig_atomic_t handled = 0;` with `static void on_signal(int sig) { (void)sig; handled++; }`. Loop `long n = strtol(argv[2], NULL, 10); for (long i = 0; i < n; i++) raise(sig);` and print `signal=SIG%s handled=%d\\n`."
+  ],
+  "solution_explanation": "`sigaction` gives portable handler semantics, and the signal is blocked while its handler runs by default, so incrementing the `volatile sig_atomic_t` counter is safe. The wrapper canonicalizes the count and restricts the signal name to USR1/USR2 so the C program has a small, well-defined input space; `raise` delivers the signal synchronously, making the output fully deterministic without timing or sleeps."
+}

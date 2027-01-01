@@ -1,0 +1,5 @@
+nginx online
+app online
+postgres online
+redis online
+worker degraded

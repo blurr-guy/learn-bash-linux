@@ -1,0 +1,46 @@
+{
+  "id": "11-awk-text-processing",
+  "num": 11,
+  "part": "A",
+  "title": "awk: Fields, Patterns, and Reports",
+  "tagline": "Stop cutting columns by hand: write tiny awk programs that filter rows, compute totals, and print the summary report you need.",
+  "level": "Intermediate",
+  "minutes": 55,
+  "objectives": [
+    "Explain the shape of an awk program — pattern { action }, BEGIN and END — and how awk differs from grep and sed.",
+    "Select fields with $0, $1, $NF and $(NF-1), and control field splitting with -F, FS and OFS.",
+    "Filter rows with regular-expression patterns, ~ and !~, and numeric or string comparisons.",
+    "Compute totals, averages, counts and extremes with associative arrays and formatted printf output.",
+    "Write reusable awk scripts with -f, use length, sub and gsub, and explain why awk -F, is not a CSV parser."
+  ],
+  "prerequisites": [
+    "07-pipes-and-filters",
+    "09-regular-expressions"
+  ],
+  "sections": [
+    {
+      "file": "01-why-awk.md",
+      "title": "Why awk? The Tool That Thinks in Records and Fields"
+    },
+    {
+      "file": "02-program-structure-and-fields.md",
+      "title": "Program Structure: pattern { action } and the Field Model"
+    },
+    {
+      "file": "03-patterns-comparisons.md",
+      "title": "Patterns, Regular Expressions, and Conditions"
+    },
+    {
+      "file": "04-arrays-and-summaries.md",
+      "title": "Associative Arrays, Counting, and Summary Reports"
+    },
+    {
+      "file": "05-printf-scripts-and-csv.md",
+      "title": "printf, Script Files, Substitution, and the CSV Trap"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Exam Tips, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

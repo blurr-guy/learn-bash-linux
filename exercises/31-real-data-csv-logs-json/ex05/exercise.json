@@ -1,0 +1,20 @@
+{
+  "id": "31-real-data-csv-logs-json/ex05",
+  "num": 5,
+  "title": "ISO timestamp range",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `iso-range.sh FILE` that reads one timestamp per line from FILE (strip one trailing carriage return from each line). Each timestamp must match `^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$` and be a real calendar date/time accepted by `date -u -d`. If any line fails validation, print `iso-range.sh: bad timestamp on line <line-number>: <cleaned line>` on stderr and exit 2 with no stdout. Missing/unreadable FILE prints `iso-range.sh: cannot read: <FILE>` on stderr and exits 1; wrong argument count prints `usage: iso-range.sh FILE` on stderr and exits 2. On success print `count=<number of timestamps>`, `earliest=<earliest ISO timestamp>`, `latest=<latest ISO timestamp>` and `span=<whole seconds between earliest and latest>` (all on separate lines) and exit 0. For an empty file print `count=0`, `earliest=-`, `latest=-`, `span=0`.",
+  "requirements": [
+    "Earliest and latest are correct regardless of input order; span is the difference in whole seconds; duplicates are counted.",
+    "CRLF lines are accepted after stripping the carriage return; single-timestamp files have span=0; empty files print the exact sentinel output.",
+    "A malformed or impossible timestamp reports the line number and cleaned text with exit 2 and no stdout; missing file exits 1; usage errors exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and readability; then read lines with `while IFS= read -r raw || [ -n \"$raw\" ]` and set `line=${raw%$'\\r'}`.",
+    "Increment a counter, test the regex and also `date -u -d \"$line\" +%s >/dev/null 2>&1`; on failure print the message with the line number and `exit 2` immediately before any output.",
+    "Append valid lines to an array (or accumulate into a temp file), then sort with `LC_ALL=C sort`; take first and last with `sed -n '1p;'` and `tail -n 1`, convert both with `date -u -d ... +%s`, and subtract."
+  ],
+  "solution_explanation": "Validating before emitting anything guarantees clean stdout on errors, and the `date` check catches impossible calendar dates the regex cannot. Fixed-width ISO UTC strings sort chronologically in the C locale, so the first and last sorted lines are the extremes; converting them to epoch seconds gives the exact span."
+}

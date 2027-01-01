@@ -1,0 +1,21 @@
+{
+  "id": "14-archives-and-transfer/ex02",
+  "num": 2,
+  "title": "Exclude the cache and compress with bzip2",
+  "difficulty": "Medium",
+  "minutes": 8,
+  "prompt": "The `backup-src` directory contains a `cache` subdirectory with temporary thumbnails that should never be backed up. Build a **bzip2-compressed** tar archive named `clean.tar.bz2` in the current directory that contains `backup-src` but **excludes** anything under `cache` (the path `backup-src/cache` and its files must not be in the archive at all).\n\nAfter creating the archive, print exactly one line reporting how many regular files it contains:\n\n```text\nFILES=6\n```\n\n(The fixture has eight files; removing the two files under `cache` leaves six.)",
+  "requirements": [
+    "Create `clean.tar.bz2` with bzip2 compression (`tar -cjf`), storing `backup-src` as the top-level directory.",
+    "Exclude the cache directory so neither `backup-src/cache` nor its two `.tmp` files are archived.",
+    "Print exactly one line `FILES=<n>` where `<n>` is counted from the archive's regular-file members.",
+    "Exit with status 0 and write nothing to standard error."
+  ],
+  "fixtures": ["backup-src"],
+  "hints": [
+    "bzip2 is selected with `-j` in tar, so the create command looks like `tar -cjf clean.tar.bz2 ... backup-src`.",
+    "`--exclude='cache'` skips any member named `cache`. Put the exclude option **before** `backup-src` so it applies to that path.",
+    "Count regular files by listing the bzip2 archive with `tar -tjf clean.tar.bz2`, filtering out entries ending in `/`, and counting with `grep -c` or `wc -l`; print the result as `FILES=<n>`."
+  ],
+  "solution_explanation": "The solution runs `tar -cjf clean.tar.bz2 --exclude='cache' backup-src`, placing the exclude before the source path. It then lists the archive with `-tjf`, removes directory entries ending in `/` and counts the remaining lines to print `FILES=6`. The checker verifies the single output line, tests the bzip2 stream, extracts the archive into a fresh check directory, confirms `cache` is absent, compares the remaining files with the fixture using `diff -r -x cache`, and checks the archive listing itself contains no cache entries."
+}

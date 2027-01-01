@@ -1,0 +1,47 @@
+{
+  "id": "06-streams-and-redirection",
+  "num": 6,
+  "part": "A",
+  "title": "Streams and Redirection",
+  "tagline": "Learn how stdin, stdout and stderr actually flow, and route them exactly where you want with >, >>, <, 2>, tee, here-documents and here-strings.",
+  "level": "Beginner",
+  "minutes": 45,
+  "prerequisites": [
+    "01-unix-shell-and-help",
+    "02-filesystem-and-paths"
+  ],
+  "objectives": [
+    "Name the three standard streams and their file descriptors 0, 1 and 2.",
+    "Overwrite and append output files with > and >> without losing data by accident.",
+    "Feed input to commands from files, here-documents and here-strings.",
+    "Redirect standard error and explain why redirection order changes the result.",
+    "Use tee and simple pipelines to save and pass output at the same time.",
+    "Choose printf over echo when output must be exact and portable."
+  ],
+  "sections": [
+    {
+      "file": "01-three-standard-streams.md",
+      "title": "Three Standard Streams and File Descriptors"
+    },
+    {
+      "file": "02-output-redirection-append-and-overwrite.md",
+      "title": "Output Redirection: Overwrite with > and Append with >>"
+    },
+    {
+      "file": "03-input-redirection-heredocs-herestrings.md",
+      "title": "Input Redirection, Here-Documents and Here-Strings"
+    },
+    {
+      "file": "04-error-redirection-and-ordering.md",
+      "title": "Standard Error, Ordering Traps and /dev/null"
+    },
+    {
+      "file": "05-tee-pipes-and-printf.md",
+      "title": "tee, Pipelines, and printf versus echo"
+    },
+    {
+      "file": "06-streams-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

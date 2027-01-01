@@ -1,0 +1,20 @@
+{
+  "id": "19-first-script/ex04",
+  "num": 4,
+  "title": "Repeat a message",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `repeat.sh COUNT TEXT...` that prints the message formed by joining all TEXT arguments with single spaces, repeated COUNT times, one copy per line. COUNT must be an integer from 1 to 10 inclusive (leading zeros allowed). Wrong argument count (fewer than 2), a non-numeric or out-of-range COUNT prints `repeat.sh: bad count: <COUNT>` on stderr and exits 2 when a COUNT was supplied; with no arguments or only COUNT and no TEXT prints `usage: repeat.sh COUNT TEXT...` on stderr and exits 2. On success exit 0 and write nothing to stderr.",
+  "requirements": [
+    "The message is joined TEXT words separated by single spaces and printed COUNT times, one per line.",
+    "Leading zeros in COUNT such as 02 are accepted as 2; COUNT 0, 11 or abc is rejected with the bad count message.",
+    "Missing TEXT or no arguments prints the usage line; errors write no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -ge 2` before using `$1`; then check `$1` matches `^[0-9]+$` with `[[ ]]`.",
+    "Convert with `count=$((10#$1))` and reject values below 1 or above 10.",
+    "Use `message=\"${*:2}\"`, loop with arithmetic `for ((i = 1; i <= count; i++))`, and print with `printf '%s\\n' \"$message\"`."
+  ],
+  "solution_explanation": "Validation order keeps error messages distinct. `10#$1` forces base-10 so 08 and 02 are not read as invalid octal. `${*:2}` joins arguments from the second onward with a single space (the first character of IFS), and a C-style for loop repeats exactly count times."
+}

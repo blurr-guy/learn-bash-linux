@@ -1,0 +1,20 @@
+{
+  "id": "09-regular-expressions/ex02",
+  "num": 2,
+  "title": "Extract long digit runs",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script that reads stdin and prints every run of two or more consecutive digits, one match per line, in input order. Single digits are ignored. Take no arguments and exit 0.",
+  "requirements": [
+    "Each run of 2+ digits is printed on its own line in order.",
+    "A run of 1 digit is not printed; runs are not merged across non-digit characters.",
+    "Empty input prints nothing and exits 0."
+  ],
+  "fixtures": [],
+  "hints": [
+    "`grep -Eo '[0-9]{2,}'` extracts each matching run.",
+    "grep exits 1 when nothing matches; handle that without failing under `set -e`.",
+    "Use `grep -Eo '[0-9]{2,}' || true`."
+  ],
+  "solution_explanation": "`-o` prints only the matched text and `{2,}` requires at least two digits. No-match exit 1 is ignored so empty input still exits 0."
+}

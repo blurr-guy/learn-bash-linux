@@ -1,0 +1,20 @@
+{
+  "id": "33-security-and-sysadmin-scripts/ex05",
+  "num": 5,
+  "title": "Special-bit permission audit",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `perm-audit.sh DIR` that audits all regular files under DIR recursively without following symlinks. Traverse regular files in C byte order of path (`LC_ALL=C`) using `find -print0` and a NUL-safe sort. For each regular file, inspect its octal mode with `stat -c '%a'`. Print a finding line for each bit that applies, in this order for that file: `world-writable <mode> <path>` if the world-write bit (0002) is set, then `setuid <mode> <path>` if the setuid bit (04000) is set, then `setgid <mode> <path>` if the setgid bit (02000) is set. Use the exact mode string from stat (for example `4755` or `666`). After all files print `files=<total regular files examined> findings=<total finding lines printed>`. Directories, symlinks and special files are ignored. A directory with no regular files prints `files=0 findings=0`. If DIR is missing or not a directory print `perm-audit.sh: not a directory: <DIR>` on stderr and exit 1 with no stdout; wrong argument count prints `usage: perm-audit.sh DIR` on stderr and exits 2. The script must not modify any permissions.",
+  "requirements": [
+    "World-writable, setuid and setgid files are reported with exact modes, paths in C byte order, and the correct counts.",
+    "A file with multiple bits (for example 6755) prints each applicable finding in the required order; clean files print no finding but still increment files.",
+    "Directories even with special bits, symlinks, and nested paths with spaces are handled; empty directories print files=0 findings=0; missing DIR exits 1; usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and `[ -d \"$dir\" ]`. Use `while IFS= read -r -d '' f; do ...; done < <(find \"$dir\" -type f -print0 | LC_ALL=C sort -z)`.",
+    "For each file: `files=$((files + 1))`, `mode=$(stat -c '%a' -- \"$f\")`; test bits with `(( (0$mode & 0002) != 0 ))`, `(( (0$mode & 04000) != 0 ))`, `(( (0$mode & 02000) != 0 ))` and print each finding, incrementing `findings` per printed line.",
+    "Print summary with `printf 'files=%d findings=%d\\n'`."
+  ],
+  "solution_explanation": "Leading zeros make the mode and masks octal in Bash arithmetic, so bit tests work for modes like 4755. Emitting findings in a fixed per-file order and processing paths in sorted order makes output fully deterministic. The audit only reads metadata with stat and never calls chmod, which is important when the report may be consumed by an operator."
+}

@@ -1,0 +1,110 @@
+{
+  "module": "24-loops",
+  "title": "Loops — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "for",
+      "prompt": "Which loop safely prints each argument as one item, preserving spaces?",
+      "options": [
+        "`for x in $@; do echo \"$x\"; done`",
+        "`for x in \"$@\"; do echo \"$x\"; done`",
+        "`for x in $*; do echo \"$x\"; done`",
+        "`for x in $(echo \"$@\"); do echo \"$x\"; done`"
+      ],
+      "answer": 1,
+      "explanation": "Quoted \"$@\" expands to separate words without re-splitting each argument."
+    },
+    {
+      "id": "q02",
+      "type": "output",
+      "topic": "while",
+      "prompt": "How many iterations does `n=0; while (( n < 3 )); do n=$((n+1)); done; echo $n` perform before printing?",
+      "accept": [
+        "3",
+        "3\n"
+      ],
+      "explanation": "n takes values 0,1,2 in the body and ends at 3, so three iterations run."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "until",
+      "prompt": "`until cmd; do body; done` runs body while cmd succeeds (returns 0).",
+      "answer": false,
+      "explanation": "until loops while the condition fails, stopping once it succeeds."
+    },
+    {
+      "id": "q04",
+      "type": "mcq",
+      "topic": "subshell",
+      "prompt": "What does `total=0; printf 'a\nb\n' | while read -r x; do total=$((total+1)); done; echo $total` print?",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "nothing"
+      ],
+      "answer": 1,
+      "explanation": "The pipeline puts the while loop in a subshell; its update to total is lost."
+    },
+    {
+      "id": "q05",
+      "type": "mcq",
+      "topic": "read loop",
+      "prompt": "Which loop preserves leading spaces and handles a final line without newline?",
+      "options": [
+        "`for l in $(cat f); do ...; done`",
+        "`while read l; do ...; done < f`",
+        "`while IFS= read -r l || [ -n \"$l\" ]; do ...; done < f`",
+        "`for l in f; do ...; done`"
+      ],
+      "answer": 2,
+      "explanation": "IFS= and -r preserve whitespace/backslashes; the OR test keeps the last unterminated line."
+    },
+    {
+      "id": "q06",
+      "type": "multi",
+      "topic": "loop control",
+      "prompt": "Which statements about break and continue are true? Select all that apply.",
+      "options": [
+        "`break` leaves the innermost loop",
+        "`continue 2` continues the second enclosing loop",
+        "`continue` in a C-style for loop still runs the step expression",
+        "`break` exits the script"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "break and continue affect loops only, not the script; continue proceeds to the loop's next iteration including the for step."
+    },
+    {
+      "id": "q07",
+      "type": "fill",
+      "topic": "find safety",
+      "prompt": "Which find option emits NUL-separated names for safe looping with `read -r -d ''`?",
+      "accept": [
+        "-print0",
+        "print0",
+        "-print0"
+      ],
+      "explanation": "`-print0` terminates each path with NUL instead of newline."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "line-loop",
+      "prompt": "Put the parts of a safe file-reading loop in execution order.",
+      "items": [
+        "Redirect the file into the loop",
+        "Re-evaluate the read condition before each iteration",
+        "Run the body with the line in a variable",
+        "Test the final partial line when read hits EOF"
+      ],
+      "explanation": "The redirect feeds the while condition; read assigns line, body runs, and the OR branch processes an unterminated last line."
+    }
+  ]
+}

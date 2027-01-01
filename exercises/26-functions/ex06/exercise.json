@@ -1,0 +1,20 @@
+{
+  "id": "26-functions/ex06",
+  "num": 6,
+  "title": "Tower of Hanoi moves",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `hanoi.sh N` with a recursive function `hanoi` that prints the moves to transfer N disks from peg A to peg C using peg B. Each move line is `move disk K from X to Y` where K is the disk number (1 is smallest). After the moves print `moves=<total moves>`. N must be a decimal integer from 1 to 8 (leading zeros allowed); otherwise print `usage: hanoi.sh N` on stderr and exit 2 with no stdout.",
+  "requirements": [
+    "For N=1 output is `move disk 1 from A to C` then `moves=1`.",
+    "For N=2 the three moves are disk 1 A to B, disk 2 A to C, disk 1 B to C, then moves=3.",
+    "Total moves equals 2^N - 1; invalid or missing N exits 2 with usage."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate argument count, digits and range 1..8 before printing.",
+    "Use a global `moves=0`; `hanoi() { local n=$1 from=$2 aux=$3 to=$4; ... }`.",
+    "Base case `[ \"$n\" -eq 0 ] && return 0`; recurse n-1 from->aux via to, print the move for disk n, increment moves, recurse n-1 aux->to via from."
+  ],
+  "solution_explanation": "Recursion splits the problem into moving n-1 disks aside, moving disk n, and moving n-1 onto it. A global counter tracks moves and the local variables keep each recursive frame's pegs and disk count intact."
+}

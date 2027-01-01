@@ -1,0 +1,21 @@
+{
+  "id": "02-filesystem-and-paths/ex03",
+  "num": 3,
+  "title": "Relative path workout",
+  "difficulty": "Medium",
+  "minutes": 8,
+  "prompt": "Practice moving up, back and down with `cd`, `pwd` and `cd -`. Starting from the directory where the script is run (the fixture `fakefs/` is a subdirectory), print exactly four labelled lines:\n\n```text\nstart: <absolute path of fakefs>\nup: <absolute path of its parent>\nback: <absolute path of fakefs again>\ndocs: <absolute path of fakefs/docs>\n```\n\nThe paths depend on where the checker runs, so it compares them with your real scratch directory. Remember that `cd -` prints the directory it moves to; redirect or discard that extra output.",
+  "requirements": [
+    "Print exactly four lines with the labels `start:`, `up:`, `back:` and `docs:` in that order.",
+    "Reach `fakefs` with `cd fakefs`, then print `start: $(pwd)`.",
+    "Move up with `cd ..`, print `up: $(pwd)`, and return with `cd -` (silencing its printed path).",
+    "Enter `docs` from `fakefs` and print `docs: $(pwd)`."
+  ],
+  "fixtures": ["fakefs"],
+  "hints": [
+    "`cd -` changes to the previous directory and echoes its path to standard output; add `>/dev/null` or capture the output so only your four lines appear.",
+    "After `cd fakefs` and `cd ..`, `cd -` takes you back into `fakefs`. From there `cd docs` enters the docs directory.",
+    "Use `echo \"start: $(pwd)\"` for each label. The pipeline is: cd fakefs, record; cd .., record; cd - >/dev/null, record; cd docs, record."
+  ],
+  "solution_explanation": "`pwd` inside command substitution prints the current absolute path. `cd fakefs` enters the fixture, `cd ..` goes to its parent, `cd -` swaps back to `fakefs` (its own printed path is silenced with `>/dev/null`), and `cd docs` enters `fakefs/docs`. The checker builds the four expected lines from `$CHECK_SCRATCH`."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "07-pipes-and-filters/ex05",
+  "num": 5,
+  "title": "Common lines of two files",
+  "difficulty": "Hard",
+  "minutes": 11,
+  "prompt": "Write a script `common-lines.sh FILE1 FILE2` that prints every line that appears in **both** files, unique and sorted in ascending byte order (LC_ALL=C).\n\n- Duplicates within a file do not produce duplicate output lines.\n- Preserve line contents exactly (spaces matter); no trailing newline issues for the checker.\n- Wrong argument count: print `usage: common-lines.sh FILE1 FILE2` on stderr and exit 2.\n- If either argument is not a readable regular file: print `common-lines.sh: cannot read: <path>` on stderr and exit 1, before printing anything.\n- If the files share no lines, print nothing and exit 0.",
+  "requirements": [
+    "Unique common lines are printed in ascending byte order.",
+    "Duplicates in either file collapse to one output line; spaces in lines are preserved.",
+    "Missing arguments exit 2; missing/unreadable files exit 1 with the specified message; no common lines prints nothing."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate the arguments and both files (`-f` and `-r`) before doing any work.",
+    "Use `comm -12` on two process substitutions containing `LC_ALL=C sort -u -- file`.",
+    "Set `LC_ALL=C` for comm as well so its ordering assumption matches the sorted inputs."
+  ],
+  "solution_explanation": "`sort -u` produces sorted unique streams, which `comm -12` expects and intersects line by line. Process substitution gives comm two seekable pseudo-files without creating temporary files. Checking readability first guarantees the specified exit 1 message instead of shell errors."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "38-c-processes-and-signals/ex04",
+  "num": 4,
+  "title": "Pipe stream sum",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `pipe-stream.sh N` that validates N as a decimal integer from 1 to 1000 (leading zeros allowed, canonical value used) and compiles a C program that uses `pipe` and `fork`. The child must close the read end, write the squares `i*i` for `i = 1..N`, one per line, to the write end (using `fdopen`/`fprintf` or equivalent buffered I/O), close the write end and exit 0. The parent must close the write end, read all lines from the read end until EOF, sum the values and count them, call `waitpid` for the child, verify the child exited with status 0, and print exactly `received=<count> sum=<sum>` using `long long` sums. On any pipe/fork/read/wait failure exit 1 with a diagnostic on stderr and no stdout. Wrong argument count, empty/non-numeric input or N outside 1–1000 print `usage: pipe-stream.sh N` on stderr and exit 2 with no stdout. Compile with `gcc -std=c11 -Wall -Wextra -Werror` in a temporary directory cleaned on exit.",
+  "requirements": [
+    "N=1 prints `received=1 sum=1`; N=4 prints `received=4 sum=30`; N=5 prints `received=5 sum=55`; N=10 prints `received=10 sum=385`.",
+    "Leading zeros such as 010 are accepted and produce the same result as 10; the maximum N=1000 prints `received=1000 sum=333833500`.",
+    "N=0, N=1001, non-numeric values and missing arguments print usage on stderr with exit 2 and no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and match `^0*([0-9]{1,4})$`; convert with `10#` and require `1 <= n <= 1000`. Create a temp dir with an EXIT trap.",
+    "In C: `int fds[2]; if (pipe(fds) != 0) return 1; pid_t pid = fork(); if (pid < 0) return 1;`. In the child close `fds[0]`, use `FILE *out = fdopen(fds[1], \"w\");` write `fprintf(out, \"%lld\\n\", (long long)i * i)`, `fclose(out)`, `_exit(0)`.",
+    "In the parent close `fds[1]`, `FILE *in = fdopen(fds[0], \"r\");` loop `while (fscanf(in, \"%lld\", &v) == 1) { total += v; count++; }`, `fclose(in)`, wait with `waitpid`, check `WIFEXITED` and `WEXITSTATUS == 0`, then print `received=%lld sum=%lld\\n`."
+  ],
+  "solution_explanation": "Because the parent closes its copy of the write end and the child closes its copy of the read end, the parent's `fscanf` loop receives EOF when the child closes the write end at exit. Streaming the values while the child is still running avoids filling the pipe buffer even for large N, and `fdopen`/`fclose` manage the descriptor cleanly. Checking the child's wait status ensures the parent reports only complete, successful streams and reaps the child rather than leaving a zombie."
+}

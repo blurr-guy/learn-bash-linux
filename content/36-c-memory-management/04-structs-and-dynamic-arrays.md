@@ -1,0 +1,13 @@
+:::why "Combine structs, capacity tracking and realloc to build a small vector that grows on demand"
+
+A `struct` groups related fields into one type; `typedef` gives it a convenient name. Dynamic arrays of structs follow the same pattern as dynamic arrays of integers: keep a pointer to the first element, the number of elements in use (`count`) and the number of slots allocated (`capacity`). Appending checks whether `count == capacity`; if so it chooses a larger capacity (commonly doubling, starting from 0 → 1 or 1 → 2), calls `realloc` into a temporary pointer, and only after success updates the data pointer and capacity. Then it writes the new value at `items[count++]`.
+
+Keeping the capacity separate from the count lets you answer "how many slots are allocated?" and avoids reallocating on every append. Pass the pointer, count and capacity to a helper by pointer (`Item **items, size_t *count, size_t *capacity`) so the helper can update the caller's variables. Because `realloc` may move the block, never keep pointers to elements across an append; store indices and re-index after growth. When finished, `free(items)` releases the single block; if the struct itself owns heap pointers in each element, loop over the elements and free those first, then free the array.
+
+```transcript
+$ printf '#include <stdio.h>\n#include <stdlib.h>\ntypedef struct { int id; int qty; } Item;\nstatic int push(Item **items, size_t *count, size_t *cap, Item value) { if (*count == *cap) { size_t next = *cap == 0 ? 1 : *cap * 2; Item *tmp = realloc(*items, next * sizeof **items); if (!tmp) return 0; *items = tmp; *cap = next; } (*items)[(*count)++] = value; return 1; }\nint main(void) { Item *items = NULL; size_t count = 0, cap = 0; int total = 0; Item data[] = {{1, 2}, {2, 3}, {3, 5}}; for (size_t i = 0; i < 3; i++) { if (!push(&items, &count, &cap, data[i])) { free(items); return 1; } } for (size_t i = 0; i < count; i++) total += items[i].qty; printf("count=%%zu capacity=%%zu total=%%d\\n", count, cap, total); free(items); return 0; }\n' > vec.c; gcc -std=c11 -Wall -Wextra -Werror vec.c -o vec && ./vec
+count=3 capacity=4 total=10
+```
+
+Starting from capacity 0, three pushes allocate capacities 1, 2 and 4, so the final capacity is 4 while count is 3. That extra unused slot is normal and keeps future appends cheap. If you shrink the vector, a smaller capacity can be requested with `realloc`, but shrinking is rarely worth the complexity. When sorting an array of structs, `qsort` takes a comparison function receiving `const void *` pointers; cast to the element type and return a negative, zero or positive integer. Remember to free the array after printing or processing, even on early error paths.
+:::

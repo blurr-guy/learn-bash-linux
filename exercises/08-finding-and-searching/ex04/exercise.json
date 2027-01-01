@@ -1,0 +1,22 @@
+{
+  "id": "08-finding-and-searching/ex04",
+  "num": 4,
+  "title": "Copy awkward names safely",
+  "difficulty": "Hard",
+  "minutes": 12,
+  "prompt": "The `names/` fixture is deliberately hostile: it contains spaces, double spaces, parentheses, apostrophes, mixed case and accented characters. Your job is to collect every regular file whose **basename contains at least one space** into a new directory called `found/`, copying each file directly into `found/` and keeping its original name and contents.\n\nFor example, `names/a b  c.txt` must become `found/a b  c.txt`, while `names/file1.txt` must not be copied because its name has no space. The directory `names/old reports/` has a space in its own name, but its files `q1.txt` and `q2.txt` do not, so they must not be copied either. Nothing in `names/` may be modified.\n\nWhen finished, print exactly one line:\n\n```text\ncopied=6\n```",
+  "requirements": [
+    "Create `found/` if it does not already exist.",
+    "Copy every regular file under `names` whose basename contains at least one space into `found/` as a direct child, preserving content and exact filename.",
+    "Do not copy files whose basename has no space, directories, or the files inside `names/old reports/`.",
+    "Use a NUL-safe pipeline: `find ... -print0` feeding `xargs -0` (or an equally NUL-safe mechanism). Do not loop over `$(find ...)`.",
+    "Print exactly `copied=6` (the count of copied files), write nothing to standard error, and exit with status 0."
+  ],
+  "fixtures": ["names"],
+  "hints": [
+    "Let `find` select the candidates: `-type f` keeps regular files and `-name '* *'` matches basenames containing a space. `mkdir -p found` first so the destination exists.",
+    "Pipe the result as NUL-separated records: `find names -type f -name '* *' -print0 | xargs -0 -r -I{} cp -- {} found/`. The `--` protects against names starting with a dash, and `-I{}` gives `cp` one complete path per run.",
+    "After copying, count with `find found -type f | wc -l` (or print `copied=6` directly once you have verified six files) — for example `printf 'copied=%s\\n' \"$(find found -type f | wc -l)\"`. Do not use a `for f in $(find ...)` loop: it would split `a b  c.txt` into pieces."
+  ],
+  "solution_explanation": "`find names -type f -name '* *' -print0` emits exactly the six matching paths, each terminated by NUL. `xargs -0 -r -I{}` reads one NUL-terminated path at a time and runs `cp -- {} found/`, so spaces, double spaces and the apostrophe are passed as ordinary characters. The checker verifies the printed count, the existence and exact content of all six copied files, the absence of files that should not have been copied, and the presence of `-print0` with `xargs -0` in the answer."
+}

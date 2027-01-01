@@ -1,0 +1,100 @@
+Dec 19 03:03:30 lab-server sshd[2340]: Accepted password for amit from 192.0.2.14 port 44457 ssh2
+Dec 19 03:03:31 lab-server sshd[2340]: pam_unix(sshd:session): session opened for user amit(uid=1004) by (uid=0)
+Dec 19 03:04:03 lab-server sshd[2341]: Connection from 192.0.2.22 port 56379 on 192.0.2.5 port 22
+Dec 19 03:04:05 lab-server sshd[2341]: Accepted publickey for neha from 192.0.2.22 port 56379 ssh2
+Dec 19 03:04:06 lab-server sshd[2341]: pam_unix(sshd:session): session opened for user neha(uid=1004) by (uid=0)
+Dec 19 03:04:42 lab-server sshd[2342]: Accepted password for priya from 198.51.100.40 port 46152 ssh2
+Dec 19 03:04:43 lab-server sshd[2342]: pam_unix(sshd:session): session opened for user priya(uid=1005) by (uid=0)
+Dec 19 03:06:13 lab-server sshd[2347]: Connection from 192.0.2.14 port 45138 on 192.0.2.5 port 22
+Dec 19 03:06:15 lab-server sshd[2347]: Accepted publickey for amit from 192.0.2.14 port 45138 ssh2
+Dec 19 03:06:16 lab-server sshd[2347]: pam_unix(sshd:session): session opened for user amit(uid=1004) by (uid=0)
+Dec 19 03:07:50 lab-server sshd[2353]: Accepted password for rahul from 192.0.2.31 port 40420 ssh2
+Dec 19 03:07:51 lab-server sshd[2353]: pam_unix(sshd:session): session opened for user rahul(uid=1005) by (uid=0)
+Dec 19 03:09:00 lab-server sshd[2354]: Connection from 192.0.2.22 port 42866 on 192.0.2.5 port 22
+Dec 19 03:09:02 lab-server sshd[2354]: Accepted publickey for neha from 192.0.2.22 port 42866 ssh2
+Dec 19 03:09:03 lab-server sshd[2354]: pam_unix(sshd:session): session opened for user neha(uid=1004) by (uid=0)
+Dec 19 03:10:18 lab-server sshd[2358]: Connection from 192.0.2.10 port 52573 on 192.0.2.5 port 22
+Dec 19 03:10:20 lab-server sshd[2358]: Accepted publickey for deploy from 192.0.2.10 port 52573 ssh2
+Dec 19 03:10:21 lab-server sshd[2358]: pam_unix(sshd:session): session opened for user deploy(uid=1006) by (uid=0)
+Dec 19 03:11:12 lab-server sshd[2299]: Received signal 15; terminating.
+Dec 19 03:11:13 lab-server systemd[1]: Started OpenBSD Secure Shell server.
+Dec 19 03:12:31 lab-server sshd[2359]: Connection from 198.51.100.40 port 52028 on 192.0.2.5 port 22
+Dec 19 03:12:33 lab-server sshd[2359]: Accepted publickey for priya from 198.51.100.40 port 52028 ssh2
+Dec 19 03:12:34 lab-server sshd[2359]: pam_unix(sshd:session): session opened for user priya(uid=1005) by (uid=0)
+Dec 19 03:13:27 lab-server sshd[2361]: Accepted password for amit from 192.0.2.14 port 57118 ssh2
+Dec 19 03:13:28 lab-server sshd[2361]: pam_unix(sshd:session): session opened for user amit(uid=1004) by (uid=0)
+Dec 19 03:14:04 lab-server sshd[2204]: Failed password for root from 203.0.113.9 port 55366 ssh2
+Dec 19 03:14:08 lab-server sshd[2367]: Accepted password for riy from 192.0.2.36 port 42834 ssh2
+Dec 19 03:14:09 lab-server sshd[2367]: pam_unix(sshd:session): session opened for user riy(uid=1003) by (uid=0)
+Dec 19 03:14:13 lab-server sshd[2210]: Failed password for root from 203.0.113.9 port 46421 ssh2
+Dec 19 03:14:26 lab-server sshd[2214]: Failed password for root from 203.0.113.9 port 41840 ssh2
+Dec 19 03:14:37 lab-server sshd[2215]: Failed password for root from 203.0.113.9 port 54787 ssh2
+Dec 19 03:14:49 lab-server sshd[2217]: Failed password for root from 203.0.113.9 port 50682 ssh2
+Dec 19 03:14:56 lab-server sshd[2214]: Connection closed by authenticating user root 203.0.113.9 port 41840 [preauth]
+Dec 19 03:14:57 lab-server sshd[2223]: Failed password for root from 203.0.113.9 port 56196 ssh2
+Dec 19 03:15:04 lab-server sudo:    amit : TTY=pts/0 ; PWD=/home/amit ; USER=root ; COMMAND=/usr/bin/systemctl restart ssh
+Dec 19 03:15:11 lab-server sshd[2225]: Failed password for root from 203.0.113.9 port 57136 ssh2
+Dec 19 03:15:21 lab-server sshd[2229]: Failed password for root from 203.0.113.9 port 50707 ssh2
+Dec 19 03:15:27 lab-server sshd[2223]: Connection closed by authenticating user root 203.0.113.9 port 56196 [preauth]
+Dec 19 03:16:01 lab-server sshd[2233]: Invalid user admin from 203.0.113.9 port 53949
+Dec 19 03:16:02 lab-server sshd[2233]: Failed password for invalid user admin from 203.0.113.9 port 53949 ssh2
+Dec 19 03:16:11 lab-server sshd[2235]: Invalid user admin from 203.0.113.9 port 57116
+Dec 19 03:16:12 lab-server sshd[2235]: Failed password for invalid user admin from 203.0.113.9 port 57116 ssh2
+Dec 19 03:16:24 lab-server sshd[2239]: Invalid user admin from 203.0.113.9 port 54645
+Dec 19 03:16:25 lab-server sshd[2239]: Failed password for invalid user admin from 203.0.113.9 port 54645 ssh2
+Dec 19 03:16:36 lab-server sshd[2240]: Invalid user admin from 203.0.113.9 port 48877
+Dec 19 03:16:37 lab-server sshd[2240]: Failed password for invalid user admin from 203.0.113.9 port 48877 ssh2
+Dec 19 03:16:55 lab-server sshd[2239]: Connection closed by authenticating user admin 203.0.113.9 port 54645 [preauth]
+Dec 19 03:19:01 lab-server sshd[2241]: Invalid user oracle from 203.0.113.9 port 43272
+Dec 19 03:19:02 lab-server sshd[2241]: Failed password for invalid user oracle from 203.0.113.9 port 43272 ssh2
+Dec 19 03:19:14 lab-server sshd[2242]: Invalid user oracle from 203.0.113.9 port 48542
+Dec 19 03:19:15 lab-server sshd[2242]: Failed password for invalid user oracle from 203.0.113.9 port 48542 ssh2
+Dec 19 03:21:40 lab-server CRON[2410]: (root) CMD (/usr/local/bin/health-check.sh)
+Dec 19 03:26:01 lab-server sshd[2244]: Invalid user admin from 198.51.100.23 port 46979
+Dec 19 03:26:02 lab-server sshd[2244]: Failed password for invalid user admin from 198.51.100.23 port 46979 ssh2
+Dec 19 03:26:11 lab-server sshd[2246]: Invalid user admin from 198.51.100.23 port 51726
+Dec 19 03:26:12 lab-server sshd[2246]: Failed password for invalid user admin from 198.51.100.23 port 51726 ssh2
+Dec 19 03:26:23 lab-server sshd[2250]: Invalid user admin from 198.51.100.23 port 46488
+Dec 19 03:26:24 lab-server sshd[2250]: Failed password for invalid user admin from 198.51.100.23 port 46488 ssh2
+Dec 19 03:26:34 lab-server sshd[2256]: Invalid user admin from 198.51.100.23 port 50097
+Dec 19 03:26:35 lab-server sshd[2256]: Failed password for invalid user admin from 198.51.100.23 port 50097 ssh2
+Dec 19 03:26:46 lab-server sshd[2259]: Invalid user admin from 198.51.100.23 port 46287
+Dec 19 03:26:47 lab-server sshd[2259]: Failed password for invalid user admin from 198.51.100.23 port 46287 ssh2
+Dec 19 03:26:54 lab-server sshd[2250]: Connection closed by authenticating user admin 198.51.100.23 port 46488 [preauth]
+Dec 19 03:26:57 lab-server sshd[2266]: Invalid user admin from 198.51.100.23 port 51023
+Dec 19 03:26:58 lab-server sshd[2266]: Failed password for invalid user admin from 198.51.100.23 port 51023 ssh2
+Dec 19 03:27:28 lab-server sshd[2266]: Connection closed by authenticating user admin 198.51.100.23 port 51023 [preauth]
+Dec 19 03:28:04 lab-server sshd[2269]: Failed password for root from 198.51.100.23 port 47941 ssh2
+Dec 19 03:28:12 lab-server sshd[2276]: Failed password for root from 198.51.100.23 port 46376 ssh2
+Dec 19 03:28:26 lab-server sshd[2281]: Failed password for root from 198.51.100.23 port 52829 ssh2
+Dec 19 03:28:56 lab-server sshd[2281]: Connection closed by authenticating user root 198.51.100.23 port 52829 [preauth]
+Dec 19 03:32:02 lab-server sshd[2461]: Server listening on 0.0.0.0 port 22.
+Dec 19 03:36:04 lab-server sshd[2284]: Invalid user test from 192.0.2.99 port 51343
+Dec 19 03:36:05 lab-server sshd[2284]: Failed password for invalid user test from 192.0.2.99 port 51343 ssh2
+Dec 19 03:36:14 lab-server sshd[2286]: Invalid user test from 192.0.2.99 port 45178
+Dec 19 03:36:15 lab-server sshd[2286]: Failed password for invalid user test from 192.0.2.99 port 45178 ssh2
+Dec 19 03:36:26 lab-server sshd[2289]: Invalid user test from 192.0.2.99 port 51433
+Dec 19 03:36:27 lab-server sshd[2289]: Failed password for invalid user test from 192.0.2.99 port 51433 ssh2
+Dec 19 03:36:33 lab-server sshd[2294]: Invalid user test from 192.0.2.99 port 46492
+Dec 19 03:36:34 lab-server sshd[2294]: Failed password for invalid user test from 192.0.2.99 port 46492 ssh2
+Dec 19 03:36:57 lab-server sshd[2289]: Connection closed by authenticating user test 192.0.2.99 port 51433 [preauth]
+Dec 19 03:39:02 lab-server sshd[2295]: Invalid user oracle from 198.51.100.31 port 40495
+Dec 19 03:39:03 lab-server sshd[2295]: Failed password for invalid user oracle from 198.51.100.31 port 40495 ssh2
+Dec 19 03:39:15 lab-server sshd[2300]: Invalid user oracle from 198.51.100.31 port 52776
+Dec 19 03:39:16 lab-server sshd[2300]: Failed password for invalid user oracle from 198.51.100.31 port 52776 ssh2
+Dec 19 03:39:24 lab-server sshd[2303]: Invalid user oracle from 198.51.100.31 port 43441
+Dec 19 03:39:25 lab-server sshd[2303]: Failed password for invalid user oracle from 198.51.100.31 port 43441 ssh2
+Dec 19 03:39:55 lab-server sshd[2303]: Connection closed by authenticating user oracle 198.51.100.31 port 43441 [preauth]
+Dec 19 03:42:01 lab-server sshd[2310]: Invalid user pi from 192.0.2.55 port 48252
+Dec 19 03:42:02 lab-server sshd[2310]: Failed password for invalid user pi from 192.0.2.55 port 48252 ssh2
+Dec 19 03:42:15 lab-server sshd[2316]: Invalid user pi from 192.0.2.55 port 56365
+Dec 19 03:42:16 lab-server sshd[2316]: Failed password for invalid user pi from 192.0.2.55 port 56365 ssh2
+Dec 19 03:45:02 lab-server sshd[2321]: Invalid user ubuntu from 203.0.113.77 port 44222
+Dec 19 03:45:03 lab-server sshd[2321]: Failed password for invalid user ubuntu from 203.0.113.77 port 44222 ssh2
+Dec 19 03:45:12 lab-server sshd[2325]: Invalid user ubuntu from 203.0.113.77 port 58253
+Dec 19 03:45:13 lab-server sshd[2325]: Failed password for invalid user ubuntu from 203.0.113.77 port 58253 ssh2
+Dec 19 03:47:02 lab-server sshd[2326]: Failed password for root from 198.51.100.64 port 54408 ssh2
+Dec 19 03:49:00 lab-server sshd[2329]: Invalid user guest from 192.0.2.140 port 45633
+Dec 19 03:49:01 lab-server sshd[2329]: Failed password for invalid user guest from 192.0.2.140 port 45633 ssh2
+Dec 19 03:51:03 lab-server sshd[2335]: Invalid user postgres from 203.0.113.150 port 55265
+Dec 19 03:51:04 lab-server sshd[2335]: Failed password for invalid user postgres from 203.0.113.150 port 55265 ssh2

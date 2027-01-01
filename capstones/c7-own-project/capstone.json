@@ -1,0 +1,80 @@
+{
+  "id": 7,
+  "slug": "c7-own-project",
+  "title": "Your Own Project: Spec + Rubric",
+  "summary": "Write your own project brief and weighted rubric for a real Bash automation task, then build it, test it and grade yourself against the rubric you designed.",
+  "scenario": "The final test of a shell scripter is not answering a worksheet — it is deciding what to build, defining done in advance, and proving it works. You choose a small, real problem from your own lab or campus life, write the spec and rubric a marker could use, and then deliver the tool.",
+  "level": "Advanced",
+  "minutes": 150,
+  "modules": [
+    "19-first-script",
+    "26-functions",
+    "27-exit-codes-and-traps",
+    "29-debugging",
+    "30-script-safety-and-style",
+    "31-real-data-csv-logs-json"
+  ],
+  "brief": "brief.md",
+  "starterDir": "starter",
+  "starter": [
+    "PROJECT_SPEC_TEMPLATE.md",
+    "RUBRIC_TEMPLATE.md",
+    "PROJECT_IDEAS.md",
+    "project.sh",
+    "test.sh"
+  ],
+  "deliverables": [
+    "PROJECT_SPEC.md — your completed spec: problem, users, CLI contract, data format, requirements, exit codes, non-goals, test plan",
+    "RUBRIC.md — your completed weighted rubric for the tool you are building",
+    "project.sh — the working Bash implementation (executable)",
+    "test.sh — automated tests with assertions that exit non-zero on failure",
+    "README.md — what it does, how to run it, three examples and known limits",
+    "SELF_ASSESSMENT.md — your marks against your own rubric with evidence for each criterion"
+  ],
+  "checklist": [
+    "I chose a problem that is genuinely useful to me or my lab, and I can describe the user and the job in two sentences",
+    "My spec states the CLI contract (`--help`, subcommands/options, input files, output files) with at least one exact example",
+    "My spec lists 6–10 numbered, testable functional requirements and at least 3 validation/failure cases with exit codes",
+    "My spec includes explicit non-goals so the scope is honest and finishable in 3–5 hours",
+    "My rubric has 5–6 criteria with positive integer weights that sum to exactly 100, and each criterion describes what full marks looks like",
+    "PROJECT_SPEC.md, RUBRIC.md and README.md contain no placeholder brackets or unfinished paragraphs",
+    "`bash -n project.sh` passes, `shellcheck project.sh` is clean or every suppression is explained, and `project.sh` is executable with a `#!/usr/bin/env bash` shebang",
+    "The implementation handles spaces in paths and data, validates input before writing, and never leaves a half-written output file",
+    "Every error path exits non-zero with a message on stderr; `--help` exits 0",
+    "`test.sh` runs without network access and without root, covers the happy path plus at least four failure cases, and exits non-zero if any assertion fails",
+    "`test.sh` passes from a fresh copy of the workspace folder, with no manual steps",
+    "SELF_ASSESSMENT.md cites a command or test output as evidence for every rubric criterion, including any marks I did not award"
+  ],
+  "rubric": [
+    {
+      "criterion": "Problem choice and spec quality",
+      "weight": 20,
+      "detail": "The problem is real, small enough to finish, and stated with a clear user, CLI contract, numbered requirements, non-goals and exact examples; the spec is unambiguous enough for someone else to build from."
+    },
+    {
+      "criterion": "Rubric design",
+      "weight": 15,
+      "detail": "5–6 criteria, weights sum to 100, each level or full-mark description is observable and testable rather than vague; the rubric would let a marker grade fairly."
+    },
+    {
+      "criterion": "Implementation",
+      "weight": 30,
+      "detail": "Everything promised in the spec works; quoting, strictness and error handling are sound; arrays/functions are used appropriately; ShellCheck-clean or justified."
+    },
+    {
+      "criterion": "Safety and robustness",
+      "weight": 15,
+      "detail": "Input validation, atomic or safe writes, temp cleanup, no writes outside workspace, correct exit codes and behaviour on empty/missing/hostile inputs."
+    },
+    {
+      "criterion": "Automated tests",
+      "weight": 10,
+      "detail": "test.sh asserts real behaviour (stdout, files, exit codes) for the happy path and at least four failure cases, runs offline and exits non-zero on failure."
+    },
+    {
+      "criterion": "Documentation and self-assessment",
+      "weight": 10,
+      "detail": "README lets a new user run the tool in two minutes; SELF_ASSESSMENT.md ties every criterion to evidence and is honest about gaps."
+    }
+  ]
+}

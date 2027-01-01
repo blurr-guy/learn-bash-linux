@@ -1,0 +1,20 @@
+{
+  "id": "15-system-info-and-disks/ex01",
+  "num": 1,
+  "title": "Format an epoch timestamp in UTC",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `epoch-date.sh EPOCH` that prints the UTC date and time for a non-negative integer epoch second (0 or more) as `YYYY-MM-DD HH:MM:SS UTC`. Wrong arguments or a non-numeric/negative value print `usage: epoch-date.sh EPOCH` on stderr and exit 2.",
+  "requirements": [
+    "A valid epoch prints exactly one UTC timestamp line for that second.",
+    "Epoch 0 prints `1970-01-01 00:00:00 UTC`.",
+    "Invalid or missing arguments exit 2 with usage."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and match digits with `case`.",
+    "Use `date -u -d \"@$n\" '+%Y-%m-%d %H:%M:%S UTC'`.",
+    "GNU date accepts `@SECONDS`; `TZ=UTC` also works if supported."
+  ],
+  "solution_explanation": "`date -u -d @N` converts epoch seconds to UTC and the format string fixes the output independent of locale."
+}

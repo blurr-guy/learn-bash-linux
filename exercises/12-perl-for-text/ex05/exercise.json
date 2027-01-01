@@ -1,0 +1,20 @@
+{
+  "id": "12-perl-for-text/ex05",
+  "num": 5,
+  "title": "Fix a typo in place with backup",
+  "difficulty": "Hard",
+  "minutes": 11,
+  "prompt": "Write a script `fix-teh.sh` that takes exactly one file path and, using Perl, replaces every standalone lowercase word `teh` with `the` in that file **in place**, saving the original as `<file>.bak`.\n\nRules:\n- A standalone word means bounded by non-word characters or start/end of line; `teh` inside `theater` or `bteh` must not change.\n- The replacement is lowercase `the` and is global on every line.\n- The backup `<file>.bak` must exist afterwards with the original content unchanged.\n- Wrong argument count: print `usage: fix-teh.sh FILE` on stderr and exit 2.\n- Argument is not a regular file: print `fix-teh.sh: not a file: <path>` on stderr and exit 1 (do not create a backup).",
+  "requirements": [
+    "All standalone `teh` words are changed to `the`; partial words like `theater` are untouched.",
+    "`<file>.bak` contains the original text exactly.",
+    "Wrong argument count exits 2 with the usage line; a missing path exits 1 with `not a file`."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$#` and `[ -f \"$1\" ]` before calling Perl.",
+    "`perl -pi.bak -e 's/\\bteh\\b/the/g' -- \"$1\"` edits in place and writes the backup.",
+    "Regex word boundaries `\\b` stop `teh` from matching inside larger words."
+  ],
+  "solution_explanation": "`-i.bak` renames the original file to `.bak`, then writes filtered output under the original name. `\\b` marks word boundaries, so only the standalone token changes. The shell validates arguments first so a bad call creates neither edits nor backups."
+}

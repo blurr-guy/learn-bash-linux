@@ -1,0 +1,46 @@
+{
+  "id": "19-first-script",
+  "num": 19,
+  "part": "B",
+  "title": "Your First Bash Script",
+  "tagline": "Turn commands into an executable file: shebang, structure, chmod, ./ versus bash versus source, arguments and exit status.",
+  "level": "Beginner",
+  "minutes": 45,
+  "prerequisites": [
+    "06-streams-and-redirection",
+    "16-path-environment-and-packages"
+  ],
+  "objectives": [
+    "Write a script with a correct shebang, comments and clear structure.",
+    "Understand the difference between ./script, bash script and source script.",
+    "Use chmod to make scripts executable and avoid PATH and line-ending pitfalls.",
+    "Read positional arguments safely and return meaningful exit statuses.",
+    "Apply safe defaults such as strict mode, printf and stderr for errors."
+  ],
+  "sections": [
+    {
+      "file": "01-writing-a-script.md",
+      "title": "Your First Bash Script"
+    },
+    {
+      "file": "02-structure-and-syntax.md",
+      "title": "Script Anatomy, Comments and Syntax Checks"
+    },
+    {
+      "file": "03-permissions-and-running.md",
+      "title": "Permissions, PATH and Ways to Run a Script"
+    },
+    {
+      "file": "04-arguments-and-status.md",
+      "title": "Arguments and Exit Status in Your Script"
+    },
+    {
+      "file": "05-good-habits.md",
+      "title": "Safe Defaults and Readable Scripts"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

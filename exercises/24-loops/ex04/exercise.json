@@ -1,0 +1,20 @@
+{
+  "id": "24-loops/ex04",
+  "num": 4,
+  "title": "Find matching lines",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `find-lines.sh PATTERN FILE` that reads FILE line by line and prints `<line-number>:<line>` for every line that contains PATTERN as a literal substring (no regex interpretation), in order. Preserve leading/trailing spaces and backslashes, and process a final line without a newline. If no line matches, print nothing and exit 1; on match exit 0. Wrong argument count prints `usage: find-lines.sh PATTERN FILE` on stderr and exit 2; missing or unreadable FILE prints `find-lines.sh: cannot read: <FILE>` on stderr and exits 1. PATTERN may be empty, which matches every line.",
+  "requirements": [
+    "Line numbers count every physical line including non-matching ones.",
+    "Matching is literal, case-sensitive and preserves each line's exact text after the colon.",
+    "No matches exits 1; missing file exits 1 with the read message; usage errors exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 2`; check `[ -f \"$1\" ]`? careful: FILE is `$2`.",
+    "Use `while IFS= read -r line || [ -n \"$line\" ]` with a counter and a `found=0` flag.",
+    "Match with `[[ $line == *\"$pattern\"* ]]`, print `printf '%d:%s\\n'`, set `found=1`; exit 1 at the end if not found."
+  ],
+  "solution_explanation": "Quoting the pattern inside the `*...*` pattern makes it literal. Reading with IFS= and -r preserves the line and the OR test handles a missing final newline, while the flag maps match/no-match to status 0/1."
+}

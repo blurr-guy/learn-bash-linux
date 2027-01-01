@@ -1,0 +1,20 @@
+{
+  "id": "21-parameter-expansion/ex01",
+  "num": 1,
+  "title": "Path parts with parameter expansion",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `path-parts.sh PATH` that prints three lines `dir=<dir>`, `base=<base>`, `stem=<stem>` using parameter expansion. For a PATH containing `/`, dir is everything before the last slash (or `/` when that is empty); with no slash dir is `.`. base is everything after the last slash. stem is base with the shortest suffix matching `.*` removed. PATH must be non-empty; wrong argument count or an empty PATH prints `usage: path-parts.sh PATH` on stderr and exits 2.",
+  "requirements": [
+    "Three lines are printed in order: dir, base, stem.",
+    "Absolute and relative paths split at the last slash exactly as described.",
+    "No slash gives dir=.; README has stem README; archive.tar.gz has stem archive.tar; empty argument or wrong usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and `[ -n \"$1\" ]`.",
+    "Use a `case $p in */*)` to choose `${p%/*}` (turning empty into `/`) or `.`.",
+    "Get base with `${p##*/}` and stem with `${base%.*}`."
+  ],
+  "solution_explanation": "`%/*` removes the shortest suffix starting at the last slash, while `##*/` removes the longest prefix ending at a slash. When there is no slash the directory is the current directory `.`, and `${base%.*}` leaves names without a dot unchanged."
+}

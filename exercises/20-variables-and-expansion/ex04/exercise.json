@@ -1,0 +1,20 @@
+{
+  "id": "20-variables-and-expansion/ex04",
+  "num": 4,
+  "title": "Integer calculator",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `calc.sh OP A B` supporting OP values `add`, `sub`, `mul`, `div`, `mod` and `pow`. A and B are integers (optional leading minus, digits; leading zeros mean decimal, not octal). Print the result on stdout and exit 0. `div`/`mod` by zero prints `error: division by zero` on stderr and exits 3. `pow` with negative B prints `calc.sh: bad exponent: <B>` on stderr and exits 2. A non-integer operand prints `calc.sh: bad number: <VALUE>` on stderr and exits 2. Unknown OP prints `calc.sh: unknown op: <OP>` on stderr and exits 2. Wrong argument count prints `usage: calc.sh OP A B` on stderr and exits 2. No other stderr is produced.",
+  "requirements": [
+    "All six operations print the exact integer result; division truncates toward zero.",
+    "Negative operands and leading zeros work as decimal integers; negative exponent for pow is rejected.",
+    "Division or modulo by zero exits 3 with the exact error; other validation errors exit 2 with the exact messages."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 3` first; write a helper that checks `^-?[0-9]+$` and normalizes with `10#`.",
+    "Remember `10#-5` is invalid: strip a leading minus, use `10#$digits`, then reapply the sign.",
+    "Use a `case` on OP with `$((a + b))`, `$((a / b))`, `$((a ** b))` etc.; check b=0 before div/mod and b<0 before pow."
+  ],
+  "solution_explanation": "Normalizing operands to base-10 signed integers avoids octal surprises and lets arithmetic use plain values. Checking divisor and exponent before evaluating keeps error paths clean and deterministic."
+}

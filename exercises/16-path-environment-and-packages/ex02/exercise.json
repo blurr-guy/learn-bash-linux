@@ -1,0 +1,20 @@
+{
+  "id": "16-path-environment-and-packages/ex02",
+  "num": 2,
+  "title": "Export versus shell variable",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `export-demo.sh NAME VALUE` that: exports NAME with VALUE; prints `exported=<value>`; runs a child bash that prints `child=<value>` (or `unset` if absent); runs another child bash that prints `local=<value>` for a non-exported variable `LOCAL_TMP` holding VALUE (so `local=unset`); then unsets NAME and prints `after=unset`. NAME must match `^[A-Za-z_][A-Za-z0-9_]*$`; otherwise print `export-demo.sh: bad name: <NAME>` on stderr and exit 2. Wrong argument count prints `usage: export-demo.sh NAME VALUE` on stderr and exit 2.",
+  "requirements": [
+    "Four lines are printed in order: exported, child, local, after.",
+    "VALUE is preserved literally, including spaces, dollar signs and asterisks, and reaches the exported child.",
+    "LOCAL_TMP is never exported; bad NAME or wrong argument count exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments and the identifier pattern before exporting.",
+    "Use `export \"$name=$value\"` and print with indirect expansion `\"${!name}\"`.",
+    "Build the child command with `bash -c \"printf 'child=%s\\\\n' \\\"\\${$name:-unset}\\\"\"`; for LOCAL_TMP set it without export and run `bash -c 'printf \"local=%s\\\\n\" \"${LOCAL_TMP:-unset}\"'`."
+  ],
+  "solution_explanation": "Command-prefix or `export` places the variable in the child environment; a plain assignment `LOCAL_TMP=...` does not. Indirect expansion `${!name}` reads the dynamic variable name safely after validation."
+}

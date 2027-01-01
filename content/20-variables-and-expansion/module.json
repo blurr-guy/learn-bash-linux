@@ -1,0 +1,45 @@
+{
+  "id": "20-variables-and-expansion",
+  "num": 20,
+  "part": "B",
+  "title": "Variables and Expansion",
+  "tagline": "Store values safely, quote expansions, control export and scope, and use special variables, command substitution and arithmetic.",
+  "level": "Beginner",
+  "minutes": 50,
+  "prerequisites": [
+    "19-first-script"
+  ],
+  "objectives": [
+    "Assign and reference shell variables correctly, including quoting and valid names.",
+    "Predict when Bash word-splits or globs expansions and quote to prevent it.",
+    "Distinguish shell variables from exported environment variables and manage scope.",
+    "Use positional parameters, special variables and IFS correctly.",
+    "Capture command output with $( ) and compute with $(( )) without octal surprises."
+  ],
+  "sections": [
+    {
+      "file": "01-variables-and-assignment.md",
+      "title": "Shell Variables and Assignment"
+    },
+    {
+      "file": "02-quoting-and-splitting.md",
+      "title": "Quoting, Word Splitting and Globbing"
+    },
+    {
+      "file": "03-export-and-scope.md",
+      "title": "Export, Subshells, unset and readonly"
+    },
+    {
+      "file": "04-special-variables.md",
+      "title": "Positional Parameters, IFS and Special Variables"
+    },
+    {
+      "file": "05-command-and-arithmetic.md",
+      "title": "Command Substitution and Arithmetic Expansion"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

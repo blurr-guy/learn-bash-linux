@@ -1,0 +1,20 @@
+{
+  "id": "07-pipes-and-filters/ex03",
+  "num": 3,
+  "title": "Select CSV fields",
+  "difficulty": "Medium",
+  "minutes": 8,
+  "prompt": "Write a script `fields.sh FIELD [FIELD...]` that reads simple comma-separated lines from stdin and prints only the selected fields, still comma-separated, like `cut -d, -f`.\n\n- Each argument is a 1-based positive integer field number. Print selected fields in the order the arguments were given.\n- Print one output line for every input line, including empty lines. If a line lacks a selected field, that field is empty (standard `cut` behaviour).\n- No arguments: print `usage: fields.sh FIELD [FIELD...]` on stderr and exit 2.\n- Any argument that is not a positive integer (empty, zero, negative, letters): print `fields.sh: bad field: <arg>` on stderr and exit 2, before printing anything.",
+  "requirements": [
+    "Selected fields are printed comma-separated in argument order for each input line.",
+    "Field numbers beyond a line's width produce empty output for that field.",
+    "Bad argument exits 2 without reading stdin; missing arguments print the usage and exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate every argument with a `case` pattern; reject anything not matching `[0-9]*` or equal to 0.",
+    "Build a comma-separated spec from the arguments: append each with `spec=\"${spec:+$spec,}$arg\"`.",
+    "Pipe stdin through `cut -d, -f \"$spec\"`."
+  ],
+  "solution_explanation": "Validating and joining the arguments into cut's `-f` list lets cut handle the per-line splitting and printing. Doing the validation before cut starts guarantees no partial output when a bad field argument is supplied."
+}

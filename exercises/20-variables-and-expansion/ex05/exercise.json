@@ -1,0 +1,20 @@
+{
+  "id": "20-variables-and-expansion/ex05",
+  "num": 5,
+  "title": "Parse a key=value configuration file",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `load-config.sh FILE` that reads lines `KEY=VALUE` from FILE. Ignore blank lines and lines whose first non-space character is `#`. Split each remaining line at the first `=`; trim spaces and tabs around KEY and VALUE. KEY must match `[A-Za-z_][A-Za-z0-9_]*` and an `=` must be present; otherwise print `load-config.sh: bad line <N>: <original line>` on stderr (N is the 1-based line number) and exit 1 without printing any stdout. On success print `KEY=VALUE` for every assignment in input order, then `count=<N>` where N is the number of assignments. Missing/unreadable FILE prints `load-config.sh: cannot read: <FILE>` on stderr and exits 1; wrong argument count prints `usage: load-config.sh FILE` on stderr and exits 2.",
+  "requirements": [
+    "Comments with leading whitespace, blank lines and surrounding spaces/tabs around keys/values are handled.",
+    "Values may be empty and may contain `=` characters after the first one.",
+    "A bad line anywhere aborts with exit 1 and no stdout; missing file exits 1; wrong usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments and readability; accumulate normalized `KEY=VALUE` lines in an array while validating every line.",
+    "Skip `/^[[:space:]]*#/` and blank lines; find `=` with `[[ $line == *=* ]]` and split with `IFS='=' read -r key val <<< \"$line\"`.",
+    "Trim key/val with `${x#\"${x%%[![:space:]]*}\"}` and `${x%\"${x##*[[:space:]]}\"}`; check key pattern with `[[ =~ ]]`."
+  ],
+  "solution_explanation": "Storing results in an array while validating means malformed input produces no partial stdout. Line numbers come from the read loop counter. Trimming with parameter expansion handles spaces and tabs, and splitting at the first `=` preserves additional `=` in values."
+}

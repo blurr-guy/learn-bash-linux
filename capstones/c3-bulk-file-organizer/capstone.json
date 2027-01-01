@@ -1,0 +1,83 @@
+{
+  "id": 3,
+  "slug": "c3-bulk-file-organizer",
+  "title": "Bulk File Organizer and Renamer",
+  "summary": "Build a dry-run-first organizer that sorts messy files into category folders, sanitises names safely, never overwrites, and can undo its last run.",
+  "scenario": "A shared Downloads folder is full of names with spaces, apostrophes, hashes, mixed case and accents, plus nested old reports and files with no extension. Manual sorting risks overwrites and broken names. You will build a reversible organizer that shows the exact plan before changing anything.",
+  "level": "Intermediate",
+  "minutes": 110,
+  "modules": [
+    "03-files-inodes-and-links",
+    "04-globbing-and-quoting",
+    "21-parameter-expansion",
+    "24-loops",
+    "25-arrays",
+    "30-script-safety-and-style"
+  ],
+  "brief": "brief.md",
+  "starterDir": "starter",
+  "starter": [
+    "organize.sh",
+    "config/rules.tsv",
+    "inbox/Report Final.TXT",
+    "inbox/notes (draft).md",
+    "inbox/data.csv",
+    "inbox/backup.tar.gz",
+    "inbox/run.sh",
+    "inbox/README",
+    "inbox/.hidden",
+    "inbox/old reports/2025/q1.txt"
+  ],
+  "deliverables": [
+    "organize.sh — executable Bash program with dry-run planning, apply, sanitisation, collision handling and undo",
+    "config/rules.tsv — documented extension-to-folder map used by the organizer",
+    "organize-undo.tsv — a manifest produced by one applied test run, with relative source and destination paths",
+    "README.md — a short test transcript showing a dry run, an apply, a collision and a successful undo"
+  ],
+  "checklist": [
+    "organize.sh is executable, uses #!/usr/bin/env bash, and passes bash -n and ShellCheck.",
+    "--help exits 0 and documents every option, default and exit code.",
+    "Running without --apply or --undo prints a complete plan and changes nothing.",
+    "UPPER.TXT, mixed Case.Txt and Report Final.TXT all land in documents/ with lower-case sanitised names.",
+    "notes (draft).md becomes documents/notes-draft.md; spaces, parentheses, apostrophes and hashes are handled.",
+    "café.md and résumé.txt keep their non-ASCII characters instead of being corrupted.",
+    "A pre-existing destination file causes a -2 suffix, then -3, and is never overwritten.",
+    ".hidden, old reports/ and symlinks are skipped and counted.",
+    "backup.tar.gz goes to archives/, data.csv to data/, run.sh to scripts/ and README to other/.",
+    "--apply writes a tab-separated organize-undo.tsv with relative paths and no absolute or .. entries.",
+    "--undo restores every original name, recreates directories and refuses unsafe manifest paths.",
+    "A missing directory exits 2 and combining --apply with --undo exits 1 with clear stderr messages."
+  ],
+  "rubric": [
+    {
+      "criterion": "Core organization",
+      "weight": 25,
+      "detail": "Every regular file lands in the correct lower-case category folder and the dry-run plan matches the applied moves."
+    },
+    {
+      "criterion": "Rename safety and collisions",
+      "weight": 20,
+      "detail": "Names are sanitised as specified, non-ASCII is preserved, and existing files are never overwritten thanks to -2/-3 suffixes."
+    },
+    {
+      "criterion": "Dry run and undo manifest",
+      "weight": 20,
+      "detail": "Default mode is read-only and complete; the manifest is valid relative TSV; undo restores names and refuses unsafe paths."
+    },
+    {
+      "criterion": "Skips and edge cases",
+      "weight": 15,
+      "detail": "Hidden files, directories, symlinks, no-extension files and unsupported names are skipped or classified correctly and reported in the counts."
+    },
+    {
+      "criterion": "CLI and validation",
+      "weight": 10,
+      "detail": "Options, defaults, help text, exit codes, missing directories and conflicting --apply/--undo behave as specified."
+    },
+    {
+      "criterion": "Robustness and style",
+      "weight": 10,
+      "detail": "Quoted expansions, spaces in paths, mv --, ShellCheck-clean code, readable functions and no unsafe deletion."
+    }
+  ]
+}

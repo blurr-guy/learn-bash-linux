@@ -1,0 +1,20 @@
+{
+  "id": "06-streams-and-redirection/ex05",
+  "num": 5,
+  "title": "Literal configuration from a heredoc",
+  "difficulty": "Hard",
+  "minutes": 9,
+  "prompt": "Write a script that creates `app.conf` from a quoted here-document and prints it. The first two lines of the file must be literally:\n\n```text\nname=lab\nliteral=$HOME and `date`\n```\n\n(the `$HOME` and backticks are not expanded). After printing those two lines to stdout, append the line `version=1` to `app.conf` so the final file has three lines. Exit 0.",
+  "requirements": [
+    "stdout is exactly the two lines `name=lab` and `literal=$HOME and `date``.",
+    "`app.conf` finally contains those two lines plus `version=1` as the third line.",
+    "The `$HOME` text and backticks appear literally, not as their expanded values."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Use `cat > app.conf <<'EOF'` with a quoted delimiter so no expansion happens.",
+    "Print the file with `cat app.conf` before appending.",
+    "Append with `printf 'version=1\\n' >> app.conf`."
+  ],
+  "solution_explanation": "A quoted heredoc delimiter disables parameter expansion, command substitution and backslash processing, so the dollar sign and backticks survive into the file. The append redirection `>>` adds the third line without truncating."
+}

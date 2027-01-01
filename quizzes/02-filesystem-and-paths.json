@@ -1,0 +1,130 @@
+{
+  "module": "02-filesystem-and-paths",
+  "title": "The Filesystem and Paths — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "Filesystem tree",
+      "prompt": "Which statement best describes the UNIX filesystem?",
+      "options": [
+        "Each disk gets its own drive letter, such as `C:` or `D:`",
+        "There is one tree rooted at `/`, and additional filesystems are mounted onto directories",
+        "All files live in a flat list with no directories",
+        "A directory may contain files but never another directory"
+      ],
+      "answer": 1,
+      "explanation": "UNIX uses a single hierarchical tree whose root is `/`. A second disk or USB stick is mounted onto an existing directory, so it appears as another branch rather than a new drive letter. Directories may contain other directories, which is what makes the tree deep as well as wide."
+    },
+    {
+      "id": "q02",
+      "type": "mcq",
+      "topic": "FHS",
+      "prompt": "Where would you look first for **host-specific configuration** files?",
+      "options": [
+        "`/etc`",
+        "`/var`",
+        "`/usr/bin`",
+        "`/home`"
+      ],
+      "answer": 0,
+      "explanation": "`/etc` holds configuration for this machine, such as `passwd`, `hosts` and service settings. `/var` holds variable data such as logs and caches; `/usr/bin` holds executable programs; `/home` holds users' personal files."
+    },
+    {
+      "id": "q03",
+      "type": "multi",
+      "topic": "Absolute paths",
+      "prompt": "Select **all** of the absolute paths.",
+      "options": [
+        "`/var/log`",
+        "`logs/app.log`",
+        "`/`",
+        "`..`",
+        "`/home/student/notes.txt`"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "An absolute path begins with `/` and is resolved from the root: `/var/log`, `/` and `/home/student/notes.txt` qualify. `logs/app.log` is relative to the current directory, and `..` is the relative parent component. `~/notes.txt` would also expand to an absolute path, but it is not in this list."
+    },
+    {
+      "id": "q04",
+      "type": "fill",
+      "topic": "Path components",
+      "prompt": "Which path component means **the parent directory**? Type just the component.",
+      "accept": [
+        ".."
+      ],
+      "explanation": "`..` is the parent-directory entry present in every directory. `.` is the current directory. `~` is not a directory entry at all: the shell expands it to your home path before the command runs."
+    },
+    {
+      "id": "q05",
+      "type": "output",
+      "topic": "Relative to absolute",
+      "prompt": "You are in `/home/student/projects` and run `cd ../docs`. What does `pwd` print?",
+      "placeholder": "/path/to/directory",
+      "accept": [
+        "/home/student/docs"
+      ],
+      "caseSensitive": true,
+      "explanation": "`..` moves from `/home/student/projects` up to `/home/student`; then `docs` enters `/home/student/docs`. The result is absolute because `pwd` always prints an absolute path."
+    },
+    {
+      "id": "q06",
+      "type": "truefalse",
+      "topic": "Temporary files",
+      "prompt": "`/tmp` is a good place to keep files that must survive a reboot.",
+      "answer": false,
+      "explanation": "`/tmp` is for scratch data. It is often cleared at boot or by a timer, and it is world-writable with the sticky bit set. Keep important files under your home directory or another persistent location."
+    },
+    {
+      "id": "q07",
+      "type": "mcq",
+      "topic": "ls flags",
+      "prompt": "Which command lists **only the names of directories** in the current directory?",
+      "options": [
+        "`ls -l`",
+        "`ls -d */`",
+        "`ls -R`",
+        "`ls -a`"
+      ],
+      "answer": 1,
+      "explanation": "`-d` lists the directory entries themselves, and `*/` restricts the wildcard to directories. `ls -l` includes files and shows details; `ls -R` recurses into contents; `ls -a` includes hidden entries but does not filter to directories."
+    },
+    {
+      "id": "q08",
+      "type": "output",
+      "topic": "ls -F",
+      "prompt": "A directory contains `a.txt`, `b.txt` and a subdirectory `src`. What single line does `ls -1F` print for the subdirectory?",
+      "placeholder": "name",
+      "accept": [
+        "src/"
+      ],
+      "caseSensitive": true,
+      "explanation": "`-F` classifies entries by appending a marker: `/` for a directory, `*` for an executable, `@` for a symbolic link. The directory `src` is therefore printed as `src/`."
+    },
+    {
+      "id": "q09",
+      "type": "order",
+      "topic": "Path resolution",
+      "prompt": "Put the steps for resolving `../docs/guide.md` from `/home/student/projects` into the order the kernel performs them.",
+      "items": [
+        "Start at the current working directory `/home/student/projects`",
+        "Apply `..`, moving to `/home/student`",
+        "Enter the directory `docs`, giving `/home/student/docs`",
+        "Open the file `guide.md`, giving `/home/student/docs/guide.md`"
+      ],
+      "explanation": "Path components are resolved left to right from the starting directory. `..` removes one level, then each remaining component is looked up in turn. The kernel must enter `docs` before it can look for `guide.md` inside it."
+    },
+    {
+      "id": "q10",
+      "type": "truefalse",
+      "topic": "ls flags",
+      "prompt": "`ls -r` and `ls -R` do the same thing.",
+      "answer": false,
+      "explanation": "`-r` reverses the current sort order (for example `ls -1r`), while `-R` recurses into subdirectories. Case matters for options too, which is why `-r` and `-R` are different flags."
+    }
+  ]
+}

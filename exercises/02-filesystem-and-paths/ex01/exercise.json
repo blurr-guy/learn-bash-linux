@@ -1,0 +1,21 @@
+{
+  "id": "02-filesystem-and-paths/ex01",
+  "num": 1,
+  "title": "Where the shell stands",
+  "difficulty": "Easy",
+  "minutes": 5,
+  "prompt": "Every terminal session begins with a location, and `pwd` prints it. Write a script that reports three locations, one per line, in this exact order:\n\n1. the absolute path of the directory the script starts in;\n2. the absolute path of `fakefs/docs` inside that starting directory, reached by changing into it;\n3. your home directory, reached with `cd` and **no argument**.\n\nThe values depend on the machine, so the checker compares against your real scratch directory and home directory. The fixture `fakefs/` is copied into the starting directory before your script runs.",
+  "requirements": [
+    "Print exactly three lines and nothing else, with no labels.",
+    "Line 1 is the starting directory as printed by `pwd`.",
+    "Line 2 is the absolute path of `fakefs/docs`, reached with `cd fakefs/docs` and then `pwd`.",
+    "Line 3 is your home directory, reached with bare `cd` followed by `pwd`."
+  ],
+  "fixtures": ["fakefs"],
+  "hints": [
+    "`pwd` prints where you are. Run it first before changing directory.",
+    "From the starting directory, `cd fakefs/docs`, run `pwd`, then run `cd` with no argument and `pwd` again.",
+    "Your whole script is `pwd`, then `cd fakefs/docs` and `pwd`, then `cd` and `pwd` — four lines of commands that print three paths."
+  ],
+  "solution_explanation": "The first `pwd` prints the scratch directory. `cd fakefs/docs` changes to the fixture's docs directory and the second `pwd` prints its absolute path. Bare `cd` uses `$HOME`, and the third `pwd` prints it. The checker reads `$CHECK_SCRATCH` and `$HOME` from the environment, so the same script passes on any machine."
+}

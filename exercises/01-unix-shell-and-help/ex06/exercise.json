@@ -1,0 +1,20 @@
+{
+  "id": "01-unix-shell-and-help/ex06",
+  "num": 6,
+  "title": "Builtin, file, or keyword?",
+  "difficulty": "Hard",
+  "minutes": 10,
+  "prompt": "Before the shell can run a name it has to decide *what kind of thing* that name is: a **builtin** implemented inside the shell, an external **file** found on `PATH`, or a shell **keyword** that is part of the grammar. The `type` builtin answers that question; `type -t` prints only the type word.\n\nWrite a script that investigates six names in order — `ls`, `cd`, `echo`, `man`, `if`, `printf` — and prints one line per name in the form `name: type`:\n\n```text\nls: file\ncd: builtin\necho: builtin\nman: file\nif: keyword\nprintf: builtin\n```",
+  "requirements": [
+    "Print exactly six lines, in the order `ls`, `cd`, `echo`, `man`, `if`, `printf`.",
+    "Each line is the name, a colon, a space, and the short type word printed by `type -t NAME`.",
+    "Obtain every type word with `type -t` rather than typing the answers in by hand."
+  ],
+  "fixtures": [],
+  "hints": [
+    "`type -t NAME` prints exactly one word from the set `builtin`, `keyword`, `file`, `alias`, `function` — which is precisely the part that goes after the colon.",
+    "Test two names first: `type -t ls` prints `file`, while `type -t if` prints `keyword`. Remember that `if` is a shell keyword, not a command you can find on `PATH`.",
+    "The first line is `echo \"ls: $(type -t ls)\"`. Repeat that shape for `cd`, `echo`, `man`, `if` and `printf`, keeping the order from the prompt."
+  ],
+  "solution_explanation": "Each echo embeds a command substitution around `type -t`, which runs inside a fresh subshell and prints the one-word classification. `cd`, `echo` and `printf` are builtins because the shell implements them itself; `ls` and `man` are external files found on `PATH`; `if` is a keyword in the shell's grammar."
+}

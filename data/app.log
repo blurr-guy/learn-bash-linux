@@ -1,0 +1,300 @@
+2026-12-19T10:00:02.245Z [ERROR] worker: job 1033 failed: timeout after 50ms
+2026-12-19T10:00:21.773Z [ERROR] worker: job 1011 failed: timeout after 212ms
+2026-12-19T10:00:31.314Z [INFO] api: GET /api/v1/status 200 307ms
+2026-12-19T10:00:36.818Z [INFO] api: GET /api/v1/status 200 424ms
+2026-12-19T10:00:39.052Z [INFO] api: GET /api/v1/students 200 83ms
+2026-12-19T10:00:43.770Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:00:45.674Z [INFO] auth: user deploy logged in
+2026-12-19T10:00:49.333Z [ERROR] db: connection reset while running query 1017
+2026-12-19T10:00:54.194Z [INFO] api: GET /api/v1/students 200 251ms
+2026-12-19T10:00:56.524Z [ERROR] mail: could not send receipt for order 1091
+2026-12-19T10:01:00.246Z [INFO] api: GET /api/v1/status 200 168ms
+2026-12-19T10:01:07.914Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:01:17.462Z [DEBUG] db: query took 132ms rows=792
+2026-12-19T10:01:24.153Z [INFO] worker: job 1023 finished in 259ms
+2026-12-19T10:01:43.218Z [INFO] worker: job 1057 finished in 79ms
+2026-12-19T10:01:55.731Z [INFO] auth: user deploy logged in
+2026-12-19T10:02:09.757Z [INFO] auth: user rahul logged in
+2026-12-19T10:02:17.225Z [WARN] http: request took 84ms (threshold 200ms)
+2026-12-19T10:02:33.775Z [INFO] auth: user neha logged in
+2026-12-19T10:02:43.434Z [INFO] api: GET /api/v1/students 200 187ms
+2026-12-19T10:03:03.266Z [DEBUG] db: query took 174ms rows=1167
+2026-12-19T10:03:21.955Z [INFO] worker: job 1002 finished in 275ms
+2026-12-19T10:03:25.801Z [INFO] auth: user rahul logged in
+2026-12-19T10:03:33.681Z [WARN] cache: miss for key=course:1022
+2026-12-19T10:03:47.006Z [INFO] worker: job 1046 finished in 370ms
+2026-12-19T10:03:53.737Z [ERROR] db: connection reset while running query 1054
+2026-12-19T10:03:56.757Z [INFO] api: GET /api/v1/students 200 251ms
+2026-12-19T10:04:15.506Z [INFO] worker: job 1039 finished in 398ms
+2026-12-19T10:04:25.645Z [INFO] worker: job 1084 finished in 235ms
+2026-12-19T10:04:31.349Z [DEBUG] http: connection kept alive 124ms
+2026-12-19T10:04:35.854Z [INFO] api: GET /api/v1/status 200 235ms
+2026-12-19T10:04:50.200Z [INFO] api: GET /api/v1/status 200 64ms
+2026-12-19T10:04:53.614Z [DEBUG] http: connection kept alive 393ms
+2026-12-19T10:05:02.869Z [INFO] worker: job 1092 finished in 177ms
+2026-12-19T10:05:03.939Z [WARN] db: slow query took 169ms rows=582
+2026-12-19T10:05:09.627Z [INFO] api: GET /api/v1/students 200 108ms
+2026-12-19T10:05:19.579Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:05:25.791Z [DEBUG] cache: lookup key=course:1051 hit=true
+2026-12-19T10:05:38.419Z [INFO] auth: user priya logged in
+2026-12-19T10:05:45.318Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:05:58.907Z [INFO] auth: user rahul logged in
+2026-12-19T10:06:04.513Z [INFO] worker: job 1065 finished in 14ms
+2026-12-19T10:06:11.549Z [INFO] api: GET /api/v1/status 200 393ms
+2026-12-19T10:06:22.468Z [WARN] http: request took 38ms (threshold 200ms)
+2026-12-19T10:06:40.413Z [INFO] auth: user rahul logged in
+2026-12-19T10:06:47.033Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:07:06.991Z [INFO] auth: user amit logged in
+2026-12-19T10:07:20.043Z [INFO] auth: user priya logged in
+2026-12-19T10:07:22.616Z [DEBUG] db: query took 439ms rows=2092
+2026-12-19T10:07:24.953Z [INFO] api: GET /api/v1/status 200 430ms
+2026-12-19T10:07:28.964Z [WARN] cache: miss for key=course:1011
+2026-12-19T10:07:30.173Z [INFO] worker: job 1064 finished in 419ms
+2026-12-19T10:07:48.780Z [INFO] api: GET /api/v1/students 200 131ms
+2026-12-19T10:08:01.540Z [INFO] worker: job 1042 finished in 277ms
+2026-12-19T10:08:14.459Z [ERROR] db: connection reset while running query 1021
+2026-12-19T10:08:16.768Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:08:29.245Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:08:34.835Z [WARN] http: request took 138ms (threshold 200ms)
+2026-12-19T10:08:53.518Z [WARN] http: request took 266ms (threshold 200ms)
+2026-12-19T10:09:10.821Z [WARN] cache: miss for key=course:1084
+2026-12-19T10:09:17.495Z [INFO] auth: user priya logged in
+2026-12-19T10:09:22.071Z [INFO] worker: job 1078 finished in 436ms
+2026-12-19T10:09:39.899Z [INFO] api: GET /api/v1/students 200 12ms
+2026-12-19T10:09:43.387Z [INFO] auth: user priya logged in
+2026-12-19T10:09:56.548Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:10:06.931Z [WARN] db: slow query took 271ms rows=1908
+2026-12-19T10:10:10.121Z [WARN] db: slow query took 244ms rows=247
+2026-12-19T10:10:24.858Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:10:30.131Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:10:49.088Z [INFO] api: GET /api/v1/students 200 125ms
+2026-12-19T10:11:08.785Z [INFO] api: GET /api/v1/status 200 318ms
+2026-12-19T10:11:15.237Z [WARN] cache: miss for key=course:1067
+2026-12-19T10:11:17.881Z [DEBUG] cache: lookup key=course:1087 hit=true
+2026-12-19T10:11:27.604Z [INFO] worker: job 1029 finished in 181ms
+2026-12-19T10:11:28.631Z [INFO] auth: user neha logged in
+2026-12-19T10:11:41.991Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:11:50.876Z [INFO] auth: user riy logged in
+2026-12-19T10:12:07.570Z [ERROR] worker: job 1014 failed: timeout after 163ms
+2026-12-19T10:12:14.722Z [INFO] api: GET /api/v1/students 200 250ms
+2026-12-19T10:12:30.251Z [WARN] http: request took 67ms (threshold 200ms)
+2026-12-19T10:12:40.602Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:12:47.543Z [INFO] api: GET /api/v1/status 200 110ms
+2026-12-19T10:13:06.701Z [DEBUG] http: connection kept alive 252ms
+2026-12-19T10:13:14.057Z [INFO] api: GET /api/v1/status 200 410ms
+2026-12-19T10:13:17.715Z [DEBUG] cache: lookup key=course:1012 hit=true
+2026-12-19T10:13:30.601Z [INFO] api: GET /api/v1/students 200 238ms
+2026-12-19T10:13:42.985Z [INFO] auth: user priya logged in
+2026-12-19T10:13:52.071Z [INFO] api: GET /api/v1/students 200 408ms
+2026-12-19T10:14:00.142Z [INFO] worker: job 1029 finished in 57ms
+2026-12-19T10:14:14.169Z [ERROR] mail: could not send receipt for order 1099
+2026-12-19T10:14:21.344Z [DEBUG] http: connection kept alive 218ms
+2026-12-19T10:14:25.568Z [DEBUG] http: connection kept alive 199ms
+2026-12-19T10:14:31.668Z [INFO] auth: user deploy logged in
+2026-12-19T10:14:38.650Z [WARN] cache: miss for key=course:1060
+2026-12-19T10:14:43.674Z [INFO] auth: user riy logged in
+2026-12-19T10:14:55.513Z [INFO] api: GET /api/v1/students 200 441ms
+2026-12-19T10:15:06.651Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:15:26.393Z [DEBUG] cache: lookup key=course:1045 hit=true
+2026-12-19T10:15:40.939Z [INFO] api: GET /api/v1/students 200 136ms
+2026-12-19T10:15:49.563Z [WARN] cache: miss for key=course:1025
+2026-12-19T10:15:53.076Z [INFO] worker: job 1031 finished in 329ms
+2026-12-19T10:15:56.139Z [INFO] auth: user amit logged in
+2026-12-19T10:16:12.917Z [ERROR] worker: job 1085 failed: timeout after 455ms
+2026-12-19T10:16:14.242Z [INFO] api: GET /api/v1/students 200 213ms
+2026-12-19T10:16:17.494Z [INFO] worker: job 1036 finished in 202ms
+2026-12-19T10:16:23.883Z [INFO] worker: job 1033 finished in 273ms
+2026-12-19T10:16:32.352Z [INFO] api: GET /api/v1/students 200 220ms
+2026-12-19T10:16:45.924Z [INFO] api: GET /api/v1/status 200 432ms
+2026-12-19T10:16:58.801Z [INFO] auth: user priya logged in
+2026-12-19T10:17:01.141Z [ERROR] worker: job 1016 failed: timeout after 57ms
+2026-12-19T10:17:16.952Z [INFO] auth: user deploy logged in
+2026-12-19T10:17:32.649Z [INFO] api: GET /api/v1/students 200 107ms
+2026-12-19T10:17:34.970Z [INFO] worker: job 1002 finished in 424ms
+2026-12-19T10:17:37.274Z [INFO] api: GET /api/v1/status 200 168ms
+2026-12-19T10:17:50.319Z [INFO] api: GET /api/v1/students 200 69ms
+2026-12-19T10:17:53.281Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:18:03.516Z [INFO] auth: user deploy logged in
+2026-12-19T10:18:07.670Z [INFO] auth: user amit logged in
+2026-12-19T10:18:22.143Z [INFO] worker: job 1086 finished in 74ms
+2026-12-19T10:18:33.562Z [WARN] http: request took 131ms (threshold 200ms)
+2026-12-19T10:18:41.838Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:18:44.043Z [WARN] http: request took 141ms (threshold 200ms)
+2026-12-19T10:18:49.404Z [INFO] api: GET /api/v1/students 200 168ms
+2026-12-19T10:19:03.541Z [INFO] api: GET /api/v1/status 200 353ms
+2026-12-19T10:19:06.218Z [INFO] auth: user amit logged in
+2026-12-19T10:19:11.216Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:19:15.037Z [WARN] db: slow query took 205ms rows=536
+2026-12-19T10:19:33.974Z [INFO] worker: job 1059 finished in 266ms
+2026-12-19T10:19:45.855Z [INFO] auth: user riy logged in
+2026-12-19T10:19:47.917Z [DEBUG] db: query took 369ms rows=308
+2026-12-19T10:19:54.037Z [INFO] worker: job 1083 finished in 12ms
+2026-12-19T10:20:00.577Z [DEBUG] cache: lookup key=course:1087 hit=true
+2026-12-19T10:20:16.177Z [WARN] cache: miss for key=course:1074
+2026-12-19T10:20:33.708Z [DEBUG] http: connection kept alive 205ms
+2026-12-19T10:20:51.939Z [ERROR] mail: could not send receipt for order 1009
+2026-12-19T10:21:07.953Z [INFO] api: GET /api/v1/status 200 468ms
+2026-12-19T10:21:24.241Z [INFO] auth: user rahul logged in
+2026-12-19T10:21:39.897Z [INFO] api: GET /api/v1/students 200 89ms
+2026-12-19T10:21:59.230Z [INFO] auth: user amit logged in
+2026-12-19T10:22:05.185Z [INFO] api: GET /api/v1/status 200 256ms
+2026-12-19T10:22:08.229Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:22:10.315Z [INFO] worker: job 1004 finished in 54ms
+2026-12-19T10:22:12.985Z [INFO] api: GET /api/v1/status 200 207ms
+2026-12-19T10:22:29.890Z [INFO] api: GET /api/v1/students 200 159ms
+2026-12-19T10:22:30.976Z [WARN] http: request took 206ms (threshold 200ms)
+2026-12-19T10:22:33.804Z [ERROR] worker: job 1093 failed: timeout after 6ms
+2026-12-19T10:22:49.399Z [WARN] cache: miss for key=course:1050
+2026-12-19T10:22:58.886Z [WARN] db: slow query took 178ms rows=2199
+2026-12-19T10:23:06.754Z [INFO] api: GET /api/v1/status 200 348ms
+2026-12-19T10:23:09.941Z [INFO] api: GET /api/v1/status 200 338ms
+2026-12-19T10:23:28.278Z [ERROR] mail: could not send receipt for order 1065
+2026-12-19T10:23:47.240Z [WARN] db: slow query took 351ms rows=2397
+2026-12-19T10:23:55.562Z [WARN] cache: miss for key=course:1010
+2026-12-19T10:23:58.961Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:24:09.569Z [INFO] api: GET /api/v1/status 200 336ms
+2026-12-19T10:24:25.756Z [DEBUG] http: connection kept alive 306ms
+2026-12-19T10:24:38.234Z [INFO] api: GET /api/v1/students 200 450ms
+2026-12-19T10:24:55.996Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:25:03.533Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:25:09.222Z [INFO] api: GET /api/v1/status 200 259ms
+2026-12-19T10:25:11.035Z [INFO] worker: job 1047 finished in 470ms
+2026-12-19T10:25:21.168Z [INFO] api: GET /api/v1/students 200 129ms
+2026-12-19T10:25:24.736Z [INFO] worker: job 1040 finished in 182ms
+2026-12-19T10:25:30.985Z [INFO] worker: job 1029 finished in 207ms
+2026-12-19T10:25:35.029Z [WARN] http: request took 268ms (threshold 200ms)
+2026-12-19T10:25:53.790Z [INFO] auth: user neha logged in
+2026-12-19T10:26:11.455Z [INFO] api: GET /api/v1/status 200 71ms
+2026-12-19T10:26:24.955Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:26:41.791Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:27:00.250Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:27:17.451Z [DEBUG] db: query took 230ms rows=2077
+2026-12-19T10:27:32.493Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:27:41.159Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:27:56.509Z [DEBUG] cache: lookup key=course:1099 hit=true
+2026-12-19T10:28:02.274Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:28:18.818Z [INFO] api: GET /api/v1/status 200 53ms
+2026-12-19T10:28:21.306Z [INFO] api: GET /api/v1/status 200 205ms
+2026-12-19T10:28:35.776Z [INFO] worker: job 1024 finished in 17ms
+2026-12-19T10:28:42.403Z [INFO] api: GET /api/v1/students 200 381ms
+2026-12-19T10:28:55.145Z [INFO] api: GET /api/v1/students 200 440ms
+2026-12-19T10:29:04.457Z [INFO] auth: user amit logged in
+2026-12-19T10:29:12.338Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:29:25.812Z [INFO] worker: job 1051 finished in 43ms
+2026-12-19T10:29:34.049Z [WARN] db: slow query took 195ms rows=1164
+2026-12-19T10:29:49.982Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:30:03.941Z [WARN] db: slow query took 248ms rows=495
+2026-12-19T10:30:16.237Z [DEBUG] http: connection kept alive 152ms
+2026-12-19T10:30:29.002Z [WARN] db: slow query took 283ms rows=1922
+2026-12-19T10:30:35.870Z [WARN] db: slow query took 122ms rows=2016
+2026-12-19T10:30:39.576Z [DEBUG] http: connection kept alive 23ms
+2026-12-19T10:30:58.169Z [INFO] worker: job 1010 finished in 227ms
+2026-12-19T10:31:12.710Z [DEBUG] http: connection kept alive 291ms
+2026-12-19T10:31:17.190Z [INFO] api: GET /api/v1/students 200 374ms
+2026-12-19T10:31:19.155Z [INFO] api: GET /api/v1/status 200 8ms
+2026-12-19T10:31:26.083Z [INFO] auth: user priya logged in
+2026-12-19T10:31:30.217Z [INFO] api: GET /api/v1/status 200 140ms
+2026-12-19T10:31:35.053Z [INFO] worker: job 1020 finished in 67ms
+2026-12-19T10:31:43.521Z [WARN] db: slow query took 372ms rows=1900
+2026-12-19T10:31:48.899Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:32:03.778Z [INFO] worker: job 1098 finished in 231ms
+2026-12-19T10:32:10.905Z [INFO] api: GET /api/v1/students 200 14ms
+2026-12-19T10:32:30.414Z [INFO] api: GET /api/v1/status 200 473ms
+2026-12-19T10:32:40.193Z [INFO] auth: user amit logged in
+2026-12-19T10:32:57.253Z [INFO] api: GET /api/v1/status 200 174ms
+2026-12-19T10:33:16.450Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:33:25.821Z [INFO] api: GET /api/v1/students 200 390ms
+2026-12-19T10:33:29.014Z [INFO] api: GET /api/v1/students 200 429ms
+2026-12-19T10:33:33.855Z [WARN] db: slow query took 477ms rows=267
+2026-12-19T10:33:41.474Z [INFO] worker: job 1054 finished in 192ms
+2026-12-19T10:33:49.513Z [ERROR] worker: job 1070 failed: timeout after 26ms
+2026-12-19T10:34:03.317Z [INFO] api: GET /api/v1/status 200 463ms
+2026-12-19T10:34:04.549Z [INFO] auth: user priya logged in
+2026-12-19T10:34:14.782Z [INFO] api: GET /api/v1/status 200 186ms
+2026-12-19T10:34:34.466Z [INFO] auth: user neha logged in
+2026-12-19T10:34:38.754Z [INFO] api: GET /api/v1/students 200 477ms
+2026-12-19T10:34:44.184Z [INFO] auth: user neha logged in
+2026-12-19T10:35:00.499Z [INFO] worker: job 1057 finished in 89ms
+2026-12-19T10:35:15.790Z [INFO] auth: user priya logged in
+2026-12-19T10:35:27.222Z [INFO] worker: job 1098 finished in 160ms
+2026-12-19T10:35:39.862Z [INFO] api: GET /api/v1/status 200 255ms
+2026-12-19T10:35:48.157Z [INFO] auth: user rahul logged in
+2026-12-19T10:36:02.586Z [INFO] worker: job 1044 finished in 103ms
+2026-12-19T10:36:05.283Z [WARN] http: request took 353ms (threshold 200ms)
+2026-12-19T10:36:06.428Z [INFO] api: GET /api/v1/students 200 284ms
+2026-12-19T10:36:17.551Z [INFO] worker: job 1084 finished in 22ms
+2026-12-19T10:36:25.359Z [INFO] worker: job 1010 finished in 206ms
+2026-12-19T10:36:30.385Z [INFO] api: GET /api/v1/students 200 185ms
+2026-12-19T10:36:46.923Z [INFO] auth: user neha logged in
+2026-12-19T10:36:51.179Z [ERROR] mail: could not send receipt for order 1072
+2026-12-19T10:37:04.489Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:37:16.927Z [INFO] api: GET /api/v1/students 200 173ms
+2026-12-19T10:37:26.972Z [INFO] worker: job 1037 finished in 66ms
+2026-12-19T10:37:36.317Z [INFO] worker: job 1062 finished in 341ms
+2026-12-19T10:37:55.958Z [INFO] auth: user deploy logged in
+2026-12-19T10:38:14.179Z [INFO] auth: user deploy logged in
+2026-12-19T10:38:30.594Z [INFO] worker: job 1001 finished in 433ms
+2026-12-19T10:38:37.239Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:38:53.736Z [INFO] api: GET /api/v1/students 200 437ms
+2026-12-19T10:38:59.057Z [INFO] auth: user neha logged in
+2026-12-19T10:39:00.384Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:39:15.154Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:39:32.901Z [INFO] api: GET /api/v1/students 200 206ms
+2026-12-19T10:39:41.265Z [INFO] auth: user priya logged in
+2026-12-19T10:40:00.314Z [INFO] auth: user riy logged in
+2026-12-19T10:40:03.888Z [INFO] auth: user neha logged in
+2026-12-19T10:40:08.544Z [INFO] auth: user rahul logged in
+2026-12-19T10:40:10.536Z [WARN] cache: miss for key=course:1031
+2026-12-19T10:40:25.823Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:40:38.982Z [INFO] worker: job 1006 finished in 263ms
+2026-12-19T10:40:41.626Z [WARN] cache: miss for key=course:1002
+2026-12-19T10:40:47.362Z [WARN] db: slow query took 317ms rows=733
+2026-12-19T10:40:52.157Z [INFO] auth: user deploy logged in
+2026-12-19T10:41:05.343Z [INFO] api: GET /api/v1/students 200 208ms
+2026-12-19T10:41:08.163Z [DEBUG] db: query took 209ms rows=268
+2026-12-19T10:41:09.588Z [INFO] worker: job 1099 finished in 99ms
+2026-12-19T10:41:23.072Z [WARN] cache: miss for key=course:1040
+2026-12-19T10:41:27.792Z [INFO] api: GET /api/v1/status 200 10ms
+2026-12-19T10:41:42.050Z [INFO] api: GET /api/v1/students 200 59ms
+2026-12-19T10:41:56.650Z [DEBUG] db: query took 302ms rows=419
+2026-12-19T10:42:12.406Z [INFO] auth: user priya logged in
+2026-12-19T10:42:16.719Z [INFO] api: GET /api/v1/status 200 428ms
+2026-12-19T10:42:28.160Z [INFO] worker: job 1040 finished in 416ms
+2026-12-19T10:42:33.975Z [INFO] auth: user deploy logged in
+2026-12-19T10:42:53.691Z [INFO] worker: job 1059 finished in 221ms
+2026-12-19T10:42:57.076Z [DEBUG] cache: lookup key=course:1013 hit=true
+2026-12-19T10:43:11.839Z [INFO] auth: user deploy logged in
+2026-12-19T10:43:15.273Z [INFO] auth: user riy logged in
+2026-12-19T10:43:17.620Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:43:23.015Z [INFO] auth: user neha logged in
+2026-12-19T10:43:35.313Z [INFO] worker: job 1008 finished in 358ms
+2026-12-19T10:43:41.653Z [INFO] api: GET /api/v1/status 200 405ms
+2026-12-19T10:43:46.060Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:44:00.594Z [INFO] worker: job 1097 finished in 392ms
+2026-12-19T10:44:02.944Z [ERROR] db: connection reset while running query 1089
+2026-12-19T10:44:19.978Z [ERROR] worker: job 1011 failed: timeout after 127ms
+2026-12-19T10:44:30.782Z [INFO] api: GET /api/v1/status 200 100ms
+2026-12-19T10:44:39.271Z [ERROR] db: connection reset while running query 1064
+2026-12-19T10:44:42.498Z [INFO] api: GET /api/v1/students 200 453ms
+2026-12-19T10:44:54.417Z [WARN] http: request took 221ms (threshold 200ms)
+2026-12-19T10:45:00.537Z [INFO] api: GET /api/v1/status 200 294ms
+2026-12-19T10:45:05.226Z [INFO] api: GET /api/v1/students 200 223ms
+2026-12-19T10:45:18.163Z [INFO] auth: user priya logged in
+2026-12-19T10:45:25.290Z [INFO] api: GET /api/v1/status 200 176ms
+2026-12-19T10:45:35.702Z [INFO] api: GET /api/v1/status 200 381ms
+2026-12-19T10:45:41.617Z [INFO] auth: user riy logged in
+2026-12-19T10:45:49.251Z [INFO] auth: user priya logged in
+2026-12-19T10:46:03.321Z [INFO] auth: user neha logged in
+2026-12-19T10:46:08.798Z [INFO] api: GET /api/v1/status 200 59ms
+2026-12-19T10:46:22.658Z [INFO] worker: job 1084 finished in 27ms
+2026-12-19T10:46:35.572Z [INFO] api: GET /api/v1/students 200 337ms
+2026-12-19T10:46:42.694Z [ERROR] db: connection reset while running query 1030
+2026-12-19T10:46:47.981Z [INFO] api: GET /api/v1/status 200 343ms
+2026-12-19T10:46:58.329Z [INFO] auth: user rahul logged in
+2026-12-19T10:47:16.148Z [ERROR] worker: job 1081 failed: timeout after 181ms
+2026-12-19T10:47:25.231Z [WARN] db: slow query took 170ms rows=99
+2026-12-19T10:47:43.701Z [INFO] auth: user priya logged in
+2026-12-19T10:47:52.735Z [WARN] db: slow query took 407ms rows=1370
+2026-12-19T10:48:04.068Z [INFO] cache: refreshed course catalogue
+2026-12-19T10:48:09.115Z [WARN] http: request took 74ms (threshold 200ms)
+2026-12-19T10:48:16.964Z [INFO] api: GET /api/v1/status 200 127ms

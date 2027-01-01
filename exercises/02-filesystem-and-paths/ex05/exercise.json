@@ -1,0 +1,21 @@
+{
+  "id": "02-filesystem-and-paths/ex05",
+  "num": 5,
+  "title": "Path gymnastics",
+  "difficulty": "Hard",
+  "minutes": 12,
+  "prompt": "The fixture `fakefs/` has nested project directories. Without ever typing the fixture root as an absolute path, navigate with relative paths and `..` and print six labelled lines:\n\n```text\nhere: <absolute path of the starting directory>\nalpha: <absolute path of fakefs/projects/alpha>\nsrc: <absolute path of fakefs/projects/alpha/src>\narchive: <absolute path of fakefs/docs/archive, reached with .. components from src>\nback: <absolute path of src again, after cd ->\ntop: <absolute path of fakefs, reached from src with ../../..>\n```\n\nThe paths are compared against the checker's scratch directory, so they are different on every run.",
+  "requirements": [
+    "Print exactly six lines with the labels `here:`, `alpha:`, `src:`, `archive:`, `back:` and `top:` in that order.",
+    "Reach `fakefs/projects/alpha` then `src` using relative `cd` commands.",
+    "From `src`, reach `fakefs/docs/archive` using a single relative path containing `..` components.",
+    "Use `cd -` to return to `src` (silence the path it prints), then go up to `fakefs` with `../../..`."
+  ],
+  "fixtures": ["fakefs"],
+  "hints": [
+    "From `fakefs/projects/alpha/src`, three `..` steps reach `fakefs`, so `../../../docs/archive` goes to the archive.",
+    "`cd -` prints the directory it returns to; redirect its output with `>/dev/null` so it does not add an unlabelled line.",
+    "Print each line with `echo \"label: $(pwd)\"` immediately after the matching `cd`."
+  ],
+  "solution_explanation": "Every path starts from the scratch directory, so `here` is `$CHECK_SCRATCH`. `cd fakefs/projects/alpha` and `cd src` give the next two. `../../../docs/archive` climbs from `src` to `fakefs` and then descends into `docs/archive`. `cd - >/dev/null` swaps back to `src`, and `../../..` climbs to `fakefs`. The checker builds each expected line from `$CHECK_SCRATCH`."
+}

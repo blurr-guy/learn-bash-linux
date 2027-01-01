@@ -1,0 +1,20 @@
+{
+  "id": "35-c-projects-and-make/ex06",
+  "num": 6,
+  "title": "Generic dependency-tracking builder",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `build-deps.sh SRC_DIR BUILD_DIR` that generates a Makefile in BUILD_DIR for all top-level `.c` files in SRC_DIR, builds them with automatic header dependency tracking and runs the resulting `app` binary. SRC_DIR must be an existing directory containing at least one regular `.c` file; otherwise print `build-deps.sh: no C sources: <SRC_DIR>` on stderr and exit 1 with no stdout. If BUILD_DIR exists as a non-directory, print `build-deps.sh: not a directory: <BUILD_DIR>` on stderr and exit 1; create BUILD_DIR (and parents) if needed, failing with `build-deps.sh: cannot create: <BUILD_DIR>` on stderr and exit 1. Generate `BUILD_DIR/Makefile` using `CC ?= gcc`, `CFLAGS ?= -std=c11 -Wall -Wextra -Werror` overridable, variables for SOURCES, OBJECTS (`BUILD_DIR/<stem>.o`), DEPS (`.d` files) and TARGET (`BUILD_DIR/app`), a link rule, a pattern rule compiling with `-MMD -MP` into BUILD_DIR, an order-only prerequisite to create BUILD_DIR, a `clean` target removing target, objects and `.d` files, `-include $(DEPS)` and `.PHONY: all clean`. Build silently with `make -s -C BUILD_DIR` (suppress build output); on failure print `build-deps.sh: build failed` on stderr and exit 1 with no stdout. On success run `BUILD_DIR/app` so its stdout is the script's only stdout. Wrong argument count or empty arguments prints `usage: build-deps.sh SRC_DIR BUILD_DIR` on stderr and exits 2. Source and build directories must be converted to absolute paths (via `cd` and `pwd`) so make works with `-C BUILD_DIR`.",
+  "requirements": [
+    "A two-source project builds and runs with correct output; Makefile, `app`, both `.o` files and both `.d` files exist in BUILD_DIR, and the `.d` file for a source that includes a project header lists that header.",
+    "The generated Makefile contains strict flags, `-MMD -MP`, `-include`, a clean target and `.PHONY`; clean removes app, objects and dependency files while leaving SRC_DIR untouched, and make rebuilds afterward.",
+    "A single-source project works; directories with no `.c` files or missing SRC_DIR produce the no-C-sources error; BUILD_DIR as a plain file produces the not-a-directory error; a warning source produces the build-failed error with empty stdout; usage errors exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments and source directory first, then use `mapfile -t files < <(find \"$src\" -maxdepth 1 -type f -name '*.c' -print | LC_ALL=C sort)`; if `${#files[@]} -eq 0`, print the no-C-sources error. Check BUILD_DIR type, then `mkdir -p` it and verify success.",
+    "Compute absolute paths with `src_abs=$(cd \"$src\" && pwd)` and `build_abs=$(cd \"$build\" && pwd)`. Build space-separated `sources` and `objects` lists from each file's basename and stem (`${b%.c}`), then write the Makefile using an unquoted here-document where shell-expanded paths use `$src_abs`/`$build_abs` and Make variables are escaped as `\\$(CC)`, `\\$@`, etc.",
+    "Use pattern rule `$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)` with recipe `$(CC) $(CFLAGS) -MMD -MP -c -o $@ $<`. Run `if ! make -s -C \"$build_abs\" >/dev/null 2>&1; then ...; fi`, then execute `\"$build_abs/app\"`."
+  ],
+  "solution_explanation": "Generating a Makefile from discovered sources makes the project scalable beyond hand-written file lists, while `-MMD -MP` emits dependency files alongside each object so header edits automatically rebuild affected objects on future make runs. Escaping Make variables in an unquoted here-document lets the script inject absolute source and build paths yet still write literal `$(CC)` and automatic variables into the Makefile. An order-only prerequisite creates BUILD_DIR when needed without forcing relinks whenever the directory timestamp changes."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "16-path-environment-and-packages/ex03",
+  "num": 3,
+  "title": "Classify command names",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `resolve.sh NAME...` that classifies each NAME using the shell's own lookup and prints one line `<NAME> <kind>` where kind is one of `file`, `builtin`, `keyword`, `function`, `alias` or `missing`. Finish with `missing=<count>` where count is the number of names not found. Exit 0 unless no arguments are given, in which case print `usage: resolve.sh NAME...` on stderr and exit 2. Names are printed exactly as given.",
+  "requirements": [
+    "Each argument produces one classification line in argument order from the shell's lookup.",
+    "Builtins like echo, keywords like if, and external commands like ls are distinguished; unknown names print missing.",
+    "The final missing count matches the number of missing names; no arguments exits 2 with usage."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Check `$# -gt 0` first; keep a `missing=0` counter.",
+    "Use `type -t -- \"$n\" 2>/dev/null || true` to get the kind without error text.",
+    "Map the kinds with `case`, count the default branch as missing, then print `missing=$missing`."
+  ],
+  "solution_explanation": "`type` is a builtin, so it sees aliases, keywords, functions, builtins and PATH lookups. `|| true` prevents a non-zero status for unknown names from aborting the loop under `set -e`."
+}

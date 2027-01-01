@@ -1,0 +1,22 @@
+{
+  "id": "05-permissions-and-users/ex05",
+  "num": 5,
+  "title": "Repair insecure permissions",
+  "difficulty": "Hard",
+  "minutes": 12,
+  "prompt": "A small directory has accumulated unsafe permissions. Build it, then repair it with `find` and report every change.\n\nCreate this tree:\n\n| Path | Type | Starting mode |\n|---|---|---:|\n| `sweep/public.txt` | file | `666` |\n| `sweep/team.txt` | file | `664` |\n| `sweep/private.txt` | file | `600` |\n| `sweep/tool` | file | `4755` |\n| `sweep/old-tool` | file | `2755` |\n| `sweep/dropbox` | directory | `1777` |\n\nThen repair only **regular files**:\n\n1. Remove other-write (`o-w`) from every regular file that has it.\n2. Remove setuid and setgid (`ug-s`) from every regular file that has either.\n\nLeave the `dropbox` directory's sticky bit and mode alone. Print one line per change, in this exact order and form:\n\n```text\nfixed world-writable: sweep/public.txt\nfixed special bits: sweep/old-tool\nfixed special bits: sweep/tool\n```\n\nThe two special-bit paths are sorted. `sweep/team.txt` and `sweep/private.txt` must not appear because neither is changed.",
+  "requirements": [
+    "Create the six entries with the starting modes shown.",
+    "Use `find ... -type f -perm -o+w` to select world-writable regular files and `chmod o-w` to repair them.",
+    "Use `find ... -type f -perm /6000` to select regular files with setuid or setgid and `chmod ug-s` to repair them.",
+    "Print the report lines exactly as shown, with the special-bit paths sorted.",
+    "Do not change `sweep/dropbox`, `sweep/team.txt` or `sweep/private.txt`."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Create the tree first, then run the two audits. `find sweep -type f -perm -o+w` selects only regular files with other-write, which excludes the directory.",
+    "A `while read` loop over `find ... | sort` lets you print each path before or after calling `chmod`. For the special bits, `chmod ug-s \"$file\"` clears both setuid and setgid.",
+    "The first loop should print `fixed world-writable: PATH` and run `chmod o-w`; the second should print `fixed special bits: PATH` and run `chmod ug-s`. Sort the second list so `old-tool` comes before `tool`."
+  ],
+  "solution_explanation": "The solution creates the tree, selects world-writable regular files with `-type f -perm -o+w`, and clears other-write; it then selects files with either special bit using `-perm /6000` and clears both. The directory is excluded by `-type f`, so its sticky bit survives. The checker verifies the report and the final mode of every entry: `public.txt` becomes 664, both tools become 755, and the untouched files and directory keep their original modes."
+}

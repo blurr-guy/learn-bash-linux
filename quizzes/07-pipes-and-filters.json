@@ -1,0 +1,137 @@
+{
+  "module": "07-pipes-and-filters",
+  "title": "Pipes and Filters — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "Pipes",
+      "prompt": "What does `cmd1 | cmd2` connect?",
+      "options": [
+        "cmd1's stderr to cmd2's stdin",
+        "cmd1's stdout to cmd2's stdin",
+        "cmd1's stdout to cmd2's stdout",
+        "Both stdout and stderr of cmd1 to cmd2"
+      ],
+      "answer": 1,
+      "explanation": "The pipe connects only standard output of the left command to standard input of the right command; stderr stays on its own channel unless redirected."
+    },
+    {
+      "id": "q02",
+      "type": "output",
+      "topic": "sort -u",
+      "prompt": "What does `printf 'b\\na\\nb\\n' | sort -u` print (each line separated by a comma here)?",
+      "accept": [
+        "a,b",
+        "a, b",
+        "a\\nb"
+      ],
+      "explanation": "`sort -u` sorts the lines and removes duplicates, giving `a` then `b`."
+    },
+    {
+      "id": "q03",
+      "type": "mcq",
+      "topic": "uniq",
+      "prompt": "Why does `cat access.log | uniq -c` usually give wrong counts?",
+      "options": [
+        "uniq needs the -c flag after sort",
+        "uniq only collapses adjacent duplicate lines, and the log is not sorted",
+        "cat strips duplicates",
+        "uniq only works with numbers"
+      ],
+      "answer": 1,
+      "explanation": "`uniq` compares each line only with its neighbour. Identical lines separated by other entries are counted separately; sort first."
+    },
+    {
+      "id": "q04",
+      "type": "mcq",
+      "topic": "cut",
+      "prompt": "A file has comma-separated lines `alice,30,admin`. Which command prints only `alice` and `admin`?",
+      "options": [
+        "cut -d, -f1,3 file",
+        "cut -d, -f2,3 file",
+        "cut -d, -f1-3 file",
+        "cut -c1,3 file"
+      ],
+      "answer": 0,
+      "explanation": "`-d,` sets the comma delimiter and `-f1,3` selects the first and third fields."
+    },
+    {
+      "id": "q05",
+      "type": "truefalse",
+      "topic": "tr",
+      "prompt": "`tr` reads from standard input and does not take input filenames as arguments.",
+      "answer": true,
+      "explanation": "`tr` is a pure stdin-to-stdout filter; redirect a file into it with `tr ... < file` or pipe into it."
+    },
+    {
+      "id": "q06",
+      "type": "output",
+      "topic": "sort -n",
+      "prompt": "What is the first line printed by `printf '10\\n2\\n1\\n' | sort -n`?",
+      "accept": [
+        "1",
+        "1\\n"
+      ],
+      "explanation": "Numeric sort orders values 1, 2, 10 instead of lexicographic 1, 10, 2."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "Filters",
+      "prompt": "Which of these commands can read their data from standard input in a pipeline? Select all that apply.",
+      "options": [
+        "sort",
+        "wc",
+        "cut",
+        "find"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "`sort`, `wc`, `cut`, `tr`, `uniq`, `head`, `tail`, `paste` and `tee` all work on stdin. `find` starts from paths given on the command line and does not filter stdin."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "Top words pipeline",
+      "prompt": "Order the stages to print the three most frequent whitespace-separated words from a file (deterministic count-descending order).",
+      "items": [
+        "Translate whitespace runs to newlines and drop empty lines",
+        "Sort the words",
+        "Count adjacent duplicates with uniq -c",
+        "Sort by count descending, then word ascending",
+        "Take the first three lines with head -n 3"
+      ],
+      "explanation": "Splitting words into lines lets sort and uniq count them; sorting counts numerically descending gives the top N."
+    },
+    {
+      "id": "q09",
+      "type": "mcq",
+      "topic": "tee",
+      "prompt": "In `cmd | tee out.log | grep ERROR`, what does `out.log` contain?",
+      "options": [
+        "Only ERROR lines",
+        "Everything cmd writes to stdout",
+        "Everything cmd writes to stderr",
+        "Nothing until grep finishes with errors"
+      ],
+      "answer": 1,
+      "explanation": "tee is placed before grep, so it copies the full stdout stream to the file (and to its own stdout, which grep then filters)."
+    },
+    {
+      "id": "q10",
+      "type": "fill",
+      "topic": "formatting",
+      "prompt": "Which option to `column` makes it align input into a table?",
+      "accept": [
+        "-t",
+        "column -t",
+        "-t (table)"
+      ],
+      "explanation": "`column -t` computes column widths and prints a table; add `-s,` for comma-separated input."
+    }
+  ]
+}

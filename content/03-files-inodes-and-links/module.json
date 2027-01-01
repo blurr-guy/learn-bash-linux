@@ -1,0 +1,46 @@
+{
+  "id": "03-files-inodes-and-links",
+  "num": 3,
+  "part": "A",
+  "title": "Files, Inodes, and Links",
+  "tagline": "Look inside a file: metadata, inodes, the commands that create and destroy files, and the two very different kinds of link.",
+  "level": "Beginner",
+  "minutes": 45,
+  "prerequisites": [
+    "02-filesystem-and-paths"
+  ],
+  "objectives": [
+    "Classify files by type and read the attributes reported by ls -l, file and stat.",
+    "Explain how an inode, a directory entry, a superblock and data blocks fit together.",
+    "Create, copy, move and remove files and directories with touch, mkdir, cp, mv, rm and rmdir.",
+    "Read files safely with cat, less, head, tail and wc.",
+    "Distinguish hard links from symbolic links and predict what happens when a target is removed.",
+    "Apply a safe deletion routine that checks a path before using rm or rmdir."
+  ],
+  "sections": [
+    {
+      "file": "01-what-is-a-file.md",
+      "title": "What Is a File? Types and Attributes"
+    },
+    {
+      "file": "02-inodes-and-superblock.md",
+      "title": "Inodes, the Superblock, and Data Blocks"
+    },
+    {
+      "file": "03-creating-copying-removing.md",
+      "title": "Creating, Copying, Moving, and Removing"
+    },
+    {
+      "file": "04-reading-files.md",
+      "title": "Reading Files Safely: cat, less, head, tail, file, stat"
+    },
+    {
+      "file": "05-hard-and-symbolic-links.md",
+      "title": "Hard Links and Symbolic Links"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Safe Deletion, Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

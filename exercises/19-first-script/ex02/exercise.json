@@ -1,0 +1,20 @@
+{
+  "id": "19-first-script/ex02",
+  "num": 2,
+  "title": "Argument inventory",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `echo-args.sh ARG...` that prints `argc=<N>` where N is the number of arguments, then one line per argument `<index>:<value>` with 1-based indexes, in order. Arguments must be preserved exactly, including spaces, empty strings and glob characters. With no arguments print only `argc=0` and exit 0. Print nothing to stderr.",
+  "requirements": [
+    "First line is always `argc=<N>`.",
+    "Each argument is printed on its own line as index, a colon, and the argument text unchanged.",
+    "Empty arguments print as `index:` with nothing after the colon; arguments containing spaces or wildcards are not split or expanded."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Start with `printf 'argc=%d\\n' \"$#\"`.",
+    "Loop with `for arg in \"$@\"; do` and keep a counter `i=$((i + 1))`.",
+    "Print with `printf '%d:%s\\n' \"$i\" \"$arg\"` so empty and special values are safe."
+  ],
+  "solution_explanation": "The quoted `\"$@\"` loop preserves argument boundaries exactly, and printf with `%s` never interprets the argument text or glob characters."
+}

@@ -1,0 +1,109 @@
+{
+  "module": "23-conditionals",
+  "title": "Conditionals — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "if",
+      "prompt": "When does the then branch of `if command; then ...; fi` run?",
+      "options": [
+        "When command prints anything",
+        "When command exits with status 0",
+        "When command exits with any status",
+        "Only when command is true"
+      ],
+      "answer": 1,
+      "explanation": "if branches on exit status: 0 is success/true."
+    },
+    {
+      "id": "q02",
+      "type": "mcq",
+      "topic": "brackets",
+      "prompt": "Which comparison matches filenames ending in `.log` in Bash?",
+      "options": [
+        "`[[ $f == \"*.log\" ]]`",
+        "`[[ $f == *.log ]]`",
+        "`[ $f == *.log ]`",
+        "`[[ $f =~ *.log ]]`"
+      ],
+      "answer": 1,
+      "explanation": "Unquoted pattern on the right of == in [[ ]] is a glob; quoting makes it literal, and [ ] has no pattern matching."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "regex",
+      "prompt": "In `[[ $s =~ ^[0-9]+$ ]]`, `BASH_REMATCH[0]` holds the entire matched text.",
+      "answer": true,
+      "explanation": "Element 0 is the whole match; parenthesised groups start at 1."
+    },
+    {
+      "id": "q04",
+      "type": "output",
+      "topic": "status",
+      "prompt": "What does `if false; then echo yes; else echo no; fi` print?",
+      "accept": [
+        "no",
+        "no\n"
+      ],
+      "explanation": "false returns 1, so the else branch runs."
+    },
+    {
+      "id": "q05",
+      "type": "output",
+      "topic": "numeric test",
+      "prompt": "What does `a=09; if [[ $a -eq 9 ]]; then echo eq; else echo ne; fi` print?",
+      "accept": [
+        "eq",
+        "eq\n"
+      ],
+      "explanation": "`[[ ]]` arithmetic comparison treats operands as decimal expressions here; 09 equals 9. (Avoid relying on leading zeros in `(( ))` unless you use 10#.)"
+    },
+    {
+      "id": "q06",
+      "type": "mcq",
+      "topic": "case",
+      "prompt": "Which word matches the case pattern `[!0-9]*`?",
+      "options": [
+        "9lives",
+        "abc",
+        "0",
+        ""
+      ],
+      "answer": 1,
+      "explanation": "The bracket expression [!0-9] matches one character that is not a digit, so abc matches."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "safe tests",
+      "prompt": "Which are valid and safe Bash conditional fragments? Select all that apply.",
+      "options": [
+        "`[[ -n $value ]]`",
+        "`if [ \"$value\" = ok ]; then`",
+        "`[[ $n -gt 10 && -f $file ]]`",
+        "`if [$n -gt 10]; then`"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "`[[ ]]` tolerates unquoted safe expansions and supports &&; `[ ]` needs spaces and quoted variables."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "if evaluation",
+      "prompt": "Put the steps Bash takes when executing an if/elif/else chain in order.",
+      "items": [
+        "Run the condition after if",
+        "If it succeeds run the then branch and skip the rest",
+        "Otherwise run the next elif condition",
+        "If no condition succeeded run the else branch"
+      ],
+      "explanation": "Conditions are tested top to bottom until one succeeds; otherwise else runs."
+    }
+  ]
+}

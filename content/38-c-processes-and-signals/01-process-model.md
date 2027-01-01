@@ -1,0 +1,14 @@
+:::why "A Unix process is a running program with its own PID, address space and parent; fork clones the caller so you can run work concurrently"
+
+Every running program is a **process**: the kernel gives it a process ID (`pid_t`), a parent process ID, its own virtual address space, file descriptor table and signal dispositions. Inside C you read the current process ID with `getpid()` and the parent's ID with `getppid()`. Processes form a tree rooted at PID 1; when a process exits, its parent is expected to collect its exit status with `wait` or `waitpid`. Until it does, the exited process stays in the process table as a **zombie**.
+
+The `fork()` system call creates a new process by duplicating the caller. It returns twice on success: once in the parent with the child's PID (a positive `pid_t`), and once in the child with `0`. On failure it returns `-1` in the parent and no child exists. Inside the child, `getpid()` differs from the parent's, while `getppid()` equals the parent's PID. Both processes continue from the instruction after `fork()`, with separate address spaces (copy-on-write memory), their own copies of variables, and copies of open file descriptors that refer to the same open file descriptions. Code after fork must therefore branch on the return value: `if (pid == 0) { /* child */ } else if (pid > 0) { /* parent */ } else { /* error */ }`.
+
+```transcript
+$ printf '#include <stdio.h>\n#include <unistd.h>\n#include <sys/wait.h>\nint main(void) {\n    pid_t me = getpid();\n    pid_t pid = fork();\n    if (pid < 0) return 1;\n    if (pid == 0) {\n        printf("child ppid-matches=%%d\\n", getppid() == me);\n        fflush(stdout);\n        _exit(7);\n    }\n    int status = 0;\n    waitpid(pid, &status, 0);\n    printf("parent child-exited=%%d code=%%d\\n", WIFEXITED(status), WEXITSTATUS(status));\n    return 0;\n}\n' > fork.c; gcc -std=c11 -Wall -Wextra -Werror fork.c -o fork && ./fork
+child ppid-matches=1
+parent child-exited=1 code=7
+```
+
+In the child, call `_exit()` rather than `exit()` when you want to stop immediately without running `atexit` handlers or flushing stdio buffers that were copied from the parent. If the child has printed buffered data and you call `exit()`, those buffers may be flushed twice—once in the child and again in the parent—duplicating output. With `_exit()`, any pending stdio output is discarded, so either avoid buffered output in the child, flush explicitly, or use unbuffered `write()`. The parent must reap every child; a loop that calls `waitpid` once per child (or `waitpid(-1, &status, 0)` until it returns `-1` with `errno == ECHILD`) prevents zombies. Concurrency also means output interleaving and races are possible: never assume which process runs first unless you synchronize them with a pipe, signal or wait.
+:::

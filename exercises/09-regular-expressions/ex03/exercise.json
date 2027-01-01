@@ -1,0 +1,20 @@
+{
+  "id": "09-regular-expressions/ex03",
+  "num": 3,
+  "title": "Valid usernames from a file",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `valid-users.sh FILE` that prints every line of FILE that is a valid username: starts with a lowercase ASCII letter and continues with 2 to 7 lowercase letters, digits or underscores (so total length 3 to 8). Preserve line order. Exit 0 if the file was read, whether or not any lines matched. Wrong argument count prints `usage: valid-users.sh FILE` and exits 2; an unreadable file prints `valid-users.sh: cannot read: <FILE>` and exits 1.",
+  "requirements": [
+    "Only whole lines matching `[a-z][a-z0-9_]{2,7}` are printed, in file order.",
+    "Lines with uppercase letters, dashes, leading digits or wrong length are omitted.",
+    "Exit 0 even with no matches; bad usage exits 2; missing file exits 1."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$#` and `[ -r \"$1\" ] && [ -f \"$1\" ]` before grepping.",
+    "Use `grep -xE '[a-z][a-z0-9_]{2,7}' -- \"$1\"`.",
+    "Append `|| true` because grep returns 1 when nothing matches."
+  ],
+  "solution_explanation": "`-x` anchors the ERE to the whole line; the leading letter plus `{2,7}` gives total lengths 3 through 8. Validation first keeps error exits distinct from no-match status."
+}

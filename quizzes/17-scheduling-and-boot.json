@@ -1,0 +1,139 @@
+{
+  "module": "17-scheduling-and-boot",
+  "title": "Boot, Services, and Scheduling — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "Boot sequence",
+      "prompt": "Which sequence correctly describes a typical UEFI Linux boot?",
+      "options": [
+        "BIOS/UEFI firmware → GRUB bootloader → kernel → initramfs → init (systemd)",
+        "GRUB bootloader → BIOS/UEFI firmware → init (systemd) → kernel → initramfs",
+        "BIOS/UEFI firmware → kernel → GRUB bootloader → init (systemd) → initramfs",
+        "BIOS/UEFI firmware → init (systemd) → GRUB bootloader → kernel → initramfs"
+      ],
+      "answer": 0,
+      "explanation": "Firmware performs POST and loads the bootloader; GRUB loads the kernel and initramfs and passes the kernel command line; the kernel mounts the initramfs to find drivers, mounts the real root and starts PID 1 (`init`/systemd). The other options put the bootloader after the kernel or init before everything else, which cannot work because the kernel has to be loaded into memory before any Linux program can run."
+    },
+    {
+      "id": "q02",
+      "type": "order",
+      "topic": "Boot stages",
+      "prompt": "Put the boot stages in the order in which they run.",
+      "items": [
+        "BIOS/UEFI firmware runs POST and selects a boot device",
+        "GRUB loads the kernel image and initramfs into memory",
+        "The kernel initialises hardware and mounts the initramfs as a temporary root",
+        "The initramfs loads the drivers needed to mount the real root filesystem",
+        "init (systemd) runs as PID 1 and starts services and the login prompt"
+      ],
+      "explanation": "The boot is a chain of hand-offs: firmware → bootloader → kernel → initramfs → init. The initramfs exists only because the kernel needs drivers (for LVM, RAID, encryption and disk controllers) that are stored on the root filesystem it is trying to mount."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "Runlevels",
+      "prompt": "In SysV init, runlevel 0 means reboot and runlevel 6 means halt.",
+      "answer": false,
+      "explanation": "It is the other way round: runlevel 0 halts (powers off) the system and runlevel 6 reboots it. Runlevel 1 is single-user/rescue, 3 is multi-user with networking and 5 is graphical."
+    },
+    {
+      "id": "q04",
+      "type": "mcq",
+      "topic": "systemd targets",
+      "prompt": "Which systemd target corresponds to SysV runlevel 5 (multi-user with a graphical login)?",
+      "options": [
+        "multi-user.target",
+        "graphical.target",
+        "rescue.target",
+        "poweroff.target"
+      ],
+      "answer": 1,
+      "explanation": "`graphical.target` pulls in `multi-user.target` and adds the display manager and GUI. `multi-user.target` corresponds to runlevel 3, `rescue.target` to runlevel 1, and `poweroff.target` to runlevel 0."
+    },
+    {
+      "id": "q05",
+      "type": "fill",
+      "topic": "Unit file anatomy",
+      "prompt": "In a systemd `.service` unit file, which section contains the `ExecStart=` directive? Give the section header exactly as written in the file.",
+      "accept": [
+        "[Service]",
+        "Service"
+      ],
+      "explanation": "`ExecStart=` belongs in the `[Service]` section. `[Unit]` holds metadata and ordering/dependency directives such as `Description=`, `After=` and `Wants=`; `[Install]` holds `WantedBy=`/`RequiredBy=`, which `systemctl enable` uses."
+    },
+    {
+      "id": "q06",
+      "type": "output",
+      "topic": "Crontab syntax",
+      "prompt": "Type the user-crontab line that runs `/usr/local/bin/backup.sh` every day at 2:15 AM.",
+      "placeholder": "minute hour day month weekday command",
+      "accept": [
+        "15 2 * * * /usr/local/bin/backup.sh",
+        "15 2 * * * /usr/local/bin/backup.sh "
+      ],
+      "explanation": "Minute 15, hour 2 (2:15 AM), every day of the month (`*`), every month (`*`), every day of the week (`*`), then the command. `15 2 * * *` is the schedule; the command needs an absolute path because cron's default `PATH` usually does not include `/usr/local/bin`."
+    },
+    {
+      "id": "q07",
+      "type": "mcq",
+      "topic": "Cron step values",
+      "prompt": "What does the cron schedule `*/10 * * * *` mean?",
+      "options": [
+        "Run once an hour at 10 minutes past the hour",
+        "Run every 10 minutes (at minutes 0, 10, 20, 30, 40 and 50 of every hour)",
+        "Run every hour for 10 hours, then stop",
+        "Run at 10:00 AM every day"
+      ],
+      "answer": 1,
+      "explanation": "A step value `*/10` in the minute field selects every 10th value of the field, starting at 0: minutes 0, 10, 20, 30, 40 and 50 of every hour. `10 * * * *` would be once an hour at minute 10, and `0 10 * * *` would be 10:00 every day."
+    },
+    {
+      "id": "q08",
+      "type": "multi",
+      "topic": "Percent signs in crontabs",
+      "prompt": "Select every statement that is true about a `%` character in the command field of a crontab line.",
+      "options": [
+        "An unescaped `%` is turned into a newline by cron.",
+        "Text after the first unescaped `%` is sent to the command as standard input.",
+        "`date +\\%F` passes a literal `+%F`-style format to `date`.",
+        "`date +%F` works normally in a crontab without any escaping."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "In crontab command fields, `%` is special unless escaped with a backslash. An unescaped `%` becomes a newline and the remainder is fed to the command on standard input, so `date +%F` is split and fails; `\\%` produces a literal `%`. Putting the command in a script avoids the issue entirely."
+    },
+    {
+      "id": "q09",
+      "type": "mcq",
+      "topic": "journalctl",
+      "prompt": "Which command shows the journal entries for `backup.service` and keeps printing new entries as they arrive?",
+      "options": [
+        "journalctl -u backup.service -f",
+        "journalctl -b backup.service",
+        "journalctl --since backup.service",
+        "journalctl -p backup.service"
+      ],
+      "answer": 0,
+      "explanation": "`-u backup.service` filters to the unit and `-f` follows new entries like `tail -f`. `-b` limits to the current boot, `--since` takes a time, and `-p` takes a priority such as `err`; none of those follow the log or filter by unit."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "systemctl timers",
+      "prompt": "You wrote `/etc/systemd/system/backup.service` and `/etc/systemd/system/backup.timer`. Which sequence installs the schedule and starts it immediately?",
+      "options": [
+        "systemctl enable --now backup.timer",
+        "systemctl start backup.service",
+        "systemctl enable backup.service",
+        "systemctl isolate backup.timer"
+      ],
+      "answer": 0,
+      "explanation": "A `.timer` unit is what carries the schedule; `enable --now backup.timer` makes it active at boot (`WantedBy=timers.target`) and starts it now, and systemd then triggers `backup.service` when the timer fires. Starting or enabling only the service runs it once or at boot but does not install the schedule, and `isolate` is for targets, not timers. Running `daemon-reload` first is good practice after creating new units."
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+Backups run nightly at 02:00.
+Keep 7 daily copies.

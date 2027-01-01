@@ -1,0 +1,140 @@
+{
+  "module": "11-awk-text-processing",
+  "title": "awk: Fields, Patterns, and Reports — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "awk vs grep vs sed",
+      "prompt": "Which statement best describes what **awk** adds to the pipeline that `grep` and `sed` do not?",
+      "options": [
+        "It searches for fixed strings much faster than `grep`.",
+        "It treats each record as fields, and adds variables, arithmetic, arrays and `printf` so it can compute reports.",
+        "It edits files in place without needing a temporary file.",
+        "It sorts its input before printing it."
+      ],
+      "answer": 1,
+      "explanation": "grep selects lines, sed transforms a stream (and with `-i` can edit in place), and neither sorts. awk's difference is the field model plus a small programming language: variables that persist across records, arithmetic, conditions, associative arrays and formatted output."
+    },
+    {
+      "id": "q02",
+      "type": "output",
+      "topic": "Totals with END",
+      "prompt": "What does this command print?",
+      "code": "printf 'Amit CSE 85\\nNeha IT 92\\nRahul CSE 74\\n' | awk '{ s += $3 } END { print s }'",
+      "codeLang": "bash",
+      "accept": [
+        "251"
+      ],
+      "placeholder": "type the number",
+      "explanation": "The action runs once per record: s = 85, then 177, then 251. END runs after the last record and prints the final value, 251."
+    },
+    {
+      "id": "q03",
+      "type": "mcq",
+      "topic": "Field expressions",
+      "prompt": "For the record `Amit CSE 85`, what does `awk '{ print $(NF-1) }'` print?",
+      "options": [
+        "`Amit`",
+        "`CSE`",
+        "`85`",
+        "`84`"
+      ],
+      "answer": 1,
+      "explanation": "There are 3 fields, so NF is 3 and $(NF-1) is $2, which is CSE. Option D would be the result of `$NF-1`, which subtracts 1 from the last field (85 − 1 = 84). Option A is $1 and option C is $NF."
+    },
+    {
+      "id": "q04",
+      "type": "output",
+      "topic": "Separators and OFS",
+      "prompt": "What does this command print? (Type both output lines.)",
+      "code": "printf 'Amit:CSE:85\\nNeha:IT:92\\n' | awk -F: 'BEGIN { OFS=\" | \" } { print $1, $3 }'",
+      "codeLang": "bash",
+      "accept": [
+        "Amit | 85\nNeha | 92",
+        "Amit | 85; Neha | 92"
+      ],
+      "placeholder": "type the output",
+      "explanation": "-F: sets the input separator to a colon, so $1 is the name and $3 is the mark. print separates its arguments with OFS, which BEGIN set to a space, a pipe and a space, giving `Amit | 85` and `Neha | 92`."
+    },
+    {
+      "id": "q05",
+      "type": "truefalse",
+      "topic": "Regex patterns",
+      "prompt": "In `awk '/CSE/ { print $1 }' students.txt`, the pattern `/CSE/` tests the whole record, so it would also match a line whose name (not branch) contained `CSE`.",
+      "answer": true,
+      "explanation": "A regex literal alone is shorthand for `$0 ~ /CSE/` and looks anywhere in the whole record. To restrict the test to a column write `$2 ~ /CSE/` or, for exact equality, `$2 == \"CSE\"`."
+    },
+    {
+      "id": "q06",
+      "type": "fill",
+      "topic": "Regex match operators",
+      "prompt": "Which awk operator means \"does **not** match this regular expression\", as in `$2 ___ /CSE/`?",
+      "accept": [
+        "!~"
+      ],
+      "placeholder": "operator",
+      "explanation": "`~` tests whether a string matches a regex; `!~` negates that test. A bare `!` negates a truth value but is not the regex mismatch operator, and `!=` compares for inequality."
+    },
+    {
+      "id": "q07",
+      "type": "mcq",
+      "topic": "Numeric vs string comparison",
+      "prompt": "What is the output of `printf '10 9\\n9 10\\n' | awk '$1 > $2 { print $1, $2 }'`?",
+      "options": [
+        "`10 9` only",
+        "`9 10` only",
+        "both lines",
+        "nothing"
+      ],
+      "answer": 0,
+      "explanation": "Fields that look numeric are compared numerically, so 10 > 9 is true and prints `10 9`, while 9 > 10 is false. Lexicographically \"10\" is smaller than \"9\", but that string comparison only happens when operands are quoted strings — which is why `$1 > $2` gives the numeric answer."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "Program execution order",
+      "prompt": "Put the stages of an awk report in the order awk performs them.",
+      "items": [
+        "Run the BEGIN block once, before any input is read",
+        "Read one record and split it into fields $1 … $NF",
+        "Run each rule whose pattern is true on that record",
+        "Repeat for the remaining records",
+        "Run the END block once, after the last record"
+      ],
+      "explanation": "BEGIN runs before the first record is read (headers, FS/OFS setup). Then the implicit loop reads each record, splits it into fields, and runs the rules whose patterns match. After the last record, END runs once for totals and averages."
+    },
+    {
+      "id": "q09",
+      "type": "multi",
+      "topic": "Associative arrays",
+      "prompt": "Which statements about awk arrays are true? (Select all that apply.)",
+      "options": [
+        "An array is indexed by strings, so `cnt[\"CSE\"]++` and `cnt[$2]++` can update the same bucket.",
+        "An element that has never been assigned has the numeric value 0.",
+        "`for (k in cnt)` visits the keys in sorted order automatically.",
+        "`!seen[$1]++` is true only the first time a given value of `$1` is seen.",
+        "You must declare the array and its size before using it."
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "awk arrays are associative: keys are strings, unseen elements default to 0, and the post-increment in `!seen[$1]++` makes the condition true only on first sight. `for (k in a)` visits keys in an unspecified order (sort separately or loop over a fixed key list), and arrays need no declaration or size."
+    },
+    {
+      "id": "q10",
+      "type": "output",
+      "topic": "CSV and -F,",
+      "prompt": "How many fields does awk see in this CSV row with `-F,`?",
+      "code": "printf '2,\"Doe, Jane\",Marketing,58000,2020-11-03\\n' | awk -F, '{ print NF }'",
+      "codeLang": "bash",
+      "accept": [
+        "6"
+      ],
+      "placeholder": "type the number",
+      "explanation": "`-F,` does not understand quoting, so it splits at the comma inside \"Doe, Jane\" as well: 2 | \"Doe |  Jane\" | Marketing | 58000 | 2020-11-03 — six fields instead of five, and the salary has shifted from $4 to $5. That is why awk -F, needs validation on messy CSV."
+    }
+  ]
+}

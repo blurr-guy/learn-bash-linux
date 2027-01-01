@@ -1,0 +1,16 @@
+EMPTY:
+fakefs/empty-dir
+fakefs/tmp/cache/empty
+PROJECT FILES:
+fakefs/projects/alpha/Makefile
+fakefs/projects/alpha/README.md
+fakefs/projects/alpha/main.c
+fakefs/projects/alpha/src/parse.c
+fakefs/projects/alpha/src/util.c
+fakefs/projects/beta/README.md
+LOG-BYTES: 294
+EXEC:
+backup.sh
+deploy.sh
+hello.sh
+DELETED: 3

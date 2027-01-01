@@ -1,0 +1,20 @@
+{
+  "id": "21-parameter-expansion/ex04",
+  "num": 4,
+  "title": "Detailed path information",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `path-info.sh PATH...` that prints one line per non-empty PATH argument in order: `dir=<dir> base=<base> stem=<stem> ext=<ext> upper=<base uppercased> short=<first up to 8 chars of base> len=<base length>`. Rules: dir is before the last `/` (or `/` if that is empty), `.` when no slash; base is after the last slash. If base has a dot somewhere after its first character and does not end with a dot, ext is after the last dot and stem is before it; otherwise ext is empty and stem=base. If any argument is empty print `path-info.sh: empty path` on stderr and exit 2 without printing anything; no arguments prints `usage: path-info.sh PATH...` on stderr and exit 2.",
+  "requirements": [
+    "Each argument produces one line with all seven labeled fields in the specified order.",
+    "Hidden files like .bashrc have no extension, while .env.local splits into stem .env and ext local; trailing-dot names have no extension.",
+    "Empty argument anywhere exits 2 with no stdout; upper is all-uppercase base and short is the base truncated to at most 8 characters."
+  ],
+  "fixtures": [],
+  "hints": [
+    "First loop over `\"$@\"` to reject empty arguments before printing.",
+    "Compute dir/base like exercise 1 and `${base:0:8}` for short.",
+    "Detect extension with `[[ $base == ?*.* && $base != *. ]]`; then ext=${base##*.}, stem=${base%.*}, else ext='' stem=$base; print with printf."
+  ],
+  "solution_explanation": "Checking all arguments up front guarantees no partial output on invalid input. The pattern `?*.*` requires a dot that is not the first character, and the explicit trailing-dot exclusion implements the stated rule. Substring, case and length expansions provide short, upper and len."
+}

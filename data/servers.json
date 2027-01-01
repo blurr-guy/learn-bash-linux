@@ -1,0 +1,150 @@
+[
+  {
+    "name": "web-01",
+    "env": "prod",
+    "ip": "192.0.2.10",
+    "cpu": 0.42,
+    "mem": 0.61,
+    "status": "online",
+    "services": [
+      "nginx",
+      "app"
+    ],
+    "tags": [
+      "web",
+      "primary"
+    ]
+  },
+  {
+    "name": "web-02",
+    "env": "prod",
+    "ip": "192.0.2.11",
+    "cpu": 0.37,
+    "mem": 0.58,
+    "status": "online",
+    "services": [
+      "nginx",
+      "app"
+    ],
+    "tags": [
+      "web"
+    ]
+  },
+  {
+    "name": "db-01",
+    "env": "prod",
+    "ip": "192.0.2.20",
+    "cpu": 0.66,
+    "mem": 0.81,
+    "status": "online",
+    "services": [
+      "postgres"
+    ],
+    "tags": [
+      "db",
+      "primary"
+    ]
+  },
+  {
+    "name": "db-02",
+    "env": "prod",
+    "ip": "192.0.2.21",
+    "cpu": 0.91,
+    "mem": 0.94,
+    "status": "degraded",
+    "services": [
+      "postgres"
+    ],
+    "tags": [
+      "db",
+      "replica"
+    ]
+  },
+  {
+    "name": "cache-01",
+    "env": "prod",
+    "ip": "192.0.2.30",
+    "cpu": 0.18,
+    "mem": 0.72,
+    "status": "online",
+    "services": [
+      "redis"
+    ],
+    "tags": [
+      "cache"
+    ]
+  },
+  {
+    "name": "worker-01",
+    "env": "prod",
+    "ip": "192.0.2.41",
+    "cpu": 0.55,
+    "mem": 0.49,
+    "status": "online",
+    "services": [
+      "worker"
+    ],
+    "tags": [
+      "jobs"
+    ]
+  },
+  {
+    "name": "worker-02",
+    "env": "prod",
+    "ip": "192.0.2.42",
+    "cpu": 0.12,
+    "mem": 0.22,
+    "status": "offline",
+    "services": [
+      "worker"
+    ],
+    "tags": [
+      "jobs"
+    ]
+  },
+  {
+    "name": "staging-01",
+    "env": "staging",
+    "ip": "198.51.100.10",
+    "cpu": 0.32,
+    "mem": 0.45,
+    "status": "online",
+    "services": [
+      "nginx",
+      "app"
+    ],
+    "tags": [
+      "staging"
+    ]
+  },
+  {
+    "name": "backup-01",
+    "env": "prod",
+    "ip": "203.0.113.5",
+    "cpu": 0.08,
+    "mem": 0.31,
+    "status": "online",
+    "services": [
+      "borg"
+    ],
+    "tags": [
+      "backup"
+    ]
+  },
+  {
+    "name": "dev-01",
+    "env": "dev",
+    "ip": "198.51.100.21",
+    "cpu": 0.24,
+    "mem": 0.52,
+    "status": "online",
+    "services": [
+      "nginx",
+      "app",
+      "postgres"
+    ],
+    "tags": [
+      "dev"
+    ]
+  }
+]

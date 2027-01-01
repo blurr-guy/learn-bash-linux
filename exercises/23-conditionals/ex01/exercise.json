@@ -1,0 +1,20 @@
+{
+  "id": "23-conditionals/ex01",
+  "num": 1,
+  "title": "Sign classifier",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `sign.sh N` that prints `negative`, `zero`, or `positive` for an integer N (optional leading minus, digits only, leading zeros allowed) and exits 0. Wrong argument count or a non-integer N prints `usage: sign.sh N` on stderr and exits 2.",
+  "requirements": [
+    "Exactly one line is printed for valid input.",
+    "Negative numbers, zero (including `-0` and `000`) and positive numbers are distinguished.",
+    "Invalid or missing arguments print usage on stderr and exit 2 with no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and `[[ $1 =~ ^-?[0-9]+$ ]]`.",
+    "Strip a leading minus, convert digits with `10#`, then compare with 0.",
+    "Remember `-0` has value zero."
+  ],
+  "solution_explanation": "Validation happens before any output. `10#` forces decimal so leading zeros are not read as octal; the sign flag distinguishes negative values from zero."
+}

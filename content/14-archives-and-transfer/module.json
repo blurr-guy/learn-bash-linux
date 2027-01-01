@@ -1,0 +1,47 @@
+{
+  "id": "14-archives-and-transfer",
+  "num": 14,
+  "part": "A",
+  "title": "Archives, Compression, and Transfer",
+  "tagline": "Bundle a directory tree into one archive, compress it safely, verify it with checksums, and move it to another machine without losing data.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "objectives": [
+    "Explain the difference between archiving (bundling many files) and compression (shrinking bytes).",
+    "Create, list and extract tar archives with gzip, bzip2 or xz compression, including excludes and extraction into another directory.",
+    "Inspect an archive before extracting it and recognise path-traversal and absolute-path hazards.",
+    "Compress and decompress single files with gzip, bzip2 and xz, and work with zip/unzip archives.",
+    "Verify transfers and backups with sha256sum, md5sum and archive integrity tests.",
+    "Describe how curl, wget, scp, sftp and rsync transfer data, including rsync's trailing-slash rule."
+  ],
+  "prerequisites": [
+    "03-files-inodes-and-links",
+    "07-pipes-and-filters"
+  ],
+  "sections": [
+    {
+      "file": "01-what-is-an-archive.md",
+      "title": "What an Archive Is: Bundling vs Compression"
+    },
+    {
+      "file": "02-tar-creating-listing-extracting.md",
+      "title": "tar: Create, List, Extract, and Exclude"
+    },
+    {
+      "file": "03-safe-extraction-and-compressors.md",
+      "title": "Safe Extraction, gzip, bzip2, xz, and zip"
+    },
+    {
+      "file": "04-checking-integrity-checksums.md",
+      "title": "Checking Integrity: Checksums and Archive Tests"
+    },
+    {
+      "file": "05-downloading-and-transferring.md",
+      "title": "Downloading and Transferring Files"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

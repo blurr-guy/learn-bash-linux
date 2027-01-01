@@ -1,0 +1,109 @@
+{
+  "module": "33-security-and-sysadmin-scripts",
+  "title": "Security and Sysadmin Scripts — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "eval risk",
+      "prompt": "Why should a defensive script avoid `eval` on log fields or arguments?",
+      "options": [
+        "It is slower than printf",
+        "It re-parses data as shell syntax, allowing command injection",
+        "It only works in Bash 4",
+        "It disables quoting automatically"
+      ],
+      "answer": 1,
+      "explanation": "`eval` executes the expanded string as shell code; hostile data can inject commands."
+    },
+    {
+      "id": "q02",
+      "type": "fill",
+      "topic": "quiet check",
+      "prompt": "Which `sha256sum` option runs checks quietly and prints only failures?",
+      "accept": [
+        "--quiet",
+        "-q"
+      ],
+      "explanation": "`--quiet` suppresses OK lines; failures still print and the exit status is non-zero."
+    },
+    {
+      "id": "q03",
+      "type": "output",
+      "topic": "bit check",
+      "prompt": "What does `m=4755; echo $(( (0$m & 04000) != 0 ))` print?",
+      "accept": [
+        "1",
+        "1\\n"
+      ],
+      "explanation": "04000 is the setuid bit; 4755 has it set, so the comparison is true (1)."
+    },
+    {
+      "id": "q04",
+      "type": "mcq",
+      "topic": "sha256 -c status",
+      "prompt": "What does `sha256sum -c --status manifest.sha` print on failure?",
+      "options": [
+        "A FAILED line",
+        "Nothing; callers inspect the exit status",
+        "Only the hash",
+        "A warning and exit 0"
+      ],
+      "answer": 1,
+      "explanation": "`--status` suppresses all output and exits non-zero on failure."
+    },
+    {
+      "id": "q05",
+      "type": "truefalse",
+      "topic": "checksum trust",
+      "prompt": "SHA-256 checksum manifests prove authenticity even if an attacker can rewrite both the file and the manifest.",
+      "answer": false,
+      "explanation": "Checksums detect changes relative to the manifest; authenticity requires a signature or trusted channel for the manifest."
+    },
+    {
+      "id": "q06",
+      "type": "multi",
+      "topic": "defensive parsing",
+      "prompt": "Which practices are defensive when parsing auth logs? Select all that apply.",
+      "options": [
+        "Strip a trailing carriage return before matching",
+        "Use awk field scanning instead of pasting log text into `eval`",
+        "Sort report output with `LC_ALL=C` for deterministic order",
+        "Silently chmod files mentioned in logs"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Normalise CRLF, treat log lines as data, sort deterministically; audit scripts should not auto-remediate."
+    },
+    {
+      "id": "q07",
+      "type": "order",
+      "topic": "read-only audit",
+      "prompt": "Put the steps of a safe permission audit in order.",
+      "items": [
+        "Validate the target directory and refuse missing paths",
+        "Find regular files without following symlinks using -print0",
+        "Inspect modes and collect findings without modifying files",
+        "Print sorted findings and a summary for a human to review"
+      ],
+      "explanation": "Validate, enumerate safely, inspect read-only, then report; never chmod automatically."
+    },
+    {
+      "id": "q08",
+      "type": "mcq",
+      "topic": "secret handling",
+      "prompt": "Where is it safest to pass a password to a local script?",
+      "options": [
+        "As the first command-line argument",
+        "Through a pipe or a 0600 file read on stdin/file descriptor",
+        "In a world-readable temp file named /tmp/pass.txt",
+        "In an exported environment variable shown in logs"
+      ],
+      "answer": 1,
+      "explanation": "Pipes and restricted files avoid process-listing and log exposure; argv and predictable temp files leak."
+    }
+  ]
+}

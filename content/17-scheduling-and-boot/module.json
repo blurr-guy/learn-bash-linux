@@ -1,0 +1,46 @@
+{
+  "id": "17-scheduling-and-boot",
+  "num": 17,
+  "part": "A",
+  "title": "Boot, Services, and Scheduling",
+  "tagline": "Follow a Linux machine from the power button to the login prompt, then make it run jobs on a schedule you control.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "objectives": [
+    "Trace the boot sequence from firmware through GRUB, kernel, initramfs and init to the login prompt.",
+    "Map SysV runlevels onto systemd targets and explain what each target starts.",
+    "Read a systemd unit file and manage units with systemctl, including enable and daemon-reload.",
+    "Query logs with journalctl and find scheduled jobs in syslog and the journal.",
+    "Write and audit crontab entries, avoiding the PATH, percent and field-order traps.",
+    "Compare cron, at and systemd timers and choose the right scheduler for a job."
+  ],
+  "prerequisites": [
+    "13-processes-and-jobs"
+  ],
+  "sections": [
+    {
+      "file": "01-boot-sequence.md",
+      "title": "From Power Button to Login Prompt"
+    },
+    {
+      "file": "02-runlevels-and-targets.md",
+      "title": "Runlevels, Targets, and the Old init"
+    },
+    {
+      "file": "03-systemd-units.md",
+      "title": "systemd Units and systemctl"
+    },
+    {
+      "file": "04-logs-and-journalctl.md",
+      "title": "Logs: journalctl and the Syslog Habit"
+    },
+    {
+      "file": "05-cron.md",
+      "title": "Scheduling with cron"
+    },
+    {
+      "file": "06-timers-and-cheatsheet.md",
+      "title": "systemd Timers, at, and the Cheat Sheet"
+    }
+  ]
+}

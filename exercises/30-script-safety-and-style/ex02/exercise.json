@@ -1,0 +1,20 @@
+{
+  "id": "30-script-safety-and-style/ex02",
+  "num": 2,
+  "title": "Atomic backup file",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `backup-file.sh FILE` that makes an atomic backup of an existing readable regular FILE at `FILE.bak` (append `.bak` to the full argument, so `dir/notes.txt` becomes `dir/notes.txt.bak`). Create a temporary file in the same directory as FILE with `mktemp \"$(dirname -- \"$file\")/.backup.XXXXXX\"`, copy metadata and content with `cp -p -- \"$file\" \"$tmp\"`, then rename with `mv -f -- \"$tmp\" \"$file.bak\"`. Remove the temporary file with an EXIT trap. On success print `backup=<FILE>.bak bytes=<byte size of the backup>` and exit 0. An existing `.bak` is replaced. If FILE is missing, not a regular file or unreadable, print `backup-file.sh: cannot read: <FILE>` on stderr and exit 1 with no stdout. Wrong argument count prints `usage: backup-file.sh FILE` on stderr and exits 2.",
+  "requirements": [
+    "The backup has identical bytes to the source, including content without a trailing newline; the printed size matches.",
+    "Existing backups are overwritten; files in subdirectories keep their directory prefix and no temp file remains.",
+    "Missing or unreadable input exits 1 with the exact message; usage errors exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1`, then `[ -f \"$file\" ] && [ -r \"$file\" ]`.",
+    "Compute `dir=$(dirname -- \"$file\")`, `tmp=$(mktemp \"$dir/.backup.XXXXXX\")` and register `trap 'rm -f -- \"$tmp\"' EXIT`.",
+    "Copy with `cp -p -- \"$file\" \"$tmp\"`, `mv -f -- \"$tmp\" \"$file.bak\"`, then compute bytes from the backup with `wc -c < \"$file.bak\"`."
+  ],
+  "solution_explanation": "Putting the temporary file in the destination directory makes the final `mv` an atomic same-filesystem rename, so readers never see a half-written backup. The trap removes the temp if the copy fails, and validation guarantees stdout and the destination are untouched for bad input."
+}

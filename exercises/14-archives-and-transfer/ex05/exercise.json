@@ -1,0 +1,21 @@
+{
+  "id": "14-archives-and-transfer/ex05",
+  "num": 5,
+  "title": "Zip vs tar.xz: two archives, one tree",
+  "difficulty": "Hard",
+  "minutes": 12,
+  "prompt": "The fixture directory `fakefs` is a small project tree (23 regular files). Prove that two different archive formats carry the same content:\n\n1. Create `fakefs.zip` from `fakefs` using `zip` recursively (quietly).\n2. Create `fakefs.tar.xz` from `fakefs` using `tar` with xz compression.\n3. Extract `fakefs.zip` into a directory `from-zip` (so the tree is `from-zip/fakefs/...`).\n4. Extract `fakefs.tar.xz` into a directory `from-xz` (so the tree is `from-xz/fakefs/...`).\n5. Count the regular files in each extracted tree, and count the lines produced by `diff -r` comparing the two extracted trees.\n\nPrint exactly three lines:\n\n```text\nZIP_FILES=23\nXZ_FILES=23\nDIFF_LINES=0\n```",
+  "requirements": [
+    "Produce `fakefs.zip` with recursive zip (`zip -r`, quiet optional) and `fakefs.tar.xz` with `tar -cJf`.",
+    "Extract both archives into `from-zip` and `from-xz`, preserving the top-level `fakefs` directory inside each.",
+    "Print exactly the three lines `ZIP_FILES=<n>`, `XZ_FILES=<n>` and `DIFF_LINES=<lines from diff -r comparing the two extracted fakefs trees>`.",
+    "Exit with status 0 and write nothing to standard error."
+  ],
+  "fixtures": ["fakefs"],
+  "hints": [
+    "Create both archives from the fixture path `fakefs`: `zip -qr fakefs.zip fakefs` and `tar -cJf fakefs.tar.xz fakefs`.",
+    "Create `from-zip` and `from-xz` first, then extract with `unzip -q fakefs.zip -d from-zip` and `tar -xJf fakefs.tar.xz -C from-xz`.",
+    "Count files with `find from-zip/fakefs -type f | wc -l`. For the diff line count, run `diff -r from-zip/fakefs from-xz/fakefs` and pipe to `wc -l`; if you use `set -e`, guard the diff (`{ diff -r ... || true; } | wc -l`) because diff exits 1 when differences exist."
+  ],
+  "solution_explanation": "Both archives store the `fakefs` directory. `zip -qr` recurses quietly, `tar -cJf` compresses with xz. Extracting with destinations `from-zip` and `from-xz` recreates `fakefs` under each. The script counts regular files with `find -type f` (23 each) and compares the two trees with `diff -r`, piping through `wc -l` to get 0 lines. The checker verifies the exact three output lines, tests both archive formats, counts members in each archive, and compares each extracted tree with the pristine fixture using `diff -r`."
+}

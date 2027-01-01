@@ -1,0 +1,68 @@
+{
+  "id": 2,
+  "slug": "c2-log-analyzer",
+  "title": "Log Analyzer and Summary Report",
+  "summary": "Turn a 5,000-line Apache access log into an evidence-backed summary of traffic, clients, paths and errors using shell text tools.",
+  "scenario": "The lab web server has an Apache combined-format access log, and a review needs defensible answers about traffic volume, noisy clients, popular pages and failing requests. Reading the file by hand is slow and easy to get wrong. You will build a reusable analyzer that produces the same report from any similar log.",
+  "level": "Intermediate",
+  "minutes": 110,
+  "modules": [
+    "07-pipes-and-filters",
+    "08-finding-and-searching",
+    "09-regular-expressions",
+    "11-awk-text-processing",
+    "31-real-data-csv-logs-json"
+  ],
+  "brief": "brief.md",
+  "starterDir": "starter",
+  "starter": [
+    "analyze.sh",
+    "config/report.conf"
+  ],
+  "deliverables": [
+    "analyze.sh — executable Bash program that validates arguments and produces the complete report",
+    "config/report.conf — documented defaults for the input path, top-list size and output destination",
+    "report.txt — a report generated from data/access.log with the fixture's headline numbers"
+  ],
+  "checklist": [
+    "analyze.sh is executable, uses #!/usr/bin/env bash, and passes bash -n and ShellCheck.",
+    "--help exits 0 and documents every option, default and exit code.",
+    "The default run reports 5000 total requests, 30 unique client IPs and 35438989 bytes served.",
+    "The first and last timestamps and the time span match the fixture.",
+    "2xx, 3xx, 4xx and 5xx counts are 3789, 642, 545 and 24, with percentages summing to 100.0%.",
+    "The top client list starts with 203.0.113.45 at 704 requests.",
+    "The top path list starts with / at 521 requests, and the top error path is /missing at 175.",
+    "The errors section reports 24 5xx responses and identifies 198.51.100.77 as the top 4xx client with 344 responses.",
+    "--output writes the same report to a file without progress chatter, and paths containing spaces work.",
+    "--top 0 exits 1, and an unreadable input file exits 2 with a clear stderr message.",
+    "The core report uses awk, sed, grep, sort, uniq and head rather than Python, Perl or jq.",
+    "The default run finishes in a few seconds on data/access.log."
+  ],
+  "rubric": [
+    {
+      "criterion": "Correct totals and status analysis",
+      "weight": 30,
+      "detail": "Total requests, unique clients, bytes, first and last timestamps and the four status counts and percentages are all correct for the fixture."
+    },
+    {
+      "criterion": "Top lists and error evidence",
+      "weight": 25,
+      "detail": "Top clients, top paths, top error paths and the 5xx count and top 4xx client are correct, with deterministic tie-breaking."
+    },
+    {
+      "criterion": "Parsing and text-tool craft",
+      "weight": 20,
+      "detail": "Combined-format fields are parsed correctly, '-' bytes are handled, malformed lines are counted and the pipeline is clear shell text processing."
+    },
+    {
+      "criterion": "CLI, validation and exit codes",
+      "weight": 15,
+      "detail": "Options, defaults, help text, invalid top counts, unreadable input and unwritable output behave as specified."
+    },
+    {
+      "criterion": "Robustness and style",
+      "weight": 10,
+      "detail": "Quoted expansions, spaces in paths, temporary-file cleanup, ShellCheck-clean code and a readable structure."
+    }
+  ]
+}

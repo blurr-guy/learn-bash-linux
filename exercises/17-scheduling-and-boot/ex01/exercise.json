@@ -1,0 +1,21 @@
+{
+  "id": "17-scheduling-and-boot/ex01",
+  "num": 1,
+  "title": "Read a crontab line by line",
+  "difficulty": "Easy",
+  "minutes": 6,
+  "prompt": "A crontab file is plain text: blank lines and lines starting with `#` are ignored, and every other line is a job made of **five schedule fields followed by a command**. In this exercise your script reads a crontab passed as the first argument and reports each job with its fields labelled.\n\nFor the file below:\n\n```text\n# nightly backup\n15 2 * * * /usr/local/bin/backup.sh\n\n30 9 * * 1 /usr/local/bin/weekly-report.sh --quiet\n```\n\nyour script must print exactly:\n\n```text\nminute=15 hour=2 day=* month=* weekday=* command=/usr/local/bin/backup.sh\nminute=30 hour=9 day=* month=* weekday=1 command=/usr/local/bin/weekly-report.sh --quiet\n```",
+  "requirements": [
+    "Read the crontab file whose path is passed as `$1`; do not assume a fixed file name.",
+    "Skip blank lines and lines whose first non-space character is `#`.",
+    "For every job line print one line in the form `minute=F1 hour=F2 day=F3 month=F4 weekday=F5 command=REST`.",
+    "`REST` is the whole command with its arguments, separated by single spaces, even when it contains spaces or options."
+  ],
+  "fixtures": [],
+  "hints": [
+    "`awk` already splits each line into fields: `$1` is the minute and `$2` the hour. The command starts at `$6`, not at `$1`.",
+    "Skip comments and blanks with patterns: `awk 'NF == 0 || $1 ~ /^#/ { next }'`. A comment with leading spaces is still caught because `$1` is then `#...`.",
+    "Build the command by joining `$6` to `$NF` in a loop, then print with `printf \"minute=%s hour=%s day=%s month=%s weekday=%s command=%s\\n\", $1, $2, $3, $4, $5, cmd`."
+  ],
+  "solution_explanation": "The script passes the file to `awk`, which skips empty lines and lines whose first field starts with `#`, then joins fields 6 through NF back into one command string. Fields 1–5 are printed with their labels. The checker runs the script on two different crontabs: one with plain comments and one with an indented comment, a blank line, repeated spaces and a command that carries an option."
+}

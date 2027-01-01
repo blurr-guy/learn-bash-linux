@@ -1,0 +1,20 @@
+{
+  "id": "30-script-safety-and-style/ex04",
+  "num": 4,
+  "title": "Safe recursive text collector",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `collect-txt.sh SRC DST` that recursively finds every regular file under directory SRC whose name ends in `.txt`, sorted by full path in C byte order (`LC_ALL=C`), and copies each into DST preserving its path relative to SRC (creating intermediate directories as needed). Print `copied <relative-path>` for each file in sorted order, then `count=<number of files copied>`, and exit 0. SRC must be an existing directory; if missing or not a directory print `collect-txt.sh: not a directory: <SRC>` on stderr and exit 1 with no stdout. DST is created with `mkdir -p` if absent; if DST exists but is not a directory print `collect-txt.sh: not a directory: <DST>` on stderr and exit 1 with no stdout. Wrong argument count prints `usage: collect-txt.sh SRC DST` on stderr and exits 2. Handle spaces in directory and file names and names beginning with `-`; never parse `ls` output, and match only regular files directly by name pattern.",
+  "requirements": [
+    "Nested `.txt` files are copied preserving relative directories; non-`.txt` files and directories named `*.txt` are ignored.",
+    "Paths with spaces and leading hyphens work; the copied content matches the source byte-for-byte.",
+    "Empty SRC still creates DST and prints `count=0`; missing/non-directory arguments exit 1; usage errors exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments and `[ -d \"$src\" ]`; handle DST with `if [ -e \"$dst\" ] && [ ! -d \"$dst\" ]; then ... exit 1; fi`, then `mkdir -p -- \"$dst\"`.",
+    "Loop with `while IFS= read -r -d '' f; do ...; done < <(find \"$src\" -type f -name '*.txt' -print0 | LC_ALL=C sort -z)`.",
+    "Compute `rel=${f#\"$src\"/}`, `mkdir -p -- \"$(dirname -- \"$dst/$rel\")\"`, `cp -p -- \"$f\" \"$dst/$rel\"`, print `copied $rel`, increment count."
+  ],
+  "solution_explanation": "NUL-delimited `find` output and `read -r -d ''` preserve every filename, while process substitution keeps the counter in the current shell. `${f#\"$src\"/}` removes the validated source prefix to reconstruct the directory layout under DST, and `--` protects all path arguments."
+}

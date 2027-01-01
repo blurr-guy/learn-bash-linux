@@ -1,0 +1,20 @@
+{
+  "id": "04-globbing-and-quoting/ex02",
+  "num": 2,
+  "title": "Create a year of month directories",
+  "difficulty": "Medium",
+  "minutes": 8,
+  "prompt": "Write a script `year-dirs.sh BASE YEAR` that creates twelve directories inside BASE named `YEAR-01` through `YEAR-12` using a single brace expansion, then prints the path of each directory on its own line in numeric month order.\n\n- Example output for `logs 2025`: `logs/2025-01`, `logs/2025-02`, ... `logs/2025-12`.\n- Create missing parent directories, including when BASE contains spaces.\n- Wrong argument count: print `usage: year-dirs.sh BASE YEAR` on stderr and exit 2.\n- YEAR must be four digits; otherwise print `year-dirs.sh: bad year: <YEAR>` on stderr and exit 2 without creating anything.",
+  "requirements": [
+    "Twelve directories `BASE/YEAR-01` ... `BASE/YEAR-12` exist after the run, each printed once in month order.",
+    "Works when BASE has spaces and even when parent directories do not exist yet.",
+    "A non-four-digit YEAR exits 2 with `bad year` and creates nothing; wrong argument count exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$#` and check the year with a `case` pattern or `[[ $year =~ ^[0-9]{4}$ ]]` before creating anything.",
+    "Loop over the brace expansion: `for d in \"$base/$year-\"{01..12}; do ...`.",
+    "Use `mkdir -p -- \"$d\"` then `printf '%s\\n' \"$d\"`."
+  ],
+  "solution_explanation": "Brace expansion `{01..12}` generates the zero-padded months as separate words; attaching the loop variable creates twelve distinct paths. Validation happens before the loop so a bad year has no side effects, and `mkdir -p --` both creates missing parents and protects option-like names."
+}

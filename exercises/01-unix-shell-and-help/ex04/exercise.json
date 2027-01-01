@@ -1,0 +1,21 @@
+{
+  "id": "01-unix-shell-and-help/ex04",
+  "num": 4,
+  "title": "Name that machine",
+  "difficulty": "Medium",
+  "minutes": 8,
+  "prompt": "A script often needs to know what it is running on. Write one that reports three facts about the machine in a fixed, labelled format so that the output is easy to read — and easy to parse later.\n\nOn the machine this lab was written on the output would look like:\n\n```text\nkernel: Linux\nmachine: x86_64\nhost: unix-lab\n```\n\nYour values will be different (for example `Darwin` and `arm64` on a Mac), and that is expected. The checker compares each line with the real value reported by your system.",
+  "requirements": [
+    "Print exactly three lines in the order `kernel:`, `machine:`, `host:`.",
+    "`kernel:` is followed by the output of `uname -s` (for example `Linux` or `Darwin`).",
+    "`machine:` is followed by the output of `uname -m` (the hardware architecture).",
+    "`host:` is followed by the output of `hostname`."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Every line has the same shape: a label, a colon, a space, and the output of one command. `uname -s` gives the kernel name, `uname -m` the architecture and `hostname` the network name.",
+    "Run the three commands by hand first: `uname -s`, `uname -m`, `hostname`. Then put each one inside `$(...)` inside a double-quoted string so the label and the value stay on one line.",
+    "The first line is `echo \"kernel: $(uname -s)\"`. Write the other two in the same shape with the labels `machine:` and `host:`."
+  ],
+  "solution_explanation": "Command substitution runs each command and splices its output into the quoted string, so the label and the machine-specific value are printed on one line. The checker runs the same commands itself and compares line by line, which is why the script passes on Linux, macOS and any host name."
+}

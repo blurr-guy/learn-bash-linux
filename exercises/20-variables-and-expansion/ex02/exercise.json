@@ -1,0 +1,20 @@
+{
+  "id": "20-variables-and-expansion/ex02",
+  "num": 2,
+  "title": "Split versus quoted",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `split-report.sh TEXT` that prints exactly three lines: `raw=<TEXT>`, `unquoted=<N>`, and `quoted=<Q>`. N is the number of words produced when TEXT is expanded unquoted with globbing disabled (whitespace-separated, so empty TEXT gives 0); Q is the number of words produced by the quoted expansion `\"$TEXT\"` (always 1, even for empty TEXT). With no arguments or more than one argument print `usage: split-report.sh TEXT` on stderr and exit 2.",
+  "requirements": [
+    "The raw line reproduces TEXT exactly, including multiple spaces.",
+    "unquoted counts fields after whitespace splitting with globbing off; quoted is always 1.",
+    "Empty TEXT is accepted as a single argument and reports unquoted=0 quoted=1."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1`; assign `text=$1`.",
+    "Disable globbing with `set -f`, then count unquoted words with a loop: `for w in $text; do n=$((n + 1)); done`.",
+    "For quoted, count `for w in \"$text\"; do q=$((q + 1)); done` or simply set `q=1`; print with printf."
+  ],
+  "solution_explanation": "Comparing the two loops shows the effect of quoting directly: unquoted expansion splits on whitespace (and would glob without `set -f`), while quoted expansion is always exactly one word. Print raw text with `%s` to avoid interpretation."
+}

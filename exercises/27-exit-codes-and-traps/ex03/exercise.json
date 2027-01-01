@@ -1,0 +1,20 @@
+{
+  "id": "27-exit-codes-and-traps/ex03",
+  "num": 3,
+  "title": "Atomic write with cleanup trap",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `write-atomic.sh FILE TEXT` that writes TEXT followed by a newline to FILE atomically: create a temporary file in the same directory as FILE, write the content, then `mv` it onto FILE. Install an EXIT trap that removes the temporary file if it still exists. On success print `wrote=<FILE>` and exit 0. Wrong argument count prints `usage: write-atomic.sh FILE TEXT` on stderr and exit 2. If FILE's directory does not exist or is not writable, print `write-atomic.sh: cannot write: <FILE>` on stderr and exit 1. TEXT may be empty and may contain spaces; existing FILE content is replaced.",
+  "requirements": [
+    "FILE ends up containing exactly TEXT plus one newline.",
+    "An empty TEXT produces a single newline in FILE; existing content is replaced.",
+    "Missing directory exits 1 with the cannot write message; wrong usage exits 2; the temporary file is cleaned up on all paths."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments; `dir=$(dirname -- \"$file\")`; check `[ -d \"$dir\" ] && [ -w \"$dir\" ]`.",
+    "Create temp with `tmp=$(mktemp \"$dir/.write-atomic.XXXXXX\")` and register `trap 'rm -f -- \"$tmp\"' EXIT`.",
+    "`printf '%s\\n' \"$text\" > \"$tmp\"`, then `mv -f -- \"$tmp\" \"$file\"`, and print the confirmation."
+  ],
+  "solution_explanation": "A temp file in the same directory guarantees `mv` is an atomic rename on the same filesystem. The EXIT trap removes leftovers if validation or writing fails, and the trap is also safe after a successful mv because `rm -f` ignores the now-missing temp path."
+}

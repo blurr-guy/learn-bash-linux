@@ -1,0 +1,21 @@
+{
+  "id": "17-scheduling-and-boot/ex03",
+  "num": 3,
+  "title": "Audit a crontab for trouble",
+  "difficulty": "Medium",
+  "minutes": 14,
+  "prompt": "A colleague hands you a crontab that \"sometimes does not run\". Write a script that reads a user-crontab file (path in `$1`) and prints one diagnostic line for every problem it finds, in file order.\n\n**Audit rules** (applied from top to bottom to every line, using the original 1-based line numbers):\n\n1. Blank lines, lines whose first non-space character is `#`, and environment-assignment lines of the form `NAME=value` (where `NAME` starts with a letter or underscore) are ignored.\n2. A job line with fewer than 6 whitespace-separated fields is reported as `LINE: too-few-fields`.\n3. Otherwise, if the minute field is invalid, report `LINE: bad-minute`.\n4. Otherwise, if the hour field is invalid, report `LINE: bad-hour`.\n5. Otherwise, if the command part (fields 6 onward) contains a `%` that is **not** preceded by a backslash, report `LINE: unescaped-percent`.\n6. Report at most one problem per line, the first one that applies.\n\nA minute field is valid if it is `*`, a plain integer from 0 to 59, or `*/N` with `N` from 1 to 59. An hour field is valid if it is `*`, a plain integer from 0 to 23, or `*/N` with `N` from 1 to 23.\n\nExample output shape for a bad file:\n\n```text\n4: bad-minute\n6: unescaped-percent\n9: too-few-fields\n```\n\nA clean crontab produces no output at all and the script still exits 0.",
+  "requirements": [
+    "Read the crontab path from `$1` and report problems using the original line numbers.",
+    "Ignore blank lines, comment lines (even with leading spaces) and `NAME=value` environment assignments.",
+    "Check in order: too few fields, minute validity, hour validity, unescaped percent — at most one line of output per job.",
+    "Print nothing for a clean file and exit with status 0 in all normal cases."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Use `awk` with multiline rules and `NR` for the line number. For the assignment check, a pattern like `$0 ~ /^[ \\t]*[A-Za-z_][A-Za-z0-9_]*=/` catches `SHELL=`, `PATH=`, `MAILTO=` and similar lines.",
+    "Write a helper function `valid(expr, max)` that returns 1 for `*`, for a number `0..max`, and for `*/N` with `1 <= N <= max`. Strip `*/` with `sub(/^\\*\\//, \"\", expr)` before converting to a number.",
+    "Join fields 6..NF into `cmd` before testing the percent sign. The ERE `/(^|[^\\\\])%/` matches a `%` at the start of the command or one whose previous character is not a backslash."
+  ],
+  "solution_explanation": "The `awk` program defines a `valid(expr, max)` helper, skips blank, comment and assignment lines, then applies the four checks in priority order with `next` so that each job yields at most one diagnostic. `NR` keeps the original line numbers. The checker runs it on a file containing every failure type plus an escaped percent that must not be flagged, and on a clean file that must produce no output."
+}

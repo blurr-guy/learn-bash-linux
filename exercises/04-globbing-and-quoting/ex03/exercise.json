@@ -1,0 +1,20 @@
+{
+  "id": "04-globbing-and-quoting/ex03",
+  "num": 3,
+  "title": "Read lines literally in brackets",
+  "difficulty": "Medium",
+  "minutes": 8,
+  "prompt": "Write a script that reads stdin line by line without any expansion or interpretation, echoes each line unchanged inside angle brackets `<...>`, and finally prints `lines=<count>`.\n\nExample: input `a  b` then `$HOME *` produces:\n\n```text\n<a  b>\n<$HOME *>\nlines=2\n```\n\nRules:\n- Preserve leading and trailing spaces, backslashes, quotes, glob characters and `$`.\n- An empty line produces `<>` and still counts.\n- A final line without a trailing newline is still processed (the checker uses newline-terminated input, but write the loop correctly).\n- Exit 0.",
+  "requirements": [
+    "Each input line appears between `<` and `>`, byte-for-byte unchanged.",
+    "Leading/trailing whitespace, backslashes and `$` survive; empty lines print `<>`.",
+    "The last line is `lines=N` counting every input line."
+  ],
+  "fixtures": [],
+  "hints": [
+    "`while IFS= read -r line || [ -n \"$line\" ]; do ... done` avoids trimming and handles a final unterminated line.",
+    "Use `printf '<%s>\\n' \"$line\"` so the data is never interpreted as a format or option.",
+    "Increment a counter in the loop and print `lines=%d` after it."
+  ],
+  "solution_explanation": "`IFS=` keeps leading and trailing whitespace, `-r` stops backslash processing and quoting `\"$line\"` passes the data as a literal argument to printf, whose `%s` format prints it unchanged. The `|| [ -n \"$line\" ]` guard handles EOF without a newline."
+}

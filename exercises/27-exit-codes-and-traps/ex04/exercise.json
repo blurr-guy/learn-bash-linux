@@ -1,0 +1,20 @@
+{
+  "id": "27-exit-codes-and-traps/ex04",
+  "num": 4,
+  "title": "Signal trap demonstration",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `signal-demo.sh SIGNAL` supporting SIGNAL values `HUP`, `INT` and `TERM`. Install a trap for the chosen signal that prints `caught=<SIGNAL>` on stdout and exits with the conventional status 128+signal number (HUP=1 -> 129, INT=2 -> 130, TERM=15 -> 143). Then the script sends that signal to itself with `kill -s <SIGNAL> $$`. If the signal were ignored, the script must not reach a final line that prints `missed`. Any other argument or wrong argument count prints `usage: signal-demo.sh SIGNAL` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "Each supported signal prints `caught=<SIGNAL>` and exits with 129, 130 or 143 respectively.",
+    "The fallback line after kill prints `missed` only if the trap failed to fire.",
+    "Unsupported or missing arguments exit 2 with usage and no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and use a `case $1 in HUP) ... ;; INT) ... ;; TERM) ... ;; *) usage ;; esac`.",
+    "Set a trap per signal, e.g. `trap 'echo caught=INT; exit 130' INT`.",
+    "Send with `kill -s \"$sig\" $$`; after it print `missed` and exit 1 as a safeguard."
+  ],
+  "solution_explanation": "The trap runs when the process receives the signal sent to its own PID. Exiting with 128+signal inside the trap makes the status conventional and deterministic, while the line after kill only executes if trapping failed."
+}

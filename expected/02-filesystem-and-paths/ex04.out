@@ -1,0 +1,16 @@
+largest: error.log
+smallest: run.log
+reverse:
+run.log
+error.log
+app2.log
+app1.log
+classified:
+README.md
+docs/
+empty-dir/
+logs/
+projects/
+scripts/
+tmp/
+count: 4

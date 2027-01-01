@@ -1,0 +1,20 @@
+{
+  "id": "34-c-vi-and-gcc/ex05",
+  "num": 5,
+  "title": "Warning gate",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `warning-gate.sh FILE` that checks a C source file with `gcc -std=c11 -Wall -Wextra -Werror -fsyntax-only FILE`. If the file compiles cleanly, print `clean` on stdout and exit 0. If gcc reports any warning or error, suppress gcc's diagnostics, print `warned` on stdout and exit 1. Wrong argument count prints `usage: warning-gate.sh FILE` on stderr and exits 2 with no stdout. If FILE does not exist, is not a regular file or is unreadable, print `warning-gate.sh: cannot read: <FILE>` on stderr and exit 1 with no stdout. Do not create object or executable files.",
+  "requirements": [
+    "A clean C file prints `clean` and exits 0.",
+    "Files with an unused variable or printf format mismatch print only `warned` and exit 1, with no compiler diagnostics on stderr.",
+    "Missing files and directories produce the cannot-read message with exit 1; missing arguments produce usage with exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and non-empty FILE, then test `[ -f \"$file\" ] && [ -r \"$file\" ]`; on failure print the cannot-read message to stderr and exit 1.",
+    "Run gcc inside an `if`: `if gcc -std=c11 -Wall -Wextra -Werror -fsyntax-only \"$file\" 2>/dev/null; then echo clean; else echo warned; exit 1; fi`.",
+    "Make sure the gcc check happens only after the readability check so a missing file reports `cannot read` rather than being reported as a syntax warning."
+  ],
+  "solution_explanation": "Redirecting gcc's stderr keeps the gate's output machine-readable while still giving a reliable exit status: zero means no warnings or errors, non-zero means at least one diagnostic. Running gcc in the `if` condition disables `set -e` for that command, so the non-zero status can be handled explicitly. Checking readability first separates caller mistakes from source problems."
+}

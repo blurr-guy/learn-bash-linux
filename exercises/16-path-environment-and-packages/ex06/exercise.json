@@ -1,0 +1,20 @@
+{
+  "id": "16-path-environment-and-packages/ex06",
+  "num": 6,
+  "title": "Prepend a directory to PATH safely",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `prepend-path.sh BASEPATH DIR` that prints one line `PATH=<result>`. Normalize DIR by collapsing repeated slashes and removing trailing slashes (except DIR `/` stays `/`). Split BASEPATH on `:`, drop empty entries, drop every entry equal to the normalized DIR, and place the normalized DIR first, joining all remaining entries with single colons. Print `PATH=DIR` if nothing remains. Wrong argument count prints `usage: prepend-path.sh BASEPATH DIR` on stderr and exit 2. An empty DIR or a DIR containing `:` prints `prepend-path.sh: invalid DIR` on stderr and exit 2.",
+  "requirements": [
+    "Repeated slashes collapse, trailing slashes are removed, and `/` is preserved.",
+    "Empty BASEPATH entries disappear; all existing occurrences of DIR are removed before prepending it.",
+    "DIR containing a colon or empty DIR is rejected; the result is a single PATH= line."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$#` and reject empty or colon-containing DIR.",
+    "Collapse `//` with `while [[ $dir == *//* ]]; do dir=${dir//\\/\\//\\/}; done`, then strip trailing slashes while len > 1.",
+    "Split BASEPATH and build `result=$dir`; append each non-empty entry not equal to `$dir`; print `PATH=$result`."
+  ],
+  "solution_explanation": "Parameter expansion can normalize slashes without external tools. Building the result incrementally from an array produced by `IFS=: read -r -a` preserves entry order, removes duplicates and skips empties safely even with spaces in entries."
+}

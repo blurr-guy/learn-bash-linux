@@ -1,0 +1,20 @@
+{
+  "id": "36-c-memory-management/ex02",
+  "num": 2,
+  "title": "Growing stdin statistics",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `stdin-stats.sh` that takes no arguments, compiles a C program, and feeds it standard input. The input contains whitespace-separated signed decimal integers (possibly none). The C program must read integers until EOF into a dynamically growing array: start with a small capacity, use `malloc`/`realloc` with a temporary pointer and doubling capacity whenever full, check allocation failures, and free the array before exiting. After EOF print `count=<n> sum=<sum> min=<min> max=<max>`; for empty input print `count=0 sum=0 min=0 max=0`. Use `long long` for values and totals. Compile with `gcc -std=c11 -Wall -Wextra -Werror`; if the compiled program fails, propagate its non-zero status. Passing any argument prints `usage: stdin-stats.sh` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "Empty stdin prints `count=0 sum=0 min=0 max=0`; a single negative value sets count, sum, min and max correctly.",
+    "Mixed positive and negative numbers and inputs with more values than the initial capacity print the right count, sum, min and max.",
+    "Any command-line argument prints the usage line on stderr and exits 2 with no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 0`. Write a C program that starts with capacity 4 and `long long *values = malloc(cap * sizeof *values);`; when full, double capacity via `realloc` into a temporary and free on failure.",
+    "Loop `while (scanf(\"%lld\", &v) == 1)`. Track `count`, `sum`, `min` and `max`; if `scanf` returns a value other than 1 and not `EOF`, print an error to stderr and exit 2.",
+    "Print the summary with `%zu` for `count` and `%lld` for the other fields, free the array, and run the compiled binary directly so it reads the script's stdin."
+  ],
+  "solution_explanation": "`scanf(\"%lld\", &v)` skips leading whitespace and returns 1 per successful conversion, so the loop ends cleanly at EOF. Capacity doubling avoids quadratic copying while `realloc` into a temporary keeps the original array safe if allocation fails. Computing min and max from zero initial values would be wrong for negative-only input, so initialize them from the first value or check `count`."
+}

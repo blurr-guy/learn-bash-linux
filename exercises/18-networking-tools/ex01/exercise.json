@@ -1,0 +1,20 @@
+{
+  "id": "18-networking-tools/ex01",
+  "num": 1,
+  "title": "Hosts file lookup",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `hosts-lookup.sh FILE NAME` that reads a hosts-format file and prints the first mapping for an exact hostname match.\n\n- Lines that are blank or whose first non-space character is `#` are ignored.\n- Fields are separated by spaces or tabs: the first field is the IP address, the remaining fields before any `#` are hostnames/aliases.\n- If NAME matches any alias exactly, print `<ip> <NAME>` on stdout and exit 0 (first match wins).\n- If not found, print `hosts-lookup.sh: not found: <NAME>` on stderr and exit 1.\n- Wrong argument count: print `usage: hosts-lookup.sh FILE NAME` on stderr and exit 2.",
+  "requirements": [
+    "A matching name prints its IP and the requested name on one line, exit 0.",
+    "Comments (whole-line or trailing) are ignored; matching is exact, not a substring match.",
+    "Missing name exits 1 with the not-found message; wrong usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Check `$#` first, then run `awk -v want=\"$2\"` on the file.",
+    "Skip comment lines with `/^[[:space:]]*#/ { next }`; loop over fields 2..NF for each line.",
+    "Stop searching at a field beginning with `#`, use `exit` on a match, and report not found in an `END` block when your flag is unset."
+  ],
+  "solution_explanation": "awk reads the hosts file record by record. The inner loop compares whole fields, so `web1` does not match `web10.example.com`. The `found` flag survives the early `exit` and tells `END` whether to print the error and set the exit status to 1."
+}

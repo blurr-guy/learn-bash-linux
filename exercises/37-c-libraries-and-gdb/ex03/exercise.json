@@ -1,0 +1,20 @@
+{
+  "id": "37-c-libraries-and-gdb/ex03",
+  "num": 3,
+  "title": "Object symbol report",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `object-symbols.sh SRC` that compiles a C source file to an object without linking and reports its defined global code and data symbols. Validate one non-empty argument, else print `usage: object-symbols.sh SRC` on stderr and exit 2 with no stdout. If SRC is missing, not a regular file or unreadable print `object-symbols.sh: cannot read: <SRC>` on stderr and exit 1 with no stdout. Compile SRC with `gcc -std=c11 -Wall -Wextra -Werror -c SRC -o TMP/obj.o` in a temporary directory cleaned on exit; if compilation fails suppress compiler diagnostics and print `object-symbols.sh: compile failed: <SRC>` on stderr and exit 1 with no stdout. Use `nm -g --defined-only` on the object, keep only symbols whose type is one of `T`, `D`, `B` or `R`, and print one line `<type> <name>` per symbol sorted in C byte order by symbol name. If there are no such symbols print no symbol lines; finally print `count=<n>` and exit 0.",
+  "requirements": [
+    "A source with two functions prints `T alpha`, `T beta`, then `count=2`; a source with functions and an initialized global prints symbols ordered by name, including `D counter`.",
+    "Static helper functions are not listed because they are not global symbols; a source with only a public function prints one line; a source with no external symbols prints only `count=0`.",
+    "A syntax error prints the compile-failed message with exit 1 and empty stdout; missing files or directories print cannot-read with exit 1; wrong arguments exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and non-empty SRC, then `[ -f \"$src\" ] && [ -r \"$src\" ]`. Create a temp dir with an EXIT trap.",
+    "Compile with `if ! gcc -std=c11 -Wall -Wextra -Werror -c \"$src\" -o \"$tmp/obj.o\" 2>/dev/null; then ...; fi`.",
+    "Collect `nm -g --defined-only \"$tmp/obj.o\" | awk '$2 ~ /^[TDBR]$/ {print $2 \" \" $3}' | LC_ALL=C sort -k2,2 -k1,1` into a variable; print it if non-empty, count its lines, and print `count=<n>`."
+  ],
+  "solution_explanation": "`nm -g --defined-only` lists only external definitions, so static helpers disappear from the report. Filtering on the type column keeps code, data, BSS and read-only symbols while excluding debug or special markers. Sorting with explicit field keys makes output deterministic regardless of nm's default ordering, and storing the filtered output lets the script count lines without an extra temporary file."
+}

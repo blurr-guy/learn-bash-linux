@@ -1,0 +1,20 @@
+{
+  "id": "31-real-data-csv-logs-json/ex03",
+  "num": 3,
+  "title": "Access log summary",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `log-summary.sh FILE` that summarises an access log whose non-empty lines follow the lesson format: client IP in field 1, status code in field 9 (whitespace-separated). Strip a trailing carriage return from each line first. Print `requests=<number of lines>`; then for each distinct status code print `status=<code> count=<n>` in ascending numeric code order; then if there was at least one request print `top=<ip> <count>` where `<ip>` is the client with the most requests, breaking ties by the lexicographically smallest IP in C byte order. For an empty file print only `requests=0`. Exit 0 on success. If FILE is missing, not a regular file or unreadable print `log-summary.sh: cannot read: <FILE>` on stderr and exit 1 with no stdout; wrong argument count prints `usage: log-summary.sh FILE` on stderr and exits 2.",
+  "requirements": [
+    "Requests and statuses are counted correctly; status lines are ordered by numeric code even when log order differs.",
+    "The top client is the most frequent IP, with ties resolved by the smallest IP string in byte order.",
+    "Empty files print only `requests=0`; CRLF lines work; missing files exit 1; usage errors exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments and readability; then run one awk program over the file.",
+    "In awk strip `\\r` with `sub(/\\r$/, \"\")`, increment `n`, `status[$9]`, `ip[$1]`, and track the best IP using `ip[$1] > best || (ip[$1] == best && $1 < top)`.",
+    "In END print `requests`, sort status keys with a small insertion sort on numeric value, print each `status=...`, then print `top=...` only when `n > 0`."
+  ],
+  "solution_explanation": "One awk pass keeps memory proportional to the number of distinct IPs and statuses rather than log length. A numeric insertion sort over the status keys makes output deterministic without relying on gawk-only sorting extensions, and comparing counts plus the IP string implements the tie rule."
+}

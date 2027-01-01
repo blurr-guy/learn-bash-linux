@@ -1,0 +1,20 @@
+{
+  "id": "07-pipes-and-filters/ex02",
+  "num": 2,
+  "title": "Word frequency, most common first",
+  "difficulty": "Medium",
+  "minutes": 9,
+  "prompt": "Write a script that reads whitespace-separated words from stdin and prints each distinct word with its count on one line:\n\n```text\n<word> <count>\n```\n\nSort by count **descending**; break ties by word in ascending byte order (LC_ALL=C). Words are case-sensitive. Runs of spaces, tabs and newlines all separate words. Empty input prints nothing. Exit 0.",
+  "requirements": [
+    "Each distinct word appears once as `word count`.",
+    "Higher counts come first; equal counts are ordered by ascending byte order.",
+    "Empty input produces no output and status 0."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Convert whitespace runs to newlines with `tr -s '[:space:]' '\\n'`, then remove blank lines.",
+    "Build counts with `LC_ALL=C sort | uniq -c`.",
+    "Sort the counts with `LC_ALL=C sort -k1,1nr -k2,2`, then `awk '{ print $2, $1 }'` to put the word first."
+  ],
+  "solution_explanation": "`tr -s '[:space:]' '\\n'` both squeezes and splits whitespace, so each word becomes its own line. Piping through sort, `uniq -c` and a two-key sort gives count-descending with deterministic byte-order ties; awk swaps the uniq columns into `word count` order."
+}

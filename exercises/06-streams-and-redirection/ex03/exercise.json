@@ -1,0 +1,20 @@
+{
+  "id": "06-streams-and-redirection/ex03",
+  "num": 3,
+  "title": "Capture stderr in a log",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script that sends its own error output into `errors.log` while its normal output stays on stdout. It must print, in order:\n\n1. `start` on stdout\n2. `warning: disk low` on stderr\n3. `done` on stdout\n\nAfter the script finishes, `errors.log` must contain the warning line, and nothing may appear on the script's own stderr.",
+  "requirements": [
+    "stdout is exactly `start` followed by `done`.",
+    "stderr of the script itself is empty.",
+    "`errors.log` exists and contains `warning: disk low`."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Redirect fd 2 for the rest of the script with `exec 2>errors.log` before printing the warning.",
+    "`exec` with only redirections changes the shell's own descriptors permanently for that script.",
+    "Then a plain `echo \"warning: disk low\" >&2` writes into the log."
+  ],
+  "solution_explanation": "`exec 2>errors.log` opens the file on fd 2 for the remainder of the shell, so later `>&2` output is captured. stdout (fd 1) is untouched and stays on the terminal."
+}

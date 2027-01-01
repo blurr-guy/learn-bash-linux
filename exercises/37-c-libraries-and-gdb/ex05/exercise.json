@@ -1,0 +1,20 @@
+{
+  "id": "37-c-libraries-and-gdb/ex05",
+  "num": 5,
+  "title": "Versioned shared library",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `shared-version.sh DIR MAJOR` that builds a versioned shared library and program in DIR. MAJOR must be a decimal digit 1–9; leading zeros before a single non-zero digit are allowed (for example 01). If DIR exists as a non-directory or cannot be created print `shared-version.sh: cannot create: <DIR>` on stderr and exit 1 with no stdout. Write `DIR/include/calc.h` declaring `int calc_magic(void);`, `DIR/calc.c` defining `int calc_magic(void) { return 42 + CALC_MAJOR; }`, and `DIR/main.c` printing `major=<CALC_MAJOR> magic=<calc_magic()>`. Compile `calc.c` with `-fPIC -DCALC_MAJOR=<MAJOR>` into `DIR/build/calc.o`, link it into `DIR/lib/libcalc.so.<MAJOR>` with `-shared -Wl,-soname,libcalc.so.<MAJOR>`, create a relative symlink `DIR/lib/libcalc.so -> libcalc.so.<MAJOR>`, compile `main.c` with `-DCALC_MAJOR=<MAJOR>`, link `DIR/app` with `-L DIR/lib -lcalc` after the main object, and run it with `LD_LIBRARY_PATH=DIR/lib`. Use `gcc -std=c11 -Wall -Wextra -Werror`; if any compile/link step fails suppress output and print `shared-version.sh: build failed: <DIR>` on stderr and exit 1 with no stdout. Leave project files and library in DIR. Wrong argument count, empty DIR or invalid MAJOR prints `usage: shared-version.sh DIR MAJOR` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "MAJOR=1 prints `major=1 magic=43`; MAJOR=2 prints `major=2 magic=44`; leading-zero `03` prints `major=3 magic=45`.",
+    "The library file `libcalc.so.1` (or matching version), symlink `libcalc.so`, object, header/source files and executable exist; readelf shows SONAME and app NEEDED matching the version; LD_LIBRARY_PATH resolves it at runtime.",
+    "MAJOR values 0, 10, letters and missing arguments print usage with exit 2; a plain file as DIR prints cannot-create with exit 1 and empty stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 2`, non-empty DIR and `^0*([1-9])$`; set `major=$((10#${BASH_REMATCH[1]}))`. Check/create DIR and subdirectories include, lib, build.",
+    "Write `calc.c` using `#ifndef CALC_MAJOR #error ... #endif` or assume `-DCALC_MAJOR` is passed; write `main.c` with `#ifndef CALC_MAJOR` default. Compile with `-DCALC_MAJOR=\"$major\"`.",
+    "Build shared object with soname `libcalc.so.$major`, symlink `ln -sf \"libcalc.so.$major\" \"$dir/lib/libcalc.so\"`, link app `-L\"$dir/lib\" -lcalc`, and run `LD_LIBRARY_PATH=\"$dir/lib\" \"$dir/app\"`."
+  ],
+  "solution_explanation": "Embedding MAJOR via `-D` lets the same sources produce different library versions whose behavior reflects the version macro, and the soname ties the runtime dependency to the exact file name. The development symlink is separate from the versioned soname just as in real packaging. Checking SONAME and NEEDED with readelf verifies the metadata that the loader actually uses."
+}

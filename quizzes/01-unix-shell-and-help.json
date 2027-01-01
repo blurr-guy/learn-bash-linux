@@ -1,0 +1,165 @@
+{
+  "module": "01-unix-shell-and-help",
+  "title": "Unix, the Shell, and Getting Help — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "Kernel vs shell",
+      "prompt": "Which statement best describes the **kernel**?",
+      "options": [
+        "A program that reads your commands, expands variables and prints a prompt",
+        "The core of the operating system that manages processes, memory, files and devices",
+        "A window that displays text and sends your keystrokes to a program",
+        "The collection of utilities such as `ls`, `grep` and `awk`"
+      ],
+      "answer": 1,
+      "explanation": "The kernel is the only layer that talks directly to the hardware: it schedules processes, manages memory, runs the file system and enforces permissions. Option A describes the shell, option C a terminal emulator, and option D the user-space utilities."
+    },
+    {
+      "id": "q02",
+      "type": "truefalse",
+      "topic": "UNIX and Linux",
+      "prompt": "Linux is a UNIX-certified operating system.",
+      "answer": false,
+      "explanation": "Linux began in 1991 as a kernel written from scratch by Linus Torvalds and is combined with GNU tools to form GNU/Linux. It is UNIX-like and largely POSIX-compatible, but it is not UNIX-certified; macOS is the UNIX-certified system you are likely to meet."
+    },
+    {
+      "id": "q03",
+      "type": "order",
+      "topic": "The command cycle",
+      "prompt": "Put the steps of the command cycle in the order the shell performs them.",
+      "items": [
+        "You type a command and press Enter",
+        "The shell parses the line and performs expansions",
+        "The shell looks up the command: a builtin, or a file found on PATH",
+        "The kernel creates a process and loads the program",
+        "The program runs, exits with a status stored in $?, and the prompt returns"
+      ],
+      "explanation": "The shell first reads and parses the line (expanding variables, command substitutions and wildcards), then decides whether the name is a builtin, keyword or external file. For an external command it asks the kernel to create a process and load the program. When the program exits, its status lands in $? and the shell prints the next prompt."
+    },
+    {
+      "id": "q04",
+      "type": "mcq",
+      "topic": "Command anatomy",
+      "prompt": "In the command `ls -lh /var/log`, which part is which?",
+      "options": [
+        "Command: `ls` · Options: `-l` and `-h` · Argument: `/var/log`",
+        "Command: `ls -lh` · Options: none · Argument: `/var/log`",
+        "Command: `ls` · Option: the single flag `-lh` · Arguments: `/var` and `/log`",
+        "Command: `ls` · Options: `/var/log` · Argument: `-lh`"
+      ],
+      "answer": 0,
+      "explanation": "`ls` is the command, `-lh` packs the two short options `-l` (long listing) and `-h` (human-readable sizes), and `/var/log` is the single argument the command acts on. A path is never split at its own slash, and options change behaviour rather than naming the target."
+    },
+    {
+      "id": "q05",
+      "type": "output",
+      "topic": "Builtins",
+      "prompt": "What does this command print?",
+      "code": "type -t cd",
+      "codeLang": "bash",
+      "accept": [
+        "builtin"
+      ],
+      "placeholder": "type your answer",
+      "explanation": "`cd` must run inside the shell process so that it can change the shell's own working directory, so it is a shell builtin. `type -t` prints only the type word: `builtin`, `keyword`, `file`, `alias` or `function`."
+    },
+    {
+      "id": "q06",
+      "type": "multi",
+      "topic": "Builtins vs external commands",
+      "prompt": "Which of these names are shell builtins in Bash? (Select all that apply.)",
+      "options": [
+        "`cd`",
+        "`pwd`",
+        "`ls`",
+        "`echo`",
+        "`date`"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "`cd`, `pwd` and `echo` are builtins implemented inside Bash. `ls` and `date` are external programs stored as files and found by searching the directories in `PATH`."
+    },
+    {
+      "id": "q07",
+      "type": "output",
+      "topic": "date formatting",
+      "prompt": "What does this command print?",
+      "code": "date -u -d '2026-12-19' '+%j'",
+      "codeLang": "bash",
+      "accept": [
+        "353"
+      ],
+      "placeholder": "type the number",
+      "explanation": "`%j` is the day of the year (001–366). 2026 is not a leap year, and 19 December is day 353. `-u` works in UTC and `-d '2026-12-19'` describes that fixed date instead of today, so the output does not depend on the clock or time zone."
+    },
+    {
+      "id": "q08",
+      "type": "fill",
+      "topic": "Finding help",
+      "prompt": "Which command searches the one-line summaries of manual pages for a keyword such as `calendar`?",
+      "accept": [
+        "apropos",
+        "apropos calendar",
+        "man -k",
+        "man -k calendar"
+      ],
+      "placeholder": "command name",
+      "explanation": "`apropos keyword` searches manual page summaries and is equivalent to `man -k keyword`. Use `whatis name` (or `man -f name`) when you already know the command name and want its one-line description."
+    },
+    {
+      "id": "q09",
+      "type": "truefalse",
+      "topic": "which vs type",
+      "prompt": "`which cd` prints nothing even though `cd` works, because `which` only searches `PATH` for external programs.",
+      "answer": true,
+      "explanation": "`which` is an old external program that knows only about files in `PATH`. `cd` is a shell builtin, not a file on `PATH`, so `which` finds nothing. Use `type cd` (which knows about builtins, aliases, functions and keywords) or the portable `command -v cd`."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "date formatting",
+      "prompt": "Which command prints `19-12-2026` for 19 December 2026, no matter which time zone the computer is set to?",
+      "options": [
+        "`date '+%d-%m-%Y'`",
+        "`date -u -d '2026-12-19' '+%d-%m-%Y'`",
+        "`date -u -d '2026-12-19' '+%m-%d-%Y'`",
+        "`date -u -d '2026-12-19' '+%Y-%d-%m'`"
+      ],
+      "answer": 1,
+      "explanation": "`-u` fixes the time zone to UTC, `-d '2026-12-19'` selects that date, and `%d-%m-%Y` puts day first, then month, then year. Option A formats today's date, option C produces `12-19-2026`, and option D produces `2026-19-12`."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Manual sections",
+      "prompt": "You want the manual page that describes the **file format** of `/etc/passwd`. Which command opens it?",
+      "options": [
+        "`man passwd`",
+        "`man 1 passwd`",
+        "`man 5 passwd`",
+        "`help passwd`"
+      ],
+      "answer": 2,
+      "explanation": "Manual pages are grouped into numbered sections. Section 5 holds file formats and configuration files, so `man 5 passwd` describes the fields of `/etc/passwd`. `man passwd` and `man 1 passwd` open section 1, the password-changing command, and `help` is for shell builtins only."
+    },
+    {
+      "id": "q12",
+      "type": "output",
+      "topic": "Quoting",
+      "prompt": "What does this command print?",
+      "code": "echo 'Single quotes keep $HOME literal'",
+      "codeLang": "bash",
+      "accept": [
+        "Single quotes keep $HOME literal"
+      ],
+      "caseSensitive": true,
+      "placeholder": "type the exact output",
+      "explanation": "Single quotes preserve every character literally, so `$HOME` is printed as the five characters `$HOME` instead of being expanded to a directory path. Double quotes would expand the variable, and no quotes would still expand it after word splitting."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "23-conditionals/ex03",
+  "num": 3,
+  "title": "File kind classifier",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `kind.sh PATH...` that prints `<PATH>: link`, `dir`, `file`, `other`, or `missing` for each argument in order. Check symlinks first (including dangling ones), then directories, regular files, other existing types, then missing. No arguments prints `usage: kind.sh PATH...` on stderr and exits 2.",
+  "requirements": [
+    "Symlinks are reported as link whether or not their target exists.",
+    "Directories are dir, regular files file, other existing entries other.",
+    "Paths that do not exist are missing; each argument produces one line."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Loop `for p in \"$@\"; do`; test `-L` before `-e`/`-d`.",
+    "Order: `-L`, `-d`, `-f`, `-e`, else missing.",
+    "Guard empty `$#` with a usage message and exit 2."
+  ],
+  "solution_explanation": "Tests have an intentional priority: `-L` detects dangling symlinks that `-e` would miss. Each branch prints the original path, and the default is missing."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "01-unix-shell-and-help/ex01",
+  "num": 1,
+  "title": "Who and where am I?",
+  "difficulty": "Easy",
+  "minutes": 5,
+  "prompt": "Every terminal session starts with three questions: *Which account am I using? What is its numeric user ID? Which directory am I standing in?* In this exercise your script answers all three, one per line, so the output works on any machine and for any user.\n\nExpected shape of the output (these are example values — your checker compares against **your** real account and directory):\n\n```text\nstudent\n1001\n/home/student\n```",
+  "requirements": [
+    "Print exactly three lines and nothing else.",
+    "Line 1 is your username, produced with `whoami`.",
+    "Line 2 is your numeric user ID, produced with `id -u`.",
+    "Line 3 is the absolute path of the current directory, produced with `pwd`."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Three separate commands answer the three questions. Your script needs one command per line, in the order username, numeric UID, directory.",
+    "`whoami` prints the name, `id -u` prints only the number, and `pwd` prints the working directory. Run each one in your terminal first and compare with the example shape.",
+    "Your whole script is three lines: `whoami`, then `id -u`, then `pwd`. Do not add labels or extra `echo` lines — the checker expects exactly three lines."
+  ],
+  "solution_explanation": "Each command writes one line to standard output with no decoration. The checker compares line 1 with `whoami`, line 2 with `id -u` and line 3 with the scratch directory the script runs in, so the same script passes for any user on any machine."
+}

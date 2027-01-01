@@ -1,0 +1,46 @@
+{
+  "id": "05-permissions-and-users",
+  "num": 5,
+  "part": "A",
+  "title": "Permissions, Users, and Ownership",
+  "tagline": "Read a mode string at a glance, set it with chmod, understand umask, ownership and special bits, and audit a filesystem without ever needing root.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "objectives": [
+    "Explain how UNIX decides access from the owner, group and other permission classes.",
+    "Translate between symbolic permission strings and octal modes, and set either with chmod.",
+    "Predict the mode of newly created files and directories from the current umask.",
+    "Describe ownership, groups, sudo and the least-privilege principle.",
+    "Explain setuid, setgid and the sticky bit, including their security risks.",
+    "Audit a directory for unsafe permissions with find -perm and fix them safely."
+  ],
+  "prerequisites": [
+    "03-files-inodes-and-links"
+  ],
+  "sections": [
+    {
+      "file": "01-identity-and-the-permission-model.md",
+      "title": "Identity, Ownership, and the Permission Model"
+    },
+    {
+      "file": "02-reading-modes-and-chmod.md",
+      "title": "Reading Modes and Changing Them with chmod"
+    },
+    {
+      "file": "03-umask-ownership-and-sharing.md",
+      "title": "umask, Ownership, and Sharing Files with Groups"
+    },
+    {
+      "file": "04-special-bits-and-privilege.md",
+      "title": "Setuid, Setgid, the Sticky Bit, and Privilege"
+    },
+    {
+      "file": "05-accounts-and-authentication.md",
+      "title": "Accounts, Passwords, and Authentication"
+    },
+    {
+      "file": "06-permission-audits-cheatsheet.md",
+      "title": "Permission Audits, Common Mistakes, and Cheat Sheet"
+    }
+  ]
+}

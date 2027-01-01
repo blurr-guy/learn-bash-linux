@@ -1,0 +1,45 @@
+{
+  "id": "24-loops",
+  "num": 24,
+  "part": "B",
+  "title": "Loops",
+  "tagline": "Repeat work with for, while and until; control iterations with break and continue; stream files and find output safely.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "prerequisites": [
+    "23-conditionals"
+  ],
+  "objectives": [
+    "Iterate fixed lists, arguments and counters with for loops.",
+    "Repeat while or until conditions change without creating infinite loops.",
+    "Control nested loops with break and continue.",
+    "Read lines and NUL-separated file names safely in the current shell.",
+    "Choose the right loop shape and avoid subshell and splitting bugs."
+  ],
+  "sections": [
+    {
+      "file": "01-for-loops.md",
+      "title": "Repeating Work with for Loops"
+    },
+    {
+      "file": "02-while-and-until.md",
+      "title": "while and until Loops"
+    },
+    {
+      "file": "03-break-continue.md",
+      "title": "Controlling Loops with break and continue"
+    },
+    {
+      "file": "04-loops-over-lines-and-files.md",
+      "title": "Reading Lines and Finding Files Safely"
+    },
+    {
+      "file": "05-loop-patterns.md",
+      "title": "Accumulators, Indexed Loops and Choosing a Loop"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

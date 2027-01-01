@@ -1,0 +1,20 @@
+{
+  "id": "32-networking-from-scripts/ex02",
+  "num": 2,
+  "title": "Endpoint list validator",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `endpoint-list.sh FILE` that validates lines of the form `name host port` (whitespace-separated). Strip one trailing carriage return from each input line; skip empty lines and lines whose first character is `#`. Every other line must have exactly three fields: name matching `^[A-Za-z][A-Za-z0-9_-]*$`; host a dotted-decimal IPv4 address of four octets, each `0` or a non-zero digit followed by up to two digits, with value 0–255; and port a decimal integer from 1 to 65535 (leading zeros allowed, printed in canonical decimal). On the first invalid line print `endpoint-list.sh: bad line <line-number>: <cleaned line>` on stderr and exit 2 with no stdout; physical line numbers include blank and comment lines. On success print `count=<n>` followed by one `endpoint=http://<host>:<port>/<name>` line per entry in input order. If FILE is missing, not a regular file or unreadable print `endpoint-list.sh: cannot read: <FILE>` on stderr and exit 1 with no stdout; wrong argument count prints `usage: endpoint-list.sh FILE` on stderr and exits 2.",
+  "requirements": [
+    "Valid entries keep input order and leading-zero ports print in canonical decimal; blank and comment lines are skipped.",
+    "CRLF lines work; an empty or comments-only file prints only `count=0`.",
+    "Bad field counts, invalid IPv4 addresses, out-of-range or non-numeric ports and invalid names report the exact physical line number with exit 2 and no stdout; missing files exit 1; usage errors exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and readability. Read with `while IFS= read -r raw || [ -n \"$raw\" ]`, strip `\\r`, increment `n`.",
+    "Skip blank/`#` lines; parse with `read -r name host port extra <<< \"$line\"` and require `-n \"$name\"` and `-z \"${extra:-}\"` (also no leading/trailing whitespace issue since read trims).",
+    "For the host, test `^([0-9]{1,3}\\.){3}[0-9]{1,3}$`, split with `IFS=. read -r -a oct`, and check each with `[[ $o =~ ^(0|[1-9][0-9]{0,2})$ ]] && (( 10#$o <= 255 ))`. Port: `[[ $port =~ ^[0-9]+$ ]] && (( 10#$port >= 1 && 10#$port <= 65535 ))`. Append the constructed endpoint to an array, then print count and lines."
+  ],
+  "solution_explanation": "Reading with `IFS=` preserves the line for validation and exact error reporting. Splitting the host into four octets after a shape check lets arithmetic enforce 0–255 while the regex rejects leading zeros and signs; converting the port with `10#` avoids octal surprises. Storing validated endpoints in an array delays all stdout until the whole file is known good."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "07-pipes-and-filters/ex06",
+  "num": 6,
+  "title": "Totals by department from a CSV",
+  "difficulty": "Challenge",
+  "minutes": 15,
+  "prompt": "Write a script `sum-by-group.sh FILE` that reads a simple CSV file and totals amounts per department.\n\n- The first line of the file is the header `dept,amount` and is ignored. (If the file is empty or has only the header, print nothing.)\n- Each remaining non-blank line is `department,amount` with no quotes or commas inside fields; `amount` must be a non-negative integer (ASCII digits only; an optional trailing `\\r` is removed).\n- Blank lines (empty or whitespace-only) are skipped.\n- Output one line per department: `<department> <total>`, sorted by **total descending**, then by department name ascending in byte order (LC_ALL=C).\n- If any data line has a missing amount or a non-numeric amount, print `sum-by-group.sh: bad amount on line <N>: <value>` on stderr (N is the original 1-based line number) and exit 1 **without printing any report lines**.\n- Wrong argument count: print `usage: sum-by-group.sh FILE` on stderr and exit 2.\n- FILE missing or unreadable: print `sum-by-group.sh: cannot read: <FILE>` on stderr and exit 1.",
+  "requirements": [
+    "Departments are summed across all data lines and printed as `dept total` in total-descending, name-ascending order.",
+    "A header-only file or blank lines produce no output; a bad amount exits 1 with no stdout.",
+    "Missing arguments exit 2; unreadable files exit 1 with the specified message."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$#` and `[ -f ] && [ -r ]` before running awk.",
+    "In awk with `-F,`, skip the header on line 1 and blank lines; accumulate `sum[$1] += $2` after validating `$2` against `^[0-9]+$`.",
+    "On a bad line set a flag and report to `/dev/stderr`; in `END`, exit 1 without printing if the flag is set. Pipe valid output to `LC_ALL=C sort -k2,2nr -k1,1`."
+  ],
+  "solution_explanation": "awk with `-F,` does the grouping and validation in one pass. The `bad` flag suppresses report output in `END` and exit 1 propagates through the pipeline under `set -o pipefail`; sort orders the report by numeric total descending and then department byte order."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "07-pipes-and-filters/ex04",
+  "num": 4,
+  "title": "Top N words from a file or stdin",
+  "difficulty": "Hard",
+  "minutes": 12,
+  "prompt": "Write a script `top-words.sh N [FILE]` that prints the N most frequent whitespace-separated words as:\n\n```text\n<rank>. <word> <count>\n```\n\n- `N` must be a positive integer; otherwise print `usage: top-words.sh N [FILE]` on stderr and exit 2. Too many arguments (more than two) also print that usage and exit 2.\n- With no FILE, read stdin. With FILE, read that file (a FILE of `-` also means stdin).\n- Counting is case-sensitive; words are separated by runs of spaces, tabs or newlines.\n- Order by count descending, then word in ascending byte order (LC_ALL=C).\n- If fewer than N distinct words exist, print all of them.\n- A FILE that is not a readable regular file: print `top-words.sh: cannot read: <FILE>` on stderr and exit 1.",
+  "requirements": [
+    "Ranks start at 1 and lines have the form `rank. word count`.",
+    "Ties in count are broken alphabetically; too-large N prints fewer lines.",
+    "Bad N or too many arguments exits 2; an unreadable file exits 1 with the message."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -le 2` and `N` with `case`; if a file argument is present and not `-`, test `-f` and `-r`.",
+    "Use a brace group that cats the chosen input, piped into `tr`, `sed`, `sort`, `uniq -c`, and a two-key sort.",
+    "Limit the output in the final awk with `awk -v n=\"$N\" 'NR <= n { printf \"%d. %s %d\\n\", NR, $2, $1 }'` instead of `head`."
+  ],
+  "solution_explanation": "The brace group chooses the input source so the rest of the pipeline is identical for stdin and files. Counting with `tr`/`sort`/`uniq -c` and sorting with `-k1,1nr -k2,2` gives the ranking order; the final awk both formats and limits the output, avoiding a SIGPIPE from `head` under `pipefail`."
+}

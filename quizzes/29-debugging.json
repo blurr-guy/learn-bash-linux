@@ -1,0 +1,110 @@
+{
+  "module": "29-debugging",
+  "title": "Debugging — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "bash -n",
+      "prompt": "What does `bash -n script.sh` do?",
+      "options": [
+        "Runs the script with tracing",
+        "Checks syntax without executing commands",
+        "Removes comments from the script",
+        "Prints variable values"
+      ],
+      "answer": 1,
+      "explanation": "`-n` makes Bash read and parse the file for syntax errors only."
+    },
+    {
+      "id": "q02",
+      "type": "fill",
+      "topic": "stream",
+      "prompt": "Which stream does `bash -x` write trace lines to by default (one word)?",
+      "accept": [
+        "stderr",
+        "standard error",
+        "standard error stream"
+      ],
+      "explanation": "xtrace goes to stderr, keeping stdout clean."
+    },
+    {
+      "id": "q03",
+      "type": "mcq",
+      "topic": "PS4",
+      "prompt": "What does the `PS4` variable control?",
+      "options": [
+        "The interactive prompt",
+        "The prefix printed before each xtrace line",
+        "The error message format",
+        "The shell's PATH search"
+      ],
+      "answer": 1,
+      "explanation": "`PS4` is the xtrace prefix (default `+ `) and expands each time a trace line is printed."
+    },
+    {
+      "id": "q04",
+      "type": "truefalse",
+      "topic": "bash -v",
+      "prompt": "`set -v` prints shell input lines as they are read, before expansion, while `set -x` prints commands after expansion.",
+      "answer": true,
+      "explanation": "verbose (-v) echoes input; xtrace (-x) shows expanded commands."
+    },
+    {
+      "id": "q05",
+      "type": "output",
+      "topic": "CRLF",
+      "prompt": "What does `printf 'a\\r\\nb\\r\\n' | grep -c $'\\r'` print?",
+      "accept": [
+        "2",
+        "2\\n"
+      ],
+      "explanation": "Both lines contain a carriage return, so grep -c reports 2 matching lines."
+    },
+    {
+      "id": "q06",
+      "type": "mcq",
+      "topic": "CRLF shebang",
+      "prompt": "What happens when a script starts with `#!/bin/bash\\r` (CRLF line ending)?",
+      "options": [
+        "Bash ignores the carriage return",
+        "The interpreter path includes a carriage return, so the script cannot start correctly",
+        "The kernel strips the \\r automatically",
+        "Only the first command is skipped"
+      ],
+      "answer": 1,
+      "explanation": "The kernel looks for an interpreter literally named `bash\\r`, which does not exist."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "debugging tools",
+      "prompt": "Which are useful debugging techniques? Select all that apply.",
+      "options": [
+        "Run with `bash -x` or wrap a region in `set -x`",
+        "Inspect variables with `declare -p`",
+        "Use `trap ... ERR` with `$LINENO`",
+        "Wrap everything in `eval` to hide syntax errors"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Trace, inspect exact values and report failing lines; eval adds risk and hides nothing useful."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "debug workflow",
+      "prompt": "Put these debugging steps in a sensible order.",
+      "items": [
+        "Reproduce the failure deterministically",
+        "Check syntax with `bash -n`",
+        "Trace the suspicious region with `bash -x` or `PS4`",
+        "Fix the cause, then rerun with a regression test"
+      ],
+      "explanation": "Stable reproduction, quick syntax check, targeted tracing, then a fix backed by a test is a reliable loop."
+    }
+  ]
+}

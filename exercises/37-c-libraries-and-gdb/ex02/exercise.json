@@ -1,0 +1,20 @@
+{
+  "id": "37-c-libraries-and-gdb/ex02",
+  "num": 2,
+  "title": "Shared library builder",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `build-shared.sh DIR N` that creates a versioned shared-library project in DIR and runs it. Validate N as a decimal integer from 0 to 1000 (leading zeros allowed) and print its square. If DIR is an existing non-directory or cannot be created print `build-shared.sh: cannot create: <DIR>` on stderr and exit 1 with no stdout. Write `DIR/include/calc.h` declaring `int square(int n);`, `DIR/calc.c` defining it, and `DIR/main.c` printing `square=<N*N>` (compile N in as a macro `-DVALUE=<N>` or embed canonical N). Compile `calc.c` with `-fPIC` to `DIR/build/calc.o`, create `DIR/lib/libcalc.so.1` with `-shared -Wl,-soname,libcalc.so.1`, create the development symlink `DIR/lib/libcalc.so` pointing to `libcalc.so.1`, compile and link `DIR/main.o` with `-L DIR/lib -lcalc` into `DIR/app` (library after object), then run the program with `LD_LIBRARY_PATH=DIR/lib` so the loader finds the local library. Use `gcc -std=c11 -Wall -Wextra -Werror` and leave the project files in DIR. Wrong argument count, empty DIR or invalid N prints `usage: build-shared.sh DIR N` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "N=5 prints `square=25`, N=0 prints `square=0`, and leading zeros such as 0123 print square=15129.",
+    "The shared library `libcalc.so.1`, symlink `libcalc.so`, object, header, source files and executable exist; readelf shows SONAME `libcalc.so.1` in the library and NEEDED `libcalc.so.1` in the app.",
+    "Invalid or out-of-range N and wrong arguments print usage with exit 2; a plain file as DIR prints cannot-create with exit 1 and empty stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments and DIR as in exercise 1; parse N with `^0*([0-9]{1,4})$`, canonical `n=$((10#${BASH_REMATCH[1]}))`, reject above 1000. Create `$dir/include`, `$dir/lib`, `$dir/build`.",
+    "Write `calc.c` and `main.c` (use `-DVALUE=$n` with a default in main.c). Compile `calc.c` with `-fPIC -I\"$dir/include\" -c`, link `gcc -shared -Wl,-soname,libcalc.so.1 -o \"$dir/lib/libcalc.so.1\" ...`, then `ln -sf libcalc.so.1 \"$dir/lib/libcalc.so\"`.",
+    "Compile `main.c` with `-DVALUE=$n`, link with `-L\"$dir/lib\" -lcalc` after `main.o`, and run using `LD_LIBRARY_PATH=\"$dir/lib\" \"$dir/app\"`."
+  ],
+  "solution_explanation": "`-fPIC` makes the library object relocatable, and `-shared` with an explicit soname records the runtime name that dependent programs will request. The unversioned `libcalc.so` symlink is only for the link step; the loader follows the NEEDED soname to `libcalc.so.1` via LD_LIBRARY_PATH. Compiling the value as a macro through `-D` keeps main.c unchanged between invocations."
+}

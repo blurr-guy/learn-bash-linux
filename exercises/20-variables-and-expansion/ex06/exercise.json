@@ -1,0 +1,20 @@
+{
+  "id": "20-variables-and-expansion/ex06",
+  "num": 6,
+  "title": "Shell-quote arguments safely",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `quote-args.sh ARG...` that prints `count=<N>` followed by one line per argument containing that argument quoted as a safe POSIX shell word using single quotes: wrap in `'...'`, and represent every embedded single quote as `'\\''` (close quote, escaped quote, reopen quote). An empty argument prints as `''`. Arguments may contain any characters except newline. Print nothing to stderr and exit 0.",
+  "requirements": [
+    "The first line gives the argument count; each following line is a single-quoted shell word.",
+    "Spaces, dollar signs, backticks, globs and semicolons inside arguments are preserved literally inside the quotes.",
+    "Embedded single quotes use the `'\\''` sequence; an empty argument is `''`."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Print the count first with `printf 'count=%d\\n' \"$#\"`.",
+    "For each argument, replace every single quote using `q=${arg//\\'/\\'\\\\\\'\\'}` and print `printf \"'%s'\\n\" \"$q\"`.",
+    "Verify with a test argument like `it's` — the output must be `'it'\\''s'`."
+  ],
+  "solution_explanation": "Single quotes protect every character except a single quote. Replacing each `'` with close-quote, backslash-quote, open-quote yields a word that the shell parses back to the original argument, and printf prints the surrounding quotes literally."
+}

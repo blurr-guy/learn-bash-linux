@@ -1,0 +1,8 @@
+http://example.com/
+https://example.com/courses/unix
+https://sub.example.org:8443/path?q=bash&lang=en
+ftp://example.com/file.txt
+example.com/no-scheme
+https://EXAMPLE.com/CAPS
+http://192.0.2.10/status
+https://example.com/a/b/c.html#section-2

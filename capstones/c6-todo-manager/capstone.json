@@ -1,0 +1,77 @@
+{
+  "id": 6,
+  "slug": "c6-todo-manager",
+  "title": "Todo Manager in Pure Bash",
+  "summary": "Build `todo.sh`, a subcommand CLI for managing tasks in a pipe-delimited file: add, list, done, remove, search, stats, export — with associative arrays, functions and atomic writes.",
+  "scenario": "A student wants a dead-simple task list that works over SSH with no Node, no Python and no database. It must survive crashes, reject bad dates and priorities, and print reports that are easy to read or paste into a Markdown file.",
+  "level": "Advanced",
+  "minutes": 110,
+  "modules": [
+    "21-parameter-expansion",
+    "24-loops",
+    "25-arrays",
+    "26-functions",
+    "27-exit-codes-and-traps",
+    "30-script-safety-and-style"
+  ],
+  "brief": "brief.md",
+  "starterDir": "starter",
+  "starter": [
+    "todo.sh",
+    "todos.txt"
+  ],
+  "deliverables": [
+    "todo.sh — the todo manager CLI (pure Bash, executable)",
+    "README.md — commands, storage format, exit codes and examples",
+    "tests.sh — a scripted test of every subcommand against a temporary data file"
+  ],
+  "checklist": [
+    "`bash -n todo.sh` and `shellcheck todo.sh` are clean (or warnings are justified in comments)",
+    "`./todo.sh --help` and `./todo.sh help` print all subcommands, global options and exit codes, then exit 0",
+    "`add` creates a new task with the next free integer id, default status `open`, default priority `normal`, default due `-`, default tags `-`",
+    "`add` validates the title (non-empty, no `|`), `--priority` is high/normal/low, `--due` is a real `YYYY-MM-DD` date (not just eight digits), tags contain no `|` or spaces",
+    "`add` prints the new id; the record is visible in `list` immediately",
+    "`list` defaults to open tasks sorted by due date (dated before undated, then id) and supports `--all`, `--done`, `--sort id|priority|due`",
+    "`done ID` marks an existing open task done and reports it; an unknown or already-done id prints an error to stderr and exits non-zero without changing the file",
+    "`remove ID` deletes a task permanently; unknown ids are rejected",
+    "`search TEXT` matches case-insensitively in title and tags and prints matching rows",
+    "`stats --today YYYY-MM-DD` prints total, open, done, overdue (open with due before today), and counts per priority",
+    "`import FILE --today YYYY-MM-DD` converts the lab's 4-field `id|due|title|status` format into the tool's format without clobbering existing ids",
+    "`export --format tsv|md` writes the whole task list to stdout in the requested format, with Markdown checkboxes for done tasks",
+    "Every change is written to a temporary file in the same directory with `mktemp` and moved into place with `mv`; a failed write leaves the original intact and removes the temporary file",
+    "`TODO_FILE` and `--file FILE` both redirect storage, and paths containing spaces work",
+    "Associative arrays are used for id lookup or priority counts, and helper logic lives in functions with `local` variables"
+  ],
+  "rubric": [
+    {
+      "criterion": "Subcommand functionality",
+      "weight": 25,
+      "detail": "add, list, done, remove, search, stats, import and export all behave as specified, including sorting and filters."
+    },
+    {
+      "criterion": "Validation and exit codes",
+      "weight": 15,
+      "detail": "Bad titles, dates, priorities, tags, ids and arguments fail cleanly with stderr messages and documented exit codes; nothing is half-written."
+    },
+    {
+      "criterion": "Pure Bash arrays and functions",
+      "weight": 20,
+      "detail": "Records are loaded into indexed arrays and looked up/counted with associative arrays; functions are small, local and readable."
+    },
+    {
+      "criterion": "Safe file handling",
+      "weight": 15,
+      "detail": "Atomic writes, validation before writing, temp cleanup on failure, no word-splitting on titles with spaces, paths with spaces work."
+    },
+    {
+      "criterion": "Reports and usability",
+      "weight": 15,
+      "detail": "list/search/stats/export output is aligned and readable; --help is complete; error messages say what to fix."
+    },
+    {
+      "criterion": "Tests and documentation",
+      "weight": 10,
+      "detail": "tests.sh exercises every subcommand and exits non-zero on failure; README documents format, options and limits."
+    }
+  ]
+}

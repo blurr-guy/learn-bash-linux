@@ -1,0 +1,21 @@
+{
+  "id": "11-awk-text-processing/ex01",
+  "num": 1,
+  "title": "Total, average and highest",
+  "difficulty": "Easy",
+  "minutes": 5,
+  "prompt": "Your first awk report. The file `students.txt` in the scratch directory has six lines, each with a name, a branch and a mark:\n\n```text\nAmit CSE 85\nNeha IT 92\nRahul CSE 74\nPriya IT 88\nAnkit ECE 79\nRiya CSE 91\n```\n\nWrite a script that uses awk to print exactly these three lines:\n\n```text\ntotal 509\naverage 84.8333\nhighest 92\n```\n\nThe total is the sum of the marks, the average is the total divided by the number of students printed with four decimal places, and highest is the largest mark.",
+  "requirements": [
+    "Read the marks from `students.txt` with awk (do not hard-code 509, 84.8333 or 92).",
+    "Print exactly three lines in the order total, average, highest.",
+    "Use the formats `total %d`, `average %.4f` and `highest %d`.",
+    "Exit with status 0 and write nothing to standard error."
+  ],
+  "fixtures": ["students.txt"],
+  "hints": [
+    "Marks are the third field, `$3`. Add them to a variable in the per-record action, and print the result in an `END` block.",
+    "In `END`, `NR` is the number of records read, so the average is `total / NR`. A running maximum needs an `if` inside the action: `if ($3 > max) max = $3`.",
+    "One `printf` in `END` can print all three lines: `END { printf \"total %d\\naverage %.4f\\nhighest %d\\n\", total, total / NR, max }`. Run `awk` with the program in single quotes."
+  ],
+  "solution_explanation": "The awk program accumulates `total` and tracks the largest `$3` on each record. `END` runs once after all six records, when `NR` is 6, so `total / NR` is 509 / 6 = 84.83333… printed as 84.8333 by `%.4f`. The checker compares the three lines with expected/11-awk-text-processing/ex01.out."
+}

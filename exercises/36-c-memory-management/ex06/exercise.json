@@ -1,0 +1,20 @@
+{
+  "id": "36-c-memory-management/ex06",
+  "num": 6,
+  "title": "Heap line sorter",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `sort-lines.sh` taking no arguments that compiles and runs a C program to read all of standard input, store the lines on the heap, sort them in C byte order and print a report. Each line is read without a fixed maximum length using a buffer that grows with `realloc` as needed; reading stops at EOF and a final line without a trailing newline is still a line. Strip one trailing newline and then one trailing carriage return from each line; empty lines and lines containing spaces or tabs are kept as entries. Store each line in a dynamically allocated string, keep the pointers in a pointer array that grows by doubling with `realloc` (starting capacity 4), check every allocation, sort with `qsort` and `strcmp`, and free every line plus the pointer array before exit. Output one first line `count=<n>`, followed by one `line=<content>` line per sorted entry (so an empty line prints exactly `line=`). For empty input print only `count=0`. Use `size_t` counters and `%zu` formatting. Passing any argument prints `usage: sort-lines.sh` on stderr and exits 2 with no stdout. Compile with `gcc -std=c11 -Wall -Wextra -Werror`.",
+  "requirements": [
+    "Empty input prints only `count=0`; a few lines sort correctly and report the count.",
+    "Duplicates and blank lines are preserved: input `b`, blank, `a`, `b` prints `count=4` then `line=`, `line=a`, `line=b`, `line=b`.",
+    "Sorting uses C byte order (for example `Apple`, `Zoo`, `apple`), CRLF line endings are stripped, spaces and tabs inside lines are preserved, and any script argument prints usage with exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Write a helper `read_line(int *has)` returning `char *`: allocate capacity 16 with `malloc`, read with `getchar()` until `'\n'` or `EOF`, grow the buffer via a temporary `realloc` when full, note whether any byte was read, strip a final `'\\r'`, append `'\\0'`, and return `NULL` with `*has = 0` at EOF before any bytes.",
+    "Maintain `char **lines = NULL; size_t count = 0, cap = 0;`. For each returned line, if `count == cap`, grow cap from 0 to 4 then double using `realloc` into `char **tmp`; store the pointer. If any allocation fails, free all stored lines and the array, print an error to stderr and return 1.",
+    "Use `qsort` with a comparator `const char *const *` calling `strcmp(*a, *b)`, print `count=%zu\\n` then `line=%s\\n` for each entry, and free each line followed by the array. Validate `$# -eq 0` and invoke the compiled binary directly on stdin."
+  ],
+  "solution_explanation": "Reading input with `getchar()` and a growing buffer handles unbounded line lengths and a missing final newline without POSIX-only `getline`. Keeping string ownership in the pointer array makes cleanup straightforward: free each element before freeing the array. `qsort` moves only the pointers, so each line's allocation remains valid, and `strcmp` gives the required locale-independent byte ordering for the C locale environment."
+}

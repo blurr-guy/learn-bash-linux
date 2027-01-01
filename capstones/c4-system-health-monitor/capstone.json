@@ -1,0 +1,76 @@
+{
+  "id": 4,
+  "slug": "c4-system-health-monitor",
+  "title": "System Health Monitor with Threshold Alerts",
+  "summary": "Build a read-only, cron-friendly health monitor that evaluates load, memory, uptime, disks and services against configurable thresholds.",
+  "scenario": "A small lab server is checked by hand, so thresholds are inconsistent and nobody notices a degraded worker until users complain. You need one command that produces the same judgement every run, records evidence, and can be tested offline against a fixture tree. The monitor must be safe to run from cron and must never change system state.",
+  "level": "Advanced",
+  "minutes": 120,
+  "modules": [
+    "15-system-info-and-disks",
+    "23-conditionals",
+    "24-loops",
+    "27-exit-codes-and-traps",
+    "31-real-data-csv-logs-json"
+  ],
+  "brief": "brief.md",
+  "starterDir": "starter",
+  "starter": [
+    "health.sh",
+    "config/health.conf",
+    "fixtures/README.md"
+  ],
+  "deliverables": [
+    "health.sh — executable Bash program with fixture and live readers, threshold classification, alerts, logging and JSON output",
+    "config/health.conf — documented thresholds for load, memory, disk and required services",
+    "README.md — operating notes, cron example, and a table of the fixture's expected WARN result and exit code",
+    "health.log — a sample append-only log produced by a fixture run with --log"
+  ],
+  "checklist": [
+    "health.sh is executable, uses #!/usr/bin/env bash, and passes bash -n and ShellCheck.",
+    "--help exits 0 and documents every option, default and exit code.",
+    "Config parsing validates required keys, numeric values and warn < crit without sourcing the file.",
+    "A missing fixture file, bad config value or conflicting threshold exits 3 with a clear stderr message.",
+    "The fixture run reports load1 0.42 PASS and memory 65.0% PASS.",
+    "Uptime is formatted as 5d 0h 1m from 432100 seconds.",
+    "Disk results are / 85% WARN, /data 62% PASS and /run 5% PASS.",
+    "The worker service is listed as degraded WARN, and pending_services=worker is enforced.",
+    "The overall fixture result is WARN and the exit status is 1.",
+    "WARN/CRIT alerts go to stderr with timestamps; a fully PASS run writes nothing to stderr.",
+    "--json emits one valid escaped JSON object on stdout with the required metrics and alerts keys.",
+    "--log appends a timestamped report and alerts; paths containing spaces work for --root, --config and --log.",
+    "An all-online fixture exits 0, a lowered memory threshold produces CRIT and exit 2, and live mode runs once without changing system state."
+  ],
+  "rubric": [
+    {
+      "criterion": "Metric correctness",
+      "weight": 25,
+      "detail": "Load, memory percentage, uptime, every disk row and every service state are read from the fixture and computed correctly."
+    },
+    {
+      "criterion": "Threshold classification",
+      "weight": 20,
+      "detail": "PASS/WARN/CRIT boundaries, the worst-of overall result and exit codes 0, 1 and 2 are exact for the fixture and test configs."
+    },
+    {
+      "criterion": "Alerts, log and JSON",
+      "weight": 20,
+      "detail": "Timestamped stderr alerts, append-only --log output and valid escaped JSON with the required keys and no jq dependency."
+    },
+    {
+      "criterion": "CLI, config and fixture validation",
+      "weight": 15,
+      "detail": "Options, help, safe config parsing, root-layout checks and exit 3 errors are complete and clear."
+    },
+    {
+      "criterion": "Robustness and style",
+      "weight": 10,
+      "detail": "Quoting, spaces in paths, read-only behaviour, ShellCheck-clean code and no eval or sourcing of config."
+    },
+    {
+      "criterion": "Live mode and cron readiness",
+      "weight": 10,
+      "detail": "Live /proc and df sources work, unavailable tools degrade gracefully, one-shot operation is the default and cron usage is documented."
+    }
+  ]
+}

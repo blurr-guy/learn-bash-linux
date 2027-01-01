@@ -1,0 +1,20 @@
+{
+  "id": "31-real-data-csv-logs-json/ex06",
+  "num": 6,
+  "title": "Access log report with top paths",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `access-report.sh LOG TOPN` that parses an access log in the lesson format (ten or more whitespace-separated fields per non-empty line; client IP is field 1, path is field 7 and must start with `/`, status is field 9 and must be exactly three digits, response bytes is field 10 and must be a non-negative integer or `-` meaning zero). Strip a trailing carriage return from each line and ignore empty lines. Validate `$# -eq 2`, TOPN as a decimal integer from 1 to 10 (leading zeros allowed), and LOG as a readable regular file; wrong argument count or invalid TOPN prints `usage: access-report.sh LOG TOPN` on stderr and exits 2; unreadable LOG prints `access-report.sh: cannot read: <LOG>` on stderr and exits 1. Validate the whole log before printing: on the first invalid line print `access-report.sh: bad log line <line-number>` on stderr (physical line number, empty lines included in the count) and exit 2 with no stdout. On success print `requests=<non-empty line count>`, then `bytes=<total response bytes>`, then up to TOPN path lines `path <path> hits=<n> bytes=<total>` sorted by hits descending and then path ascending in C byte order, then one line per distinct status code sorted ascending numerically: `status <code> count=<n>`. Exit 0. For a log with no non-empty lines print only `requests=0` and `bytes=0`.",
+  "requirements": [
+    "Requests, total bytes (`-` counts 0) and status counts are correct; paths are limited to TOPN ordered by hits descending then path ascending.",
+    "Empty lines are ignored but still counted for physical line numbers; a bad status, path or byte field on any line aborts with exit 2 and no stdout.",
+    "CRLF logs work; TOPN larger than distinct paths prints all paths; empty logs print requests=0 and bytes=0; invalid TOPN exits 2; unreadable log exits 1."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments, convert `topn=$((10#$2))` with range 1..10, and check `[ -f \"$log\" ] && [ -r \"$log\" ]` before running awk.",
+    "Create `tmp=$(mktemp)` with an EXIT trap and run awk with `-v topn=\"$topn\"` writing the report to `$tmp`; validate each record (`NF < 10`, `$7 !~ /^\\//`, `$9 !~ /^[0-9][0-9][0-9]$/`, `$10` neither `-` nor `^[0-9]+$`) and print the error to `/dev/stderr` then `bad=1; exit 2`.",
+    "In END, if bad exit 2; print totals, sort path keys with an insertion sort on hits descending then path ascending, print the first `min(topn, m)` paths, sort status keys numerically and print them. After awk, only `cat \"$tmp\"` when awk exited 0; otherwise exit with awk's status."
+  ],
+  "solution_explanation": "A single awk pass validates and aggregates the entire log into memory proportional to distinct paths and statuses. Writing the report to a temp file and printing it only after awk succeeds guarantees empty stdout when a later line is malformed. Hand-written insertion sorts avoid gawk-only sort extensions, and the explicit tie comparator makes path and status ordering deterministic."
+}

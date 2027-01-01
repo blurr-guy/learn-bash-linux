@@ -1,0 +1,20 @@
+{
+  "id": "13-processes-and-jobs/ex02",
+  "num": 2,
+  "title": "Wait for a background exit code",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `bg-status.sh CODE` that starts `bash -c \"exit CODE\"` in the background, captures its PID with `$!`, waits for that PID, and prints `background-code=<exit status>` on stdout. Valid CODE is an integer 0–255. On bad argument count or bad CODE print `usage: bg-status.sh CODE` on stderr and exit 2. The script itself exits 0 after printing.",
+  "requirements": [
+    "The printed `background-code=` equals the child's exit status CODE.",
+    "The child is run in the background and collected with wait on $!.",
+    "Invalid CODE or wrong argument count prints usage and exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate CODE like exercise 1 before launching anything.",
+    "Start `bash -c \"exit $n\" & pid=$!`.",
+    "Use `wait \"$pid\"` while temporarily disabling errexit or in an `if` so a non-zero child does not abort before printing."
+  ],
+  "solution_explanation": "`&` runs the child concurrently and `$!` holds its PID. `wait \"$pid\"` reaps the child and returns its exit status; wrapping it with `|| true` after capturing `st` avoids `set -e` aborting before the report."
+}

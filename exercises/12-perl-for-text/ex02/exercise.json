@@ -1,0 +1,20 @@
+{
+  "id": "12-perl-for-text/ex02",
+  "num": 2,
+  "title": "Word frequency with a hash",
+  "difficulty": "Medium",
+  "minutes": 9,
+  "prompt": "Write a script that reads whitespace-separated words from stdin and prints one line per distinct word:\n\n```text\n<word> <count>\n```\n\nOrder the lines by **count descending**, and break ties **alphabetically ascending** (byte order). Split on any run of spaces or tabs. Exit 0. For empty input, print nothing.",
+  "requirements": [
+    "Every distinct word is printed once with its frequency.",
+    "Higher counts come first; equal counts are ordered from A to Z.",
+    "Empty input produces empty output and exit status 0."
+  ],
+  "fixtures": [],
+  "hints": [
+    "`perl -lane` reads lines and autosplits on whitespace into `@F`; add `$c{$_}++ for @F`.",
+    "In an `END` block print the hash entries: `print \"$_ $c{$_}\" for sort { ... } keys %c`.",
+    "The sort comparison is `$c{$b} <=> $c{$a} || $a cmp $b` (count numeric descending, then word string ascending)."
+  ],
+  "solution_explanation": "Perl hashes count occurrences in one pass. The `END` block runs after all input is read; sorting keys with a two-part comparator gives deterministic report order, `<=>` handles the numeric count and `cmp` breaks ties alphabetically. `-l` turns each `print` into a newline-terminated line."
+}

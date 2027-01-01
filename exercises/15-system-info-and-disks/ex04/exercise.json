@@ -1,0 +1,20 @@
+{
+  "id": "15-system-info-and-disks/ex04",
+  "num": 4,
+  "title": "Largest regular files under a directory",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `largest-files.sh DIR N` that finds the N largest regular files recursively under DIR and prints one line each as `<bytes> <path>`, sorted by bytes descending, ties by path ascending in byte order (LC_ALL=C). Paths are printed as `find DIR` prints them, with any trailing slash removed from DIR (root `/` stays `/`). N must be a positive integer. Wrong argument count prints `usage: largest-files.sh DIR N` on stderr and exit 2; bad N or a missing/non-directory DIR also exits 2 with `largest-files.sh: bad N: <N>` or `largest-files.sh: not a directory: <DIR>` on stderr.",
+  "requirements": [
+    "The N largest regular files appear as `bytes path`, descending by size and ascending by path for ties.",
+    "Symlinks and directories are ignored; paths start with DIR as given (no trailing slash except root).",
+    "If fewer than N files exist, print them all; bad N or missing directory exit 2 with the exact message."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments first; check digits for N and `-gt 0`; check `-d` for DIR.",
+    "Use `find \"$dir\" -type f -printf '%s %p\\n'`.",
+    "Sort with `LC_ALL=C sort -k1,1nr -k2,2` and limit with `head -n \"$n\"`; be ware pipefail/SIGPIPE? head may be fine for small sets, use awk `NR <= n` instead."
+  ],
+  "solution_explanation": "`find -printf '%s %p\\n'` prints size and path for every regular file in one pass. A two-key sort puts larger bytes first and breaks ties by path; awk limits to N without closing a pipe early."
+}

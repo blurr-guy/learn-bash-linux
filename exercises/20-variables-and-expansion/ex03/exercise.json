@@ -1,0 +1,20 @@
+{
+  "id": "20-variables-and-expansion/ex03",
+  "num": 3,
+  "title": "Scope and export demonstration",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `scope-demo.sh` (takes no arguments) that prints exactly four lines: `child1=<value or unset>` from a child bash after setting `LEVEL=parent` without export; `child2=<value>` from a child bash after exporting `LEVEL=exported`; `child3=<value>` from a one-command prefix `LEVEL=one-shot bash -c ...`; and `parent=<current value>` of LEVEL in the script at the end. With any arguments print `usage: scope-demo.sh` on stderr and exit 2.",
+  "requirements": [
+    "Output lines are child1=unset, child2=exported, child3=one-shot, parent=exported.",
+    "The first child must not receive LEVEL while the second and third do.",
+    "Any arguments print the usage line and exit 2 without other output."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Reject arguments with `$# -ne 0`.",
+    "For children use `bash -c 'printf \"child=%s\\n\" \"${LEVEL:-unset}\"'`; for the prefix assignment put `LEVEL=one-shot` directly before `bash -c`.",
+    "Do not use `export LEVEL=parent`; assign first, test child1, then export."
+  ],
+  "solution_explanation": "Inheritance follows the export attribute: a plain assignment is invisible to children, `export` marks it for all later children, and a command-prefix assignment applies only to that one command without changing the shell's LEVEL."
+}

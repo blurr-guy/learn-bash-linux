@@ -1,0 +1,21 @@
+{
+  "id": "17-scheduling-and-boot/ex05",
+  "num": 5,
+  "title": "When will it run next?",
+  "difficulty": "Hard",
+  "minutes": 20,
+  "prompt": "Reading a schedule is one thing; knowing the next three times it fires is another. Write a script that takes a cron expression and a fixed reference time and prints the **next three runs strictly after** that reference moment.\n\nUsage:\n\n```text\nanswer.sh \"CRON_EXPR\" \"YYYY-MM-DD HH:MM\"\n```\n\nBoth arguments are single quoted strings. Interpret the reference time and print the results in **UTC**. Output format is `YYYY-MM-DD HH:MM`, one run per line, three lines total.\n\nSupport these three schedule forms (all other fields in the expression are `*` unless stated):\n\n| Form | Meaning | Example |\n|---|---|---|\n| `M H * * *` | every day at hour `H`, minute `M` | `15 2 * * *` = daily at 02:15 |\n| `M H * * D` | every week on weekday `D` at `H:M`, where `D` is 0–7 and 0 and 7 are Sunday | `30 9 * * 1` = Mondays at 09:30 |\n| `*/N * * * *` | every `N` minutes starting at minute 0 of each hour | `*/10 * * * *` = minutes 0, 10, 20, 30, 40, 50 |\n\nA run that falls **exactly on** the reference time does not count — start strictly after it. For example:\n\n```text\n$ answer.sh \"15 2 * * *\" \"2026-12-19 01:00\"\n2026-12-19 02:15\n2026-12-20 02:15\n2026-12-21 02:15\n```\n\nFor any other expression, print a message to standard error and exit with status 1. Hint: `date -u -d '@EPOCH' '+%Y-%m-%d %H:%M'` formats an epoch second in UTC, and `date -u -d '2026-12-19 02:15' '+%s'` converts a UTC date string to epoch seconds.",
+  "requirements": [
+    "Accept the cron expression as `$1` and the reference time as `$2` (format `YYYY-MM-DD HH:MM`).",
+    "Compute in UTC and print exactly three lines `YYYY-MM-DD HH:MM`, the next three runs strictly after the reference time.",
+    "Handle daily (`M H * * *`), weekly (`M H * * D`, with 0 and 7 both meaning Sunday) and every-`N`-minutes (`*/N * * * *`).",
+    "For an unsupported expression, write a message to standard error and exit with a non-zero status."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Convert the reference time once: `ref=$(date -u -d \"$2\" '+%s')` and `day=$(date -u -d \"@$ref\" '+%F')`. Adding `86400` seconds moves forward one UTC day; adding `7*86400` moves one week.",
+    "Daily: build today's run with `date -u -d \"$day $(printf '%02d:%02d' \"$h\" \"$m\")\" '+%s'`. If it is `<= ref`, add `86400`. Weekly: get the reference weekday with `date -u -d \"@$ref\" '+%w'`, compute `ahead=$(( (dow - ref_dow + 7) % 7 ))`, add `ahead*86400`, and if the result is still `<= ref` add `7*86400`. Map weekday 7 to 0 first.",
+    "Every N minutes: `step=$(( N * 60 ))`, then `next=$(( ref - ref % step + step ))` gives the first boundary strictly after the reference; print `next`, `next+step`, `next+2*step`. Use `date -u -d \"@$epoch\" '+%Y-%m-%d %H:%M'` to print each epoch."
+  ],
+  "solution_explanation": "The script converts the reference to UTC epoch seconds and its calendar day. For daily jobs it builds today's occurrence and moves to tomorrow when it is not strictly later; for weekly jobs it computes how many days ahead the target weekday is and adds a week if needed; for step schedules it rounds up to the next multiple of `N` minutes. The checker tests daily, weekly (Monday), every-10-minutes, an exact-boundary reference, Sunday written as `7`, and an unsupported expression that must fail."
+}

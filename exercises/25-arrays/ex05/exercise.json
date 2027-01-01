@@ -1,0 +1,20 @@
+{
+  "id": "25-arrays/ex05",
+  "num": 5,
+  "title": "Word frequency report",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `word-freq.sh FILE` that reads FILE, splits each line into words on whitespace (globbing disabled), lowercases ASCII letters, and counts each exact word. Print one line `<word> <count>` per distinct word, sorted by count descending then word ascending in byte order (LC_ALL=C), and finish with `total=<number of distinct words>`. If FILE is empty or has no words print only `total=0`. Wrong argument count prints `usage: word-freq.sh FILE` on stderr and exit 2; missing or unreadable FILE prints `word-freq.sh: cannot read: <FILE>` on stderr and exits 1. Ignore blank lines; punctuation remains part of a word.",
+  "requirements": [
+    "Counts are case-insensitive via lowercasing; punctuation stays attached.",
+    "Ordering is count descending, ties broken by word ascending in byte order.",
+    "Empty file prints total=0; missing file exits 1; usage errors exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and readability; use `declare -A freq=()` and `set -f`.",
+    "Read lines safely, lowercase with `line=${line,,}`, then `for w in $line; do freq[$w]=$(( ${freq[$w]:-0} + 1 )); done`.",
+    "Print `word count` lines for `\"${!freq[@]}\"` piped to `LC_ALL=C sort -k2,2nr -k1,1`, capture with `mapfile -t` to count distinct words."
+  ],
+  "solution_explanation": "Lowercasing each line before whitespace splitting makes the counts case-insensitive while `set -f` prevents glob expansion. Sorting key 2 numerically descending and key 1 ascending gives deterministic output; mapfile captures sorted lines so the script can print them and the distinct total."
+}

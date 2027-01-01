@@ -1,0 +1,20 @@
+{
+  "id": "25-arrays/ex02",
+  "num": 2,
+  "title": "Stable unique filter",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `unique.sh WORD...` that prints each distinct argument once, in order of first appearance, one per line, followed by `unique=<number of distinct arguments>`. Arguments are compared exactly including whitespace and may be empty. With no arguments print `unique=0`.",
+  "requirements": [
+    "Duplicates later in the argument list are omitted; the first occurrence keeps its position.",
+    "Arguments containing spaces or empty strings are distinct values and print unchanged.",
+    "The final line is always unique=N."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Keep a `declare -A seen=()` map and an `out=()` array.",
+    "Test membership with `if [ -z \"${seen[$x]+x}\" ]; then seen[$x]=1; out+=(\"$x\"); fi`.",
+    "Print after collecting, then `unique=${#out[@]}`."
+  ],
+  "solution_explanation": "The associative array records seen values while the indexed array records first-seen order; `${seen[$x]+x}` checks membership even when x contains spaces, and quoting the appends keeps empty strings."
+}

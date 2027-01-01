@@ -1,0 +1,20 @@
+{
+  "id": "22-input-and-arguments/ex01",
+  "num": 1,
+  "title": "Number lines of a file or stdin",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `number-lines.sh [FILE]` that prints each input line prefixed with `N: ` where N starts at 1. With no FILE it reads stdin; with FILE `-` it reads stdin; otherwise it reads that file. Lines are printed verbatim after the prefix, including leading/trailing spaces, tabs and backslashes; a final line without a trailing newline is included. Wrong argument count (more than one argument) prints `usage: number-lines.sh [FILE]` on stderr and exits 2; a missing or unreadable FILE prints `number-lines.sh: cannot read: <FILE>` on stderr and exits 1 with no stdout.",
+  "requirements": [
+    "Each input line is output as `1: first`, `2: second`, and so on in order.",
+    "Whitespace and backslashes are preserved exactly; empty lines still get a number.",
+    "A final line without a trailing newline is numbered; missing file exits 1; more than one argument exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -le 1`; choose input source: stdin when no arg or `-`, else check `[ -f \"$1\" ] && [ -r \"$1\" ]`.",
+    "Write a `read` loop with `while IFS= read -r line || [ -n \"$line\" ]` and a counter `n=$((n + 1))`.",
+    "Use `printf '%d: %s\\n' \"$n\" \"$line\"`; redirect the file with `done < \"$file\"` or use stdin."
+  ],
+  "solution_explanation": "`IFS=` and `-r` preserve whitespace and backslashes; `|| [ -n \"$line\" ]` handles a missing final newline; and reading through input redirection avoids the subshell problem of a pipeline."
+}

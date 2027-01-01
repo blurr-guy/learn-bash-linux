@@ -1,0 +1,118 @@
+{
+  "module": "34-c-vi-and-gcc",
+  "title": "C, vi and the GCC Toolchain — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "preprocess option",
+      "prompt": "Which gcc option stops after preprocessing and prints expanded C?",
+      "options": [
+        "-c",
+        "-E",
+        "-S",
+        "-o"
+      ],
+      "answer": 1,
+      "explanation": "`-E` runs only the preprocessor; `-c` produces an object file and `-S` produces assembly."
+    },
+    {
+      "id": "q02",
+      "type": "fill",
+      "topic": "object output",
+      "prompt": "Which gcc option compiles a source file into a relocatable object without linking?",
+      "accept": [
+        "-c"
+      ],
+      "explanation": "`-c` stops after assembling each translation unit into a `.o` file."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "warnings as errors",
+      "prompt": "`-Werror` makes gcc treat warnings as errors so compilation fails.",
+      "answer": true,
+      "explanation": "Promoting warnings to errors catches risky code before a binary is produced."
+    },
+    {
+      "id": "q04",
+      "type": "output",
+      "topic": "preprocessor output",
+      "prompt": "What does `gcc -E -P` print for a file containing `#define N 4` and `int x = N;`?",
+      "accept": [
+        "int x = 4;"
+      ],
+      "explanation": "The preprocessor replaces `N` with `4`, leaving `int x = 4;`."
+    },
+    {
+      "id": "q05",
+      "type": "mcq",
+      "topic": "return status",
+      "prompt": "A C program's `main` returns `7`. What exit status does the shell report for `./prog`?",
+      "options": [
+        "0",
+        "1",
+        "7",
+        "127"
+      ],
+      "answer": 2,
+      "explanation": "The return value from `main` becomes the process exit status (0–255)."
+    },
+    {
+      "id": "q06",
+      "type": "multi",
+      "topic": "separate compilation",
+      "prompt": "Which commands correctly build or check a multi-file C program? Select all that apply.",
+      "options": [
+        "`gcc -std=c11 main.c add.c -o app`",
+        "`gcc -c main.c -o main.o` followed by `gcc main.o add.o -o app`",
+        "`gcc -std=c11 -Wall -Wextra -Werror -fsyntax-only main.c`",
+        "`gcc -E main.c -o app`"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Compiling both sources together, separate-compile-and-link, and syntax-only checks are valid; `-E` only preprocesses and cannot make an executable."
+    },
+    {
+      "id": "q07",
+      "type": "mcq",
+      "topic": "include guards",
+      "prompt": "What problem does an include guard in a header prevent?",
+      "options": [
+        "Linker failing to find libc",
+        "Multiple inclusion of the same header in one translation unit causing duplicate declarations",
+        "GCC optimizing away macros",
+        "Missing semicolons in source files"
+      ],
+      "answer": 1,
+      "explanation": "The `#ifndef`/`#define`/`#endif` guard ensures the header body is processed at most once per translation unit."
+    },
+    {
+      "id": "q08",
+      "type": "fill",
+      "topic": "output name",
+      "prompt": "Which short gcc option names the output file for an executable or object?",
+      "accept": [
+        "-o"
+      ],
+      "explanation": "`-o NAME` sets the output path at any compilation stage."
+    },
+    {
+      "id": "q09",
+      "type": "order",
+      "topic": "build pipeline",
+      "prompt": "Put the steps for building and running a C program in order.",
+      "items": [
+        "Write or edit the source file in an editor such as vi",
+        "Preprocess the source to expand includes and macros",
+        "Compile the preprocessed source to assembly and assemble it into an object file",
+        "Link object files with libraries to create the executable",
+        "Run the executable and inspect its output and exit status"
+      ],
+      "explanation": "GCC's driver performs preprocessing, compilation, assembly and linking in that order before the program runs."
+    }
+  ]
+}

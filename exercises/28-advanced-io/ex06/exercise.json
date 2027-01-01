@@ -1,0 +1,20 @@
+{
+  "id": "28-advanced-io/ex06",
+  "num": 6,
+  "title": "Relay a file through a named pipe",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `fifo-relay.sh FILE` that validates FILE as readable, creates a private temporary directory with `mktemp -d`, registers an EXIT trap to remove it, makes a FIFO inside it with `mkfifo`, starts a background `cat` reading the FIFO into a file named `relay.out` in the current directory, sends FILE's bytes into the FIFO, waits for the background reader, then prints `bytes=<size of relay.out>` and `lines=<newline count of relay.out>` (from `wc -c` and `wc -l`). `relay.out` remains in the current directory with exactly FILE's bytes. Missing/unreadable FILE prints `fifo-relay.sh: cannot read: <FILE>` on stderr and exits 1; wrong argument count prints `usage: fifo-relay.sh FILE` on stderr and exits 2. The temporary directory must not remain.",
+  "requirements": [
+    "relay.out has the same content as FILE, including spaces and a final line without newline.",
+    "Output reports the exact byte and newline counts; lines counts newline characters.",
+    "Missing file exits 1 with the read message; wrong usage exits 2; no FIFO temp directory is left behind."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1`, `[ -f \"$1\" ]` and `[ -r \"$1\" ]` before creating anything.",
+    "tmp=$(mktemp -d); trap 'rm -rf -- \"$tmp\"' EXIT; mkfifo \"$tmp/p\"; cat \"$tmp/p\" > relay.out & pid=$!.",
+    "Feed with `cat -- \"$1\" > \"$tmp/p\"`, `wait \"$pid\"`, then compute counts with `wc -c < relay.out` and `wc -l < relay.out` (strip spaces with tr -d ' ')."
+  ],
+  "solution_explanation": "Starting the reader in the background before writing avoids FIFO open deadlock. Waiting on the specific PID ensures relay.out is complete before counting. The EXIT trap removes the private temp directory and FIFO on every exit path, while relay.out deliberately stays as the result."
+}

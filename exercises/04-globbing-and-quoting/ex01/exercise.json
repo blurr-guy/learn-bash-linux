@@ -1,0 +1,22 @@
+{
+  "id": "04-globbing-and-quoting/ex01",
+  "num": 1,
+  "title": "List text files in a directory",
+  "difficulty": "Easy",
+  "minutes": 6,
+  "prompt": "Write a script `list-txt.sh [DIR]` that prints the names (not paths) of all files matching `*.txt` directly inside DIR (default: the current directory), one per line, in ascending byte order (LC_ALL=C). Only regular files and symlinks to them count? No — every glob match named `*.txt` is listed, matching how the shell expands `*.txt`.\n\n- If there are no matches in DIR, print exactly `none` and exit 0.\n- Wrong argument count (more than one argument): print `usage: list-txt.sh [DIR]` on stderr and exit 2.\n- DIR missing or not a directory: print `list-txt.sh: not a directory: <DIR>` on stderr and exit 1.\n- Do not use `ls`; let the shell glob or `find` do the matching.",
+  "requirements": [
+    "Existing `*.txt` names inside the directory are printed as base names without the directory prefix.",
+    "An existing directory with no `.txt` entries prints `none`.",
+    "A directory whose name contains spaces works; a missing directory exits 1 and extra arguments exit 2."
+  ],
+  "fixtures": [
+    "text"
+  ],
+  "hints": [
+    "Set `dir=\"${1:-.}\"` and check `$# -le 1` and `[ -d \"$dir\" ]` first.",
+    "Use `shopt -s nullglob` and an array: `files=(\"$dir\"/*.txt)`; if `${#files[@]}` is 0 print `none`.",
+    "Print `${f##*/}` for each array element and pipe through `LC_ALL=C sort`."
+  ],
+  "solution_explanation": "`nullglob` turns an unmatched pattern into an empty array instead of a literal string. Quoting `\"$dir\"` preserves spaces in the directory path, while `*.txt` stays unquoted so the shell expands it. `${f##*/}` strips the directory prefix, and a C-locale sort produces the required deterministic order."
+}

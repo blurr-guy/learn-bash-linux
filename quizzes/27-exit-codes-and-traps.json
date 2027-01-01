@@ -1,0 +1,110 @@
+{
+  "module": "27-exit-codes-and-traps",
+  "title": "Exit Codes and Traps — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "status",
+      "prompt": "What does an exit status of 0 mean?",
+      "options": [
+        "Failure",
+        "Success",
+        "Signal 0 received",
+        "The script is still running"
+      ],
+      "answer": 1,
+      "explanation": "Zero denotes success in shell exit status; non-zero is failure."
+    },
+    {
+      "id": "q02",
+      "type": "output",
+      "topic": "127",
+      "prompt": "What exit status does Bash return when the command name cannot be found?",
+      "accept": [
+        "127",
+        "127\n"
+      ],
+      "explanation": "Status 127 specifically means command not found; 126 means found but not executable."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "pipefail",
+      "prompt": "Without pipefail, `false | true` has exit status 0.",
+      "answer": true,
+      "explanation": "A pipeline's default status is the last command's status, which is true (0)."
+    },
+    {
+      "id": "q04",
+      "type": "fill",
+      "topic": "strict",
+      "prompt": "Which shell option makes expanding an unset variable an error?",
+      "accept": [
+        "set -u",
+        "set -o nounset",
+        "-u"
+      ],
+      "explanation": "`set -u` (nounset) errors on unset variable expansion."
+    },
+    {
+      "id": "q05",
+      "type": "mcq",
+      "topic": "PIPESTATUS",
+      "prompt": "After `false | true`, what is `${PIPESTATUS[0]}` in the same shell?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "127"
+      ],
+      "answer": 1,
+      "explanation": "Element 0 is the status of the first stage, false, which is 1."
+    },
+    {
+      "id": "q06",
+      "type": "mcq",
+      "topic": "trap EXIT",
+      "prompt": "When does `trap 'rm -f -- \"$tmp\"' EXIT` run?",
+      "options": [
+        "Only on success",
+        "Whenever the shell exits, including exit N or an error",
+        "Only on Ctrl-C",
+        "Never in scripts"
+      ],
+      "answer": 1,
+      "explanation": "An EXIT trap runs as the shell exits, whether normally or due to an error/exit call."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "good diagnostics",
+      "prompt": "Which are good error-handling practices? Select all that apply.",
+      "options": [
+        "Send error messages to stderr",
+        "Save `$?` immediately after the important command",
+        "Use distinct exit codes such as 2 for usage errors",
+        "Detect failures by grepping error text from stdout"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "stderr keeps stdout clean, immediate status capture and distinct codes are reliable; parsing text is fragile."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "pipeline status",
+      "prompt": "Put the steps to check a two-stage pipeline safely in order.",
+      "items": [
+        "Enable pipefail if upstream failures should fail the script",
+        "Run the pipeline",
+        "Copy ${PIPESTATUS[@]} into an array immediately",
+        "Inspect stage statuses and exit with an appropriate code"
+      ],
+      "explanation": "PIPESTATUS is overwritten by any command, so save it directly after the pipeline before testing values."
+    }
+  ]
+}

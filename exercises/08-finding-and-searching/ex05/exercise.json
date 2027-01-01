@@ -1,0 +1,22 @@
+{
+  "id": "08-finding-and-searching/ex05",
+  "num": 5,
+  "title": "Archive audit with prune, -exec and -delete",
+  "difficulty": "Hard",
+  "minutes": 12,
+  "prompt": "Before archiving `fakefs/`, produce a short audit and remove only the temporary files under `fakefs/tmp`. Your script must print this report and then leave the tree clean of `*.tmp` files:\n\n```text\nEMPTY:\nfakefs/empty-dir\nfakefs/tmp/cache/empty\nPROJECT FILES:\nfakefs/projects/alpha/Makefile\nfakefs/projects/alpha/README.md\nfakefs/projects/alpha/main.c\nfakefs/projects/alpha/src/parse.c\nfakefs/projects/alpha/src/util.c\nfakefs/projects/beta/README.md\nLOG-BYTES: 294\nEXEC:\nbackup.sh\ndeploy.sh\nhello.sh\nDELETED: 3\n```\n\nSection rules:\n\n- `EMPTY:` — every empty directory under `fakefs`, as full paths, sorted.\n- `PROJECT FILES:` — every regular file under `fakefs/projects`, **without descending into** `fakefs/projects/alpha/include` (prune it), sorted.\n- `LOG-BYTES:` — total bytes of all `*.log` files under `fakefs/logs`, computed by batching their contents into `wc -c` with `find -exec ... +`.\n- `EXEC:` — basenames of owner-executable regular files under `fakefs/scripts`, sorted.\n- `DELETED:` — how many `*.tmp` files were found under `fakefs/tmp` and deleted with `find -delete`. After deletion no `*.tmp` file may remain under `fakefs/tmp`, but the directories (`fakefs/tmp`, `fakefs/tmp/cache`, `fakefs/tmp/cache/empty`) must remain.",
+  "requirements": [
+    "Print the five sections in the order shown, with the exact headings and values.",
+    "Use `find ... -empty` for the empty directories and `-prune` to skip `fakefs/projects/alpha/include` without descending into it.",
+    "Compute `LOG-BYTES` from the contents of `fakefs/logs/*.log` using `-exec cat {} +` (or an equivalent `-exec ... +` batch) piped to `wc -c`.",
+    "Delete only regular `*.tmp` files under `fakefs/tmp` with `find ... -delete`; do not remove directories or any other files.",
+    "Write nothing to standard error and exit with status 0."
+  ],
+  "fixtures": ["fakefs"],
+  "hints": [
+    "Start with `find fakefs -type d -empty | sort` for the first section, and `find fakefs/scripts -type f -perm -u+x -exec basename {} \\; | sort` for `EXEC:`. For the project files, put `-path 'fakefs/projects/alpha/include' -prune -o -type f -print` in the expression.",
+    "Count the temp files before deleting them: `deleted=$(find fakefs/tmp -type f -name '*.tmp' | wc -l)`. Then run `find fakefs/tmp -type f -name '*.tmp' -delete`. The log byte total is `find fakefs/logs -type f -name '*.log' -exec cat {} + | wc -c`.",
+    "Assemble the output with `echo \"LOG-BYTES: $(...)\"` and `echo \"DELETED: $deleted\"`. The `-prune` branch must come first in `find ... -path ... -prune -o -type f -print`, otherwise the files you want are never printed. Verify that `find fakefs/tmp -type f -name '*.tmp'` prints nothing afterwards."
+  ],
+  "solution_explanation": "`find fakefs -type d -empty` finds the two empty directories; the prune expression visits `fakefs/projects` but never descends into `alpha/include`, so `util.h` is absent; `-exec cat {} + | wc -c` sums the four log sizes (70 + 77 + 120 + 27 = 294); `-exec basename {} \\;` prints just the three executable script names. The script counts the three `.tmp` files, deletes only those with `find ... -delete`, and reports the count. The checker compares the report exactly, confirms the `.tmp` files are gone, confirms the directories and other files survived, and checks that the answer uses `-prune` and `-delete`."
+}

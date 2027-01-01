@@ -1,0 +1,21 @@
+{
+  "id": "02-filesystem-and-paths/ex06",
+  "num": 6,
+  "title": "Canonical paths",
+  "difficulty": "Challenge",
+  "minutes": 15,
+  "prompt": "Real paths collected from logs are often messy: they contain `//`, `./`, trailing slashes and `..` components. For each of these three paths, relative to the starting directory:\n\n```text\nfakefs/logs/../logs/./app1.log\nfakefs//projects///alpha/\nfakefs/tmp/cache/../../docs\n```\n\nprint one line in exactly this format:\n\n```text\n<original path> -> <canonical absolute path> | <path relative to fakefs>\n```\n\nFor example, the first line begins `fakefs/logs/../logs/./app1.log -> ` and ends `| logs/app1.log`. The absolute part depends on the checker's scratch directory. Use `realpath -m` for the canonical form and `realpath -m --relative-to=fakefs` for the relative form; the fixture `fakefs/` is copied into the starting directory.",
+  "requirements": [
+    "Print exactly three lines, one per input path, in the order listed above.",
+    "Each line has the form `<original> -> <absolute> | <relative>` with single spaces around `->` and `|`.",
+    "Use `realpath -m` so paths are normalised without requiring every intermediate component to exist.",
+    "Use `realpath -m --relative-to=fakefs` for the relative path; it must contain no `fakefs/` prefix and no `..` components."
+  ],
+  "fixtures": ["fakefs"],
+  "hints": [
+    "`realpath -m PATH` prints the canonical absolute path even if some components are missing. `realpath -m --relative-to=DIR PATH` prints the path relative to `DIR`.",
+    "A `for` loop over the three quoted paths avoids repeating the two `realpath` calls three times.",
+    "Inside the loop: `abs=$(realpath -m -- \"$p\")`, `rel=$(realpath -m --relative-to=fakefs -- \"$p\")`, then `printf '%s -> %s | %s\\n' \"$p\" \"$abs\" \"$rel\"`."
+  ],
+  "solution_explanation": "`realpath -m` resolves `.` and `..`, collapses repeated slashes and removes a trailing slash without requiring the path to exist. `--relative-to=fakefs` expresses the result as a path from the fixture root. The outputs are `logs/app1.log`, `projects/alpha` and `docs`. The checker compares each line against values built from `$CHECK_SCRATCH`, so absolute paths are never hard-coded."
+}

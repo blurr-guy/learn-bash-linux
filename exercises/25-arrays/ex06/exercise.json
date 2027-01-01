@@ -1,0 +1,20 @@
+{
+  "id": "25-arrays/ex06",
+  "num": 6,
+  "title": "Associative key=value report",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `assoc-report.sh PAIR...` that accepts zero or more arguments of the form `KEY=VALUE`. KEY must match `[A-Za-z_][A-Za-z0-9_]*`; VALUE may be empty and may contain `=` signs. Split each PAIR at its first `=`. If a PAIR has no `=` or an invalid KEY, print `assoc-report.sh: bad pair: <PAIR>` on stderr and exit 2 with no stdout. Store pairs in an associative array (later duplicates overwrite earlier values, preserving the key). On success print each key and value sorted by key in byte order (LC_ALL=C) as `<key>=<value>`, then `count=<number of distinct keys>`; with no arguments print `count=0`.",
+  "requirements": [
+    "Values may be empty or contain multiple '=' characters after the first.",
+    "Duplicate keys overwrite the value but count once in the final sorted output.",
+    "Any bad pair aborts before output with exit 2 and the exact message; no arguments prints count=0."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate all pairs in a first loop, storing into `declare -A map=()` only after checking the key.",
+    "Use `key=${pair%%=*}` after checking `[[ $pair == *=* ]]`; value is `${pair#*=}`; keep raw key for messages.",
+    "Output with `for k in \"${!map[@]}\"; ... | LC_ALL=C sort`, then print count of keys."
+  ],
+  "solution_explanation": "Validating in one pass before printing ensures no partial output on errors. Splitting at the first `=` keeps embedded equals in values, and sorting key lines in the C locale makes associative iteration deterministic."
+}

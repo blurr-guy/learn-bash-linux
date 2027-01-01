@@ -1,0 +1,20 @@
+{
+  "id": "25-arrays/ex04",
+  "num": 4,
+  "title": "Array statistics",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `array-stats.sh N...` that validates every argument as an integer (optional leading minus, digits only, leading zeros allowed), stores them in an indexed array, and prints `count=<n>`, `sum=<sum>`, `min=<min>`, `max=<max>`. With no arguments print `count=0`, `sum=0`, `min=-`, `max=-`. Any invalid integer prints `array-stats.sh: bad integer: <ARG>` on stderr and exits 2 with no stdout; validation happens before any output.",
+  "requirements": [
+    "Count, sum, minimum and maximum reflect all valid integers including negatives.",
+    "No arguments produces the four specified lines with min=- and max=-.",
+    "One invalid argument anywhere aborts with exit 2 and no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "First validate and store into `nums+=(\"$raw\")` using a helper conversion for signs.",
+    "Only after validation loop over `\"${nums[@]}\"` updating sum, min and max.",
+    "Initialize `min` and `max` from `${nums[0]}` when count is non-zero."
+  ],
+  "solution_explanation": "Separating validation from computation protects stdout on errors. Looping with C-style indexes over a dense array avoids word splitting and lets the first element seed min and max."
+}

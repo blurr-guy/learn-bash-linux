@@ -1,0 +1,22 @@
+{
+  "id": "17-scheduling-and-boot/ex06",
+  "num": 6,
+  "title": "Build a safe-cron installer",
+  "difficulty": "Challenge",
+  "minutes": 25,
+  "prompt": "Before installing a crontab on a server, a careful admin lints it. Write a script that reads a **candidate crontab** and writes a cleaned, safe version, reporting every rejected line.\n\nUsage:\n\n```text\nanswer.sh CANDIDATES SAFE_OUT\n```\n\nProcess `CANDIDATES` line by line, keeping the original 1-based line numbers:\n\n1. **Blank lines and comments** (first non-space character `#`) are ignored and not copied.\n2. **Environment assignments** matching `NAME=value` (name starts with a letter or underscore) are copied to `SAFE_OUT` unchanged (leading/trailing spaces trimmed). They are never reported as errors.\n3. A job line with fewer than 6 fields is reported as `LINE: too-few-fields` and not copied.\n4. Otherwise validate the minute and hour fields with the same rules as the audit exercise: `*`, a plain integer in range (minute 0–59, hour 0–23), or `*/N` with `1 <= N <= max`. Report `LINE: bad-minute` or `LINE: bad-hour` and do not copy the line.\n5. A job whose command's first token does **not** start with `/` is reported as `LINE: command-not-absolute` and not copied (cron's `PATH` is minimal, so always use absolute paths).\n6. A valid job is copied to `SAFE_OUT` **normalized**: fields separated by single spaces, and every `%` in the command that is not already escaped is rewritten as `\\%` so cron does not turn it into a newline.\n\nRules for the output and exit status:\n\n- The report goes to **standard output**, one line per rejected job, in input order; valid jobs produce no report line.\n- `SAFE_OUT` is **always created** (empty if nothing qualifies) and contains the copied assignment lines and valid normalized jobs in input order.\n- Exit **1** if at least one job was rejected, otherwise **0**. Write nothing to standard error for normal input.\n\nExample: the candidate\n\n```text\nSHELL=/bin/bash\n0 6 * * * /usr/bin/logger \"date=%F\"\n30 9 * * 1 relative/tool.sh\n```\n\nproduces on stdout:\n\n```text\n3: command-not-absolute\n```\n\nexits 1, and writes to `SAFE_OUT`:\n\n```text\nSHELL=/bin/bash\n0 6 * * * /usr/bin/logger \"date=\\%F\"\n```",
+  "requirements": [
+    "Read the candidate crontab from `$1` and write the cleaned crontab to `$2`; always create `$2`, even when it ends up empty.",
+    "Copy `NAME=value` assignment lines to the output unchanged; ignore blank lines and comments.",
+    "Reject and report, in order: `too-few-fields`, `bad-minute`, `bad-hour`, `command-not-absolute` (first command token must start with `/`), using `<original line number>: <problem>` on stdout.",
+    "Normalize accepted jobs to single spaces and escape every unescaped `%` in the command as `\\%`.",
+    "Exit 1 if any job was rejected and 0 if all job lines were accepted; write nothing to stderr for normal input."
+  ],
+  "fixtures": [],
+  "hints": [
+    "One `awk` program can do the whole job: pass the output path with `-v outfile=\"$2\"`, create it first with `BEGIN { printf \"\" > outfile }`, and use `print … > outfile` for accepted lines.",
+    "Reuse the `valid(expr, max)` helper from the audit exercise. Check the command's first token with `$6 !~ /^\\//` to reject relative commands. Remember to `close(outfile)` in `END` and `exit 1` there only if you saw an error.",
+    "For the percent rewrite, loop over the command string character by character: if the character is `%` and the previous character is not a backslash (or it is the first character), append `\\%`, otherwise append the character. Join fields 6..NF with single spaces first."
+  ],
+  "solution_explanation": "The `awk` program tracks whether any job was rejected, prints the report to stdout, and writes accepted lines to the output file passed via `-v`. It reuses a `valid()` field checker, requires an absolute command path, joins command fields with single spaces, and rewrites unescaped percent signs with a small character loop. The checker runs it on a mixed candidate file with four different problems, on a clean file with extra whitespace that must be normalized, and on a file with no valid jobs where the output file must still be created."
+}

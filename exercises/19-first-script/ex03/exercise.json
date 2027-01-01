@@ -1,0 +1,20 @@
+{
+  "id": "19-first-script/ex03",
+  "num": 3,
+  "title": "Require two arguments",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `require-two.sh A B` that requires exactly two non-empty arguments and prints `A=<A> B=<B>` on stdout, exiting 0. If there are not exactly two arguments, or either is empty, print `usage: require-two.sh A B` on stderr and exit 2 with no stdout.",
+  "requirements": [
+    "With two non-empty arguments the script prints one `A=... B=...` line and exits 0.",
+    "Values containing spaces are preserved literally on the output line.",
+    "Wrong count or an empty first/second argument prints the usage line and exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Check `$# -ne 2` before referencing `$2`.",
+    "After the count check, test `[ -z \"$1\" ] || [ -z \"$2\" ]` and print usage to stderr.",
+    "Print with `printf 'A=%s B=%s\\n' \"$1\" \"$2\"`."
+  ],
+  "solution_explanation": "Two separate guards keep the script safe under `set -u`: count first, then emptiness. printf prints both values verbatim separated by a single space."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "10-sed-stream-editor/ex01",
+  "num": 1,
+  "title": "Lowercase lines with sed",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script that reads stdin and prints every line converted to lowercase ASCII letters (A-Z become a-z), leaving all other characters unchanged. Use sed and take no arguments; exit 0.",
+  "requirements": [
+    "Each line is printed with uppercase ASCII letters lowercased.",
+    "Digits, punctuation and spaces are unchanged; empty input prints nothing.",
+    "The script exits 0 with no stderr."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Use `sed 'y/ABCDEFGHIJKLMNOPQRSTUVWXYZ/abcdefghijklmnopqrstuvwxyz/'`.",
+    "sed reads stdin and prints automatically when no -n is given.",
+    "Take no arguments; no extra message is needed."
+  ],
+  "solution_explanation": "sed's `y` command transliterates each uppercase letter to the matching lowercase letter and passes everything else through unchanged."
+}

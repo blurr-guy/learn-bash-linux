@@ -1,0 +1,20 @@
+{
+  "id": "19-first-script/ex06",
+  "num": 6,
+  "title": "Word summary with manual option parsing",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `summary.sh` implementing: `summary.sh [-u|--upper] [-n N|--count N] [-h|--help] [--] WORD...`. Options must come before words; `--` ends options (later arguments are words even if they start with `-`). Remaining WORD arguments are joined with single spaces into one sentence. `-u`/`--upper` uppercases the sentence using ASCII rules; `-n N`/`--count N` (or `--count=N`, `--upper` has no argument) sets repetitions from 1 to 5 (default 1). Output is one line per repetition: `<i>/<N>: <sentence>` for i from 1 to N. `-h`/`--help` prints `usage: summary.sh [-u|--upper] [-n N|--count N] [--] WORD...` on stdout and exits 0. Unknown option, missing N, N not an integer 1–5, or no words print a clear message on stderr (`summary.sh: ...` or the usage line) and exit 2. Duplicate -n uses the last value. Success exits 0.",
+  "requirements": [
+    "Options are applied only before the first word or until `--`; all remaining arguments form the sentence separated by single spaces.",
+    "The sentence is uppercased with -u/--upper and printed N times as `i/N: sentence`.",
+    "`--help` prints the usage line to stdout and exits 0; unknown options, bad/missing N and missing words exit 2 with no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Parse with `while [ \"$#\" -gt 0 ]` and `case $1 in`; use `shift 2` for `-n`/`--count` and `${1#*=}` for `--count=*`.",
+    "After parsing, validate `raw` with `[[ $raw =~ ^[0-9]+$ ]]` and `1 <= value <= 5`; treat no remaining words as usage error.",
+    "Build `sentence=\"$*\"` after options are removed; for uppercase use `tr '[:lower:]' '[:upper:]'`; loop with arithmetic for and printf `'%d/%d: %s\\n'`."
+  ],
+  "solution_explanation": "A manual while/case loop handles short, long and `--opt=value` forms before the first non-option word; `--` breaks out with remaining args intact as words. Validating count after parsing avoids partial work, and `$*` rejoins the remaining words with single spaces."
+}

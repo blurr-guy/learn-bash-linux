@@ -1,0 +1,20 @@
+{
+  "id": "35-c-projects-and-make/ex01",
+  "num": 1,
+  "title": "Minimal project generator",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `make-hello.sh DIR NAME` that creates a minimal C project in DIR and builds it with make. Create the directory if needed (fail with `make-hello.sh: cannot create: <DIR>` on stderr and exit 1 if it exists as a non-directory or cannot be created). Write `DIR/main.c` that prints `Hello, <argv[1]>!` when given an argument, or compiles and runs so the script prints the greeting for NAME. Write `DIR/Makefile` with `CC ?= gcc`, `CFLAGS ?= -std=c11 -Wall -Wextra -Werror`, a default target `greeter` that compiles `main.c` to `greeter`, and a `clean` target removing `greeter`, marked `.PHONY`. Build silently with `make -s -C DIR`, execute `DIR/greeter NAME` so the greeting is the script's only stdout, and leave the source, Makefile and built binary in DIR. Wrong argument count or empty DIR/NAME prints `usage: make-hello.sh DIR NAME` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "A valid run prints `Hello, <NAME>!`, creates the source, Makefile and executable, and leaves no stray output from make or gcc.",
+    "A directory name containing a space works, and the generated Makefile mentions strict warning flags and a clean target.",
+    "Missing arguments or an empty argument print usage with exit 2; using a plain file as DIR prints the cannot-create error with exit 1 and empty stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 2`, non-empty DIR and NAME. Reject `[ -e \"$dir\" ] && [ ! -d \"$dir\" ]`, then `mkdir -p -- \"$dir\"` inside an `if` and print the cannot-create message on failure.",
+    "Write `main.c` with a quoted heredoc: if `argc > 1` print `Hello, %s!\\n` with `argv[1]`, else `Hello, world!\\n`. Write `Makefile` with a quoted heredoc and a real tab before the compile and clean recipes.",
+    "Run `if ! make -s -C \"$dir\" >/dev/null 2>&1; then ... exit 1; fi`, then execute `\"$dir/greeter\" \"$name\"` as the final command."
+  ],
+  "solution_explanation": "Writing both files from quoted here-documents avoids shell expansion of Makefile variables and preserves the tab required in recipes. Checking the directory before `mkdir -p` distinguishes a plain file from a creatable directory, and running make with `-C` keeps paths explicit even when DIR contains spaces. The wrapper only prints the compiled program's output, so its stdout stays easy to grade."
+}

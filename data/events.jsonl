@@ -1,0 +1,60 @@
+{"ts": "2026-12-19T09:03:13Z", "user": "priya", "action": "logout", "ok": true, "ms": 347}
+{"ts": "2026-12-19T09:05:14Z", "user": "neha", "action": "view_course", "ok": true, "ms": 132, "course": "c"}
+{"ts": "2026-12-19T09:08:58Z", "user": "rahul", "action": "view_course", "ok": true, "ms": 239, "course": "unix"}
+{"ts": "2026-12-19T09:12:15Z", "user": "neha", "action": "login", "ok": true, "ms": 107}
+{"ts": "2026-12-19T09:12:56Z", "user": "rahul", "action": "view_course", "ok": true, "ms": 205, "course": "c"}
+{"ts": "2026-12-19T09:13:34Z", "user": "rahul", "action": "view_course", "ok": true, "ms": 78, "course": "unix"}
+{"ts": "2026-12-19T09:14:07Z", "user": "amit", "action": "login", "ok": true, "ms": 127}
+{"ts": "2026-12-19T09:15:35Z", "user": "neha", "action": "submit_exercise", "ok": true, "ms": 309}
+{"ts": "2026-12-19T09:17:01Z", "user": "rahul", "action": "login", "ok": true, "ms": 399}
+{"ts": "2026-12-19T09:17:12Z", "user": "amit", "action": "login", "ok": true, "ms": 90}
+{"ts": "2026-12-19T09:19:30Z", "user": "amit", "action": "login", "ok": false, "ms": 308}
+{"ts": "2026-12-19T09:22:51Z", "user": "neha", "action": "submit_exercise", "ok": true, "ms": 373, "ip": "192.0.2.22"}
+{"ts": "2026-12-19T09:22:57Z", "user": "riy", "action": "login", "ok": true, "ms": 329}
+{"ts": "2026-12-19T09:24:59Z", "user": "rahul", "action": "login", "ok": true, "ms": 359}
+{"ts": "2026-12-19T09:28:28Z", "user": "riy", "action": "logout", "ok": true, "ms": 192}
+{"ts": "2026-12-19T09:29:27Z", "user": "deploy", "action": "login", "ok": true, "ms": 169}
+{"ts": "2026-12-19T09:33:04Z", "user": "priya", "action": "login", "ok": true, "ms": 101}
+{"ts": "2026-12-19T09:33:11Z", "user": "riy", "action": "login", "ok": true, "ms": 407, "ip": "192.0.2.22"}
+{"ts": "2026-12-19T09:36:02Z", "user": "amit", "action": "view_course", "ok": true, "ms": 139, "course": "c"}
+{"ts": "2026-12-19T09:36:24Z", "user": "rahul", "action": "view_course", "ok": false, "ms": 317, "course": "c"}
+{"ts": "2026-12-19T09:39:53Z", "user": "riy", "action": "submit_exercise", "ok": true, "ms": 510}
+{"ts": "2026-12-19T09:41:48Z", "user": "deploy", "action": "view_course", "ok": true, "ms": 246, "course": "c", "ip": "192.0.2.31"}
+{"ts": "2026-12-19T09:45:30Z", "user": "neha", "action": "login", "ok": true, "ms": 434}
+{"ts": "2026-12-19T09:48:01Z", "user": "neha", "action": "submit_exercise", "ok": true, "ms": 214}
+{"ts": "2026-12-19T09:49:15Z", "user": "rahul", "action": "download_notes", "ok": false, "ms": 406}
+{"ts": "2026-12-19T09:53:04Z", "user": "deploy", "action": "submit_exercise", "ok": true, "ms": 401}
+{"ts": "2026-12-19T09:55:34Z", "user": "priya", "action": "login", "ok": true, "ms": 294}
+{"ts": "2026-12-19T09:58:20Z", "user": "priya", "action": "login", "ok": true, "ms": 429}
+{"ts": "2026-12-19T10:01:24Z", "user": "rahul", "action": "login", "ok": true, "ms": 323, "ip": "192.0.2.14"}
+{"ts": "2026-12-19T10:01:45Z", "user": "priya", "action": "login", "ok": true, "ms": 296}
+{"ts": "2026-12-19T10:04:01Z", "user": "amit", "action": "login", "ok": true, "ms": 395}
+{"ts": "2026-12-19T10:06:35Z", "user": "neha", "action": "logout", "ok": true, "ms": 114, "ip": "192.0.2.14"}
+{"ts": "2026-12-19T10:09:03Z", "user": "rahul", "action": "submit_exercise", "ok": true, "ms": 401}
+{"ts": "2026-12-19T10:11:32Z", "user": "neha", "action": "view_course", "ok": true, "ms": 309, "course": "bash"}
+{"ts": "2026-12-19T10:13:05Z", "user": "rahul", "action": "submit_exercise", "ok": true, "ms": 431, "ip": "192.0.2.14"}
+{"ts": "2026-12-19T10:15:13Z", "user": "riy", "action": "view_course", "ok": true, "ms": 323, "course": "c"}
+{"ts": "2026-12-19T10:18:24Z", "user": "neha", "action": "logout", "ok": true, "ms": 266}
+{"ts": "2026-12-19T10:20:30Z", "user": "deploy", "action": "view_course", "ok": true, "ms": 273, "course": "unix", "ip": "198.51.100.40"}
+{"ts": "2026-12-19T10:21:49Z", "user": "riy", "action": "download_notes", "ok": false, "ms": 645}
+{"ts": "2026-12-19T10:22:59Z", "user": "riy", "action": "login", "ok": true, "ms": 223}
+{"ts": "2026-12-19T10:26:59Z", "user": "riy", "action": "download_notes", "ok": true, "ms": 439, "ip": "198.51.100.40"}
+{"ts": "2026-12-19T10:30:16Z", "user": "priya", "action": "login", "ok": true, "ms": 365}
+{"ts": "2026-12-19T10:32:50Z", "user": "riy", "action": "submit_exercise", "ok": true, "ms": 382}
+{"ts": "2026-12-19T10:34:18Z", "user": "amit", "action": "login", "ok": true, "ms": 283}
+{"ts": "2026-12-19T10:38:17Z", "user": "amit", "action": "view_course", "ok": true, "ms": 278, "course": "unix", "ip": "192.0.2.31"}
+{"ts": "2026-12-19T10:42:03Z", "user": "riy", "action": "view_course", "ok": true, "ms": 277, "course": "unix"}
+{"ts": "2026-12-19T10:44:13Z", "user": "rahul", "action": "view_course", "ok": true, "ms": 199, "course": "c", "ip": "192.0.2.22"}
+{"ts": "2026-12-19T10:45:12Z", "user": "priya", "action": "logout", "ok": true, "ms": 117, "ip": "198.51.100.40"}
+{"ts": "2026-12-19T10:45:59Z", "user": "riy", "action": "login", "ok": false, "ms": 194}
+{"ts": "2026-12-19T10:46:14Z", "user": "rahul", "action": "view_course", "ok": true, "ms": 186, "course": "bash"}
+{"ts": "2026-12-19T10:46:32Z", "user": "priya", "action": "login", "ok": false, "ms": 350}
+{"ts": "2026-12-19T10:49:16Z", "user": "rahul", "action": "view_course", "ok": true, "ms": 244, "course": "unix"}
+{"ts": "2026-12-19T10:50:19Z", "user": "priya", "action": "view_course", "ok": true, "ms": 132, "course": "bash", "ip": "192.0.2.22"}
+{"ts": "2026-12-19T10:51:14Z", "user": "priya", "action": "view_course", "ok": true, "ms": 67, "course": "unix", "ip": "192.0.2.31"}
+{"ts": "2026-12-19T10:53:37Z", "user": "riy", "action": "submit_exercise", "ok": true, "ms": 212}
+{"ts": "2026-12-19T10:57:12Z", "user": "riy", "action": "view_course", "ok": true, "ms": 134, "course": "unix"}
+{"ts": "2026-12-19T10:59:30Z", "user": "deploy", "action": "view_course", "ok": true, "ms": 284, "course": "bash"}
+{"ts": "2026-12-19T11:01:50Z", "user": "priya", "action": "submit_exercise", "ok": false, "ms": 358}
+{"ts": "2026-12-19T11:04:15Z", "user": "riy", "action": "login", "ok": true, "ms": 274, "ip": "198.51.100.40"}
+{"ts": "2026-12-19T11:05:28Z", "user": "riy", "action": "view_course", "ok": true, "ms": 158, "course": "unix"}

@@ -1,0 +1,20 @@
+{
+  "id": "23-conditionals/ex05",
+  "num": 5,
+  "title": "IPv4 address validator",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `valid-ip.sh IP` that prints `valid` and exits 0 when IP is exactly four dot-separated decimal octets 0–255 with no leading zeros (each octet is `0` or starts with 1–9; only digits). Otherwise print `invalid` and exit 1. Wrong argument count prints `usage: valid-ip.sh IP` on stderr and exits 2 with no stdout. An empty string is an invalid IP.",
+  "requirements": [
+    "Addresses need four octets in dotted-quad form.",
+    "Leading zeros like 01 and values above 255 are invalid; `0` and `255` are valid.",
+    "Invalid input prints invalid and exits 1; wrong usage exits 2 with no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1`; split with `IFS=. read -r -a parts <<< \"$1\"` and require 4 elements.",
+    "Use `[[ $ip =~ ^[0-9]{1,3}(\\.[0-9]{1,3}){3}$ ]]` first to reject empty fields and junk.",
+    "Loop octets: reject leading zero (`[[ $o == 0?* ]]`), then `(( 10#$o <= 255 ))`."
+  ],
+  "solution_explanation": "The regex enforces shape, the array split gives exactly four octets, and the loop checks each numeric range while rejecting leading zeros. Counting failures lets one branch print the final verdict and set the exit status."
+}

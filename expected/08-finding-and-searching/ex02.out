@@ -1,0 +1,10 @@
+BIG LOGS:
+fakefs/logs/app1.log
+fakefs/logs/app2.log
+fakefs/logs/error.log
+TOP LEVEL:
+fakefs/README.md
+EXECUTABLE:
+fakefs/scripts/backup.sh
+fakefs/scripts/deploy.sh
+fakefs/scripts/hello.sh

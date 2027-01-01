@@ -1,0 +1,140 @@
+{
+  "module": "12-perl-for-text",
+  "title": "Perl for Text Processing — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "Perl sigils",
+      "prompt": "In Perl, which sigils introduce a scalar, an array and a hash respectively?",
+      "options": [
+        "@, %, $",
+        "$, @, %",
+        "%, $, @",
+        "$ , %, @?"
+      ],
+      "answer": 1,
+      "explanation": "Scalars use `$`, arrays use `@` and hashes use `%`. Indexing an array or hash element returns a scalar, so it is written `$a[0]` or `$h{k}`."
+    },
+    {
+      "id": "q02",
+      "type": "truefalse",
+      "topic": "Operators",
+      "prompt": "In Perl, `eq` compares strings while `==` compares numbers.",
+      "answer": true,
+      "explanation": "Numeric operators are `==`, `!=`, `<`, `>`, `<=>`, `<=`, `>=`; string operators are `eq`, `ne`, `lt`, `gt`, `cmp`, `le`, `ge`."
+    },
+    {
+      "id": "q03",
+      "type": "mcq",
+      "topic": "Scalar context",
+      "prompt": "What does this print? `my @a = (10, 20, 30); print scalar @a;`",
+      "options": [
+        "10",
+        "3",
+        "1",
+        "@a",
+        "201030"
+      ],
+      "answer": 1,
+      "explanation": "`scalar @a` evaluates the array in scalar context and returns the number of elements, which is 3."
+    },
+    {
+      "id": "q04",
+      "type": "fill",
+      "topic": "Quoting",
+      "prompt": "Which quotes interpolate variables in Perl: single quotes or double quotes?",
+      "accept": [
+        "double",
+        "double quotes",
+        "\"\"",
+        "double-quoted"
+      ],
+      "explanation": "Double-quoted strings interpolate `$var` and `@arr` and interpret escapes such as `\\n`; single-quoted strings are literal except for `\\'` and `\\\\`."
+    },
+    {
+      "id": "q05",
+      "type": "mcq",
+      "topic": "Regex binding",
+      "prompt": "Which expression tests whether `$line` contains `ERROR`?",
+      "options": [
+        "if ($line = /ERROR/)",
+        "if ($line =~ /ERROR/)",
+        "if ($line == /ERROR/)",
+        "if (/$line/ =~ ERROR)"
+      ],
+      "answer": 1,
+      "explanation": "`=~` binds the pattern on the right to the variable on the left. A bare `/ERROR/` tests `$_`, and `=` would assign."
+    },
+    {
+      "id": "q06",
+      "type": "output",
+      "topic": "Substitution",
+      "prompt": "What does this print? `printf 'a-b-c\\n' | perl -pe 's/-/_/'`",
+      "accept": [
+        "a_b-c",
+        "a_b-c\n"
+      ],
+      "explanation": "Without `g`, `s///` replaces only the first match on each line. With `/g` it would print `a_b_c`."
+    },
+    {
+      "id": "q07",
+      "type": "mcq",
+      "topic": "One-liner switches",
+      "prompt": "What does `perl -pi.bak -e 's/foo/bar/g' file` do?",
+      "options": [
+        "Prints the changed lines without changing the file",
+        "Edits the file in place and saves its original as file.bak",
+        "Renames file to file.bak and writes bar wherever foo was",
+        "Fails unless file.bak already exists"
+      ],
+      "answer": 1,
+      "explanation": "`-i.bak` is in-place editing with a backup extension: the original is renamed to `file.bak` and the edited output is written to `file`."
+    },
+    {
+      "id": "q08",
+      "type": "multi",
+      "topic": "Command-line flags",
+      "prompt": "Which statements about Perl's `-lane` switches are true? Select all that apply.",
+      "options": [
+        "`-n` makes Perl loop over input lines without auto-printing",
+        "`-l` handles line endings on input and output",
+        "`-a` splits each line into `@F`",
+        "`-e` forces output to stderr"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "`-l`, `-a` and `-n` combine exactly as described; `-e` simply introduces the code to execute."
+    },
+    {
+      "id": "q09",
+      "type": "order",
+      "topic": "Pipeline reasoning",
+      "prompt": "Put these steps in the order Perl performs them for `perl -ne 'print if /error/i' log.txt`.",
+      "items": [
+        "Read the next line from log.txt into $_",
+        "Match $_ against /error/i and evaluate the condition",
+        "If matched, print $_ to standard output",
+        "Repeat until input ends, then exit the program"
+      ],
+      "explanation": "`-n` wraps the code in a loop that reads one line at a time from the file arguments, so each line flows through read, test, print, repeat."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Control flow",
+      "prompt": "Which Perl statement is equivalent to `unless ($ok) { warn ... }`?",
+      "options": [
+        "if ($ok) { warn ... }",
+        "if (! $ok) { warn ... }",
+        "if ($ok == 0) { warn ... } string context",
+        "while (! $ok) { warn ... } loop"
+      ],
+      "answer": 1,
+      "explanation": "`unless (COND)` is `if (! COND)`: the block runs when the condition is false. `unless` is not a loop."
+    }
+  ]
+}

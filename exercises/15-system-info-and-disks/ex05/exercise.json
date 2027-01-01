@@ -1,0 +1,20 @@
+{
+  "id": "15-system-info-and-disks/ex05",
+  "num": 5,
+  "title": "Disk device report from lsblk rows",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `lsblk-disks.sh` that reads `lsblk -dn -o NAME,SIZE,TYPE`-style rows from stdin (`name size type`, whitespace-separated; blank lines and lines whose first non-space character is `#` are ignored). For every row of type `disk`, print `disk <name> <size>` in input order. End with `disks=<count>`. A non-comment row with fewer than 3 fields prints `lsblk-disks.sh: bad line <N>: <line>` on stderr (N is the 1-based input line number) and exits 1 **without printing any stdout**. Otherwise exit 0. Any arguments print `usage: lsblk-disks.sh` on stderr and exit 2.",
+  "requirements": [
+    "Every disk row prints as `disk name size` in input order followed by `disks=N`.",
+    "Partitions and rom rows are ignored; comments and blanks are skipped without complaint.",
+    "A malformed row produces only stderr and exit 1 (no partial stdout); arguments exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Check `$# -eq 0` first.",
+    "Accumulate output in a variable or temp file while validating; on a bad line print the error and exit 1 before emitting anything.",
+    "Track NR for the original line number; skip `/^[[:space:]]*#/` and blank lines, require NF >= 3."
+  ],
+  "solution_explanation": "Buffering report lines until all rows validate guarantees no partial stdout on a malformed row. awk records the original line number in NR, filters comments/blanks, and writes the error to stderr before exiting 1; otherwise its END summary prints."
+}

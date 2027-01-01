@@ -1,0 +1,20 @@
+{
+  "id": "31-real-data-csv-logs-json/ex02",
+  "num": 2,
+  "title": "CSV threshold filter",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `csv-filter.sh FILE MIN` for CSV rows with header `id,name,score`. MIN must be a decimal integer from 0 to 100 inclusive (leading zeros allowed); otherwise print `usage: csv-filter.sh FILE MIN` on stderr and exit 2 with no stdout. If FILE is missing, not a regular file or unreadable print `csv-filter.sh: cannot read: <FILE>` on stderr and exit 1 with no stdout. Otherwise print the header line, then each data row whose score is greater than or equal to MIN, preserving the original `id,name,score` text and order, each on its own LF-terminated line. Strip trailing carriage returns from input lines. If no row qualifies, still print only the header. Success exits 0. Wrong argument count prints the usage line on stderr and exits 2.",
+  "requirements": [
+    "Rows with score at or above MIN are kept in order; the header is always printed even when nothing matches.",
+    "CRLF files produce clean LF output; MIN with leading zeros works; names with spaces stay intact.",
+    "Invalid or out-of-range MIN and wrong argument count exit 2 with usage; missing file exits 1 with the read message."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 2`, then `[[ $min_raw =~ ^[0-9]+$ ]]` and range 0..100 after `10#$min_raw`; validate FILE readability.",
+    "Use `awk -v min=\"$min\" 'BEGIN { FS = OFS = \",\" } NR == 1 { sub(/\\r$/, \"\", $0); print; next } { sub(/\\r$/, \"\", $3); if (($3 + 0) >= min) print }' \"$file\"`.",
+    "Range-check the converted MIN before printing; `BEGIN { FS = OFS = \",\" }` keeps output comma-separated."
+  ],
+  "solution_explanation": "Setting both `FS` and `OFS` to a comma preserves the three-column layout when awk rebuilds filtered records, and stripping `\\r` from the header line and score field normalises CRLF input. Validation before awk invocation guarantees no partial stdout on errors."
+}

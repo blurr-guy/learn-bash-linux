@@ -1,0 +1,20 @@
+{
+  "id": "22-input-and-arguments/ex03",
+  "num": 3,
+  "title": "Drop the first arguments",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `drop.sh N ARG...` that validates N as a non-negative decimal integer (leading zeros allowed) and then removes the first N ARG arguments (if N is larger than the number of ARGs, all arguments are dropped). Print `count=<remaining count>` followed by each remaining argument on its own line, exactly and in order. Wrong argument count (no N) prints `usage: drop.sh N ARG...` on stderr and exits 2; an invalid N prints `drop.sh: bad N: <N>` on stderr and exits 2. No output on errors.",
+  "requirements": [
+    "The remaining count and arguments appear after dropping exactly N arguments from the front.",
+    "N=0 keeps all arguments; an N larger than the number of ARGs yields count=0 with no argument lines.",
+    "Arguments may be empty or contain spaces; invalid N or missing N exits 2 with no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -ge 1`; split off N with `n=$1; shift`.",
+    "Check `[[ $n =~ ^[0-9]+$ ]]`, then `n=$((10#$n))`.",
+    "If `n -le $#` use `shift \"$n\"` else `shift $#`; print count then `for a in \"$@\"`."
+  ],
+  "solution_explanation": "Removing N before shifting avoids losing the number, validation prevents arithmetic on text, and comparing N to `$#` avoids a failing shift when N is too large. The quoted `\"$@\"` loop preserves every remaining argument exactly."
+}

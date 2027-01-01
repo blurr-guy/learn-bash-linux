@@ -1,0 +1,7 @@
+The   quick brown fox jumps over the lazy dog.  
+Unix  is  powerful.
+teh shell is a  command interpreter. 
+Bash is fun.
+This line should be removed.
+In the beginning there was the command line.
+Unix is powerful.

@@ -1,0 +1,20 @@
+{
+  "id": "32-networking-from-scripts/ex05",
+  "num": 5,
+  "title": "Service registry report",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `registry-report.sh SOURCE` that fetches JSON from SOURCE with curl as in `api-summary.sh` and reports services grouped by owner. The document must be an array of objects with: `name` matching `^[A-Za-z0-9_-]+$`, `owner` matching `^[A-Za-z0-9_-]+$`, `port` an integer 1–65535, and `healthy` a boolean; all `name` values must be unique. On success print `total=<n> up=<u> down=<d>` on the first line, then for each distinct owner sorted in C byte order print `owner <owner> total=<t> up=<o> ports=<list>` where `<list>` is that owner's service ports sorted ascending numerically (including duplicates) joined by commas with no spaces. An empty array prints only `total=0 up=0 down=0`. Fetch failure prints `registry-report.sh: fetch failed: <SOURCE>` on stderr with exit 1 and no stdout; invalid JSON or schema violation (including duplicate names) prints `registry-report.sh: invalid data: <SOURCE>` on stderr with exit 1 and no stdout. Wrong argument count prints `usage: registry-report.sh SOURCE` on stderr and exits 2.",
+  "requirements": [
+    "Summary counts and per-owner totals, up counts and port lists are correct; owners are sorted in C byte order and ports numerically ascending.",
+    "A single owner and mixed owners both work; an empty array prints only the totals line.",
+    "Duplicate names, port strings or out-of-range ports, invalid owner names, malformed JSON and fetch failures exit 1 with the exact message and empty stdout; usage errors exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and non-empty SOURCE; convert URL with `case`; fetch to temp with curl; validate schema and uniqueness in a single `jq -e` expression (use `map(.name) | length == (unique | length)` carefully with parentheses).",
+    "Print summary counts using jq: `total=$(jq 'length' \"$tmp\")` and `up=$(jq '[.[] | select(.healthy)] | length' \"$tmp\")`, then `printf 'total=%d up=%d down=%d\\n' \"$total\" \"$up\" \"$((total - up))\"`.",
+    "Emit TSV rows `owner port 1|0` via `jq -r '.[] | [.owner, (.port|tostring), (if .healthy then \"1\" else \"0\" end)] | @tsv' \"$tmp\" | LC_ALL=C sort -t $'\\t' -k1,1 -k2,2n`, then aggregate with awk using an `emit()` function when the owner changes and in `END`."
+  ],
+  "solution_explanation": "Separating validation from formatting ensures no partial output for bad payloads. The TSV pipeline lets `LC_ALL=C sort -t tab -k1,1 -k2,2n` handle owner byte order and numeric port order in one step; awk only needs to accumulate counts and comma-join the already sorted ports per owner. The up count comes from jq rather than parsing text, keeping the schema logic in one place."
+}

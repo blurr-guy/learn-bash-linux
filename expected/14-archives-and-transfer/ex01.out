@@ -1,0 +1,8 @@
+backup-src/cache/thumb1.tmp
+backup-src/cache/thumb2.tmp
+backup-src/config/app.conf
+backup-src/config/db.conf
+backup-src/db/schema.sql
+backup-src/db/students.sql
+backup-src/docs/handbook.md
+backup-src/docs/policy.txt

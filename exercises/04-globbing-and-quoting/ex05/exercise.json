@@ -1,0 +1,20 @@
+{
+  "id": "04-globbing-and-quoting/ex05",
+  "num": 5,
+  "title": "Recursive safe file listing",
+  "difficulty": "Hard",
+  "minutes": 11,
+  "prompt": "Write a script `list-files.sh DIR` that recursively prints every regular file under DIR, one per line, in ascending byte order (LC_ALL=C). Names may contain spaces, newlines, leading dashes, glob characters and leading dots.\n\nRules:\n- Print each path exactly as `find DIR` formats it (starting with DIR as given).\n- Include hidden files. Exclude directories, symlinks and other non-regular entries.\n- Wrong argument count: print `usage: list-files.sh DIR` on stderr and exit 2.\n- DIR missing or not a directory: print `list-files.sh: not a directory: <DIR>` on stderr and exit 1.\n- Do not parse `ls` output and do not use unquoted command substitution over find.",
+  "requirements": [
+    "All regular files, including hidden ones and those with spaces or brackets, are printed once each as `find DIR` prints them.",
+    "The output is sorted in ascending byte order.",
+    "Symlinks and directories are excluded; empty directories print nothing; bad usage exits 2 and a missing directory exits 1."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$#` and `[ -d \"$1\" ]` first.",
+    "Use `find \"$1\" -type f -print0 | LC_ALL=C sort -z` and read with `while IFS= read -r -d '' f`.",
+    "Print with `printf '%s\\n' \"$f\"`; process substitution `< <(...)` feeds the loop without a subshell."
+  ],
+  "solution_explanation": "`-print0` and `read -d ''` carry any legal filename except NUL safely; `-type f` excludes directories and symlinks, and `sort -z` orders NUL-recorded names in the C locale. Quoting the variable in printf keeps the name intact."
+}

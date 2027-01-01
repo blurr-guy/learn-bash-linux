@@ -1,0 +1,16 @@
+LOGS:
+fakefs/logs/app1.log
+fakefs/logs/app2.log
+fakefs/logs/error.log
+fakefs/logs/run.log
+SCRIPTS:
+fakefs/scripts/backup.sh
+fakefs/scripts/deploy.sh
+fakefs/scripts/hello.sh
+fakefs/scripts/lib.sh
+HEADERS:
+fakefs/projects/alpha/include/util.h
+READMES:
+fakefs/README.md
+fakefs/projects/alpha/README.md
+fakefs/projects/beta/README.md

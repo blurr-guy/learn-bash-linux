@@ -1,0 +1,141 @@
+{
+  "module": "14-archives-and-transfer",
+  "title": "Archives, Compression, and Transfer — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "Archiving vs compression",
+      "prompt": "Which statement best explains the difference between **archiving** and **compression**?",
+      "options": [
+        "Archiving shrinks bytes and compression bundles many files into one container",
+        "Archiving bundles many files and directories into one container; compression shrinks a byte stream",
+        "They are two names for the same operation performed by gzip and tar alike",
+        "Archiving only works on directories and compression only works on image files"
+      ],
+      "answer": 1,
+      "explanation": "tar is an archiver: it records many files, paths and metadata into one container without necessarily shrinking anything. gzip, bzip2 and xz are compressors: they shrink a byte stream and know nothing about directories, which is why `tar -czf` combines the two jobs. Option A reverses the roles; C confuses the tools; D is false for both utilities."
+    },
+    {
+      "id": "q02",
+      "type": "mcq",
+      "topic": "tar flags",
+      "prompt": "Which command creates a gzip-compressed archive named `logs.tar.gz` from the directory `logs`?",
+      "options": [
+        "tar -cz logs.tar.gz logs",
+        "tar -cfz logs.tar.gz logs",
+        "tar -czf logs.tar.gz logs",
+        "tar -xf logs.tar.gz logs"
+      ],
+      "answer": 2,
+      "explanation": "`-c` creates, `-z` selects gzip and `-f` must be the last bundled flag so the next word (`logs.tar.gz`) is the archive name. `tar -cz` omits `f`; `tar -cfz` makes `z` the archive name and treats `logs.tar.gz` as an input; `-x` extracts instead of creating."
+    },
+    {
+      "id": "q03",
+      "type": "order",
+      "topic": "Safe extraction workflow",
+      "prompt": "Put the safe archive extraction workflow in the correct order.",
+      "items": [
+        "List the archive members with tar -tf to inspect the names",
+        "Refuse the archive if any member starts with / or contains a .. component",
+        "Create an empty destination directory and extract with tar -xf archive -C dest",
+        "Verify the extracted files against the source (for example with diff -r)",
+        "Delete the archive only after the extraction has been verified"
+      ],
+      "explanation": "Inspection must come before writing anything: `tar -tf` reveals absolute paths, `..` traversal names and tarbombs. Extraction goes into a fresh directory you control, verification proves the round trip, and only then is it safe to remove the archive."
+    },
+    {
+      "id": "q04",
+      "type": "multi",
+      "topic": "Compression flags",
+      "prompt": "Which `tar` flags select a compressor when **creating** an archive? (Select all that apply.)",
+      "options": [
+        "`-z`",
+        "`-j`",
+        "`-J`",
+        "`-c`",
+        "`-v`"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "`-z` uses gzip, `-j` bzip2 and `-J` xz. `-c` means create (the verb) and `-v` means verbose; neither compresses. When reading an existing compressed archive, GNU tar detects the compressor from the file's magic bytes, so `-t` and `-x` usually work without these flags."
+    },
+    {
+      "id": "q05",
+      "type": "truefalse",
+      "topic": "Archive safety",
+      "prompt": "If `tar -tzf download.tar.gz` prints a member named `../notes.txt`, it is safe to extract as long as you are inside an empty directory.",
+      "answer": false,
+      "explanation": "A `..` path component is a parent-directory traversal: the member would be written above the intended extraction directory. The parent of an empty directory is not empty. Refuse an archive containing `..` or absolute members and find a trustworthy copy; do not attempt to work around the protection."
+    },
+    {
+      "id": "q06",
+      "type": "mcq",
+      "topic": "Single-file compression",
+      "prompt": "After running `gzip app.log`, which file(s) exist and how can you read the original text without recreating it?",
+      "options": [
+        "Both app.log and app.log.gz exist; use cat app.log",
+        "Only app.log remains; gzip printed the compressed data",
+        "Only app.log.gz exists; use zcat app.log.gz to view the text",
+        "Only app.log.gz exists; use cat app.log.gz because gzip keeps text readable"
+      ],
+      "answer": 2,
+      "explanation": "By default `gzip` replaces the original with the compressed `.gz` file. `zcat` (or `gzip -dc`) decompresses to standard output so you can view or pipe the text without writing the original back. `gzip -k` would have kept the original, and `cat` on binary compressed data is garbage."
+    },
+    {
+      "id": "q07",
+      "type": "fill",
+      "topic": "Integrity tests",
+      "prompt": "Which gzip option tests an archive's integrity, printing nothing and returning **0** when the file is intact? Write the short option.",
+      "accept": [
+        "-t",
+        "t"
+      ],
+      "placeholder": "-?",
+      "explanation": "`gzip -t file.gz` reads the whole compressed stream and verifies its checksum and structure. It prints nothing on success and exits 0; on corruption it prints an error and exits non-zero. bzip2 and xz use the same `-t` option."
+    },
+    {
+      "id": "q08",
+      "type": "fill",
+      "topic": "Checksum manifests",
+      "prompt": "Complete the command to verify every file listed in `SHA256SUMS`: `sha256sum ______ SHA256SUMS`",
+      "accept": [
+        "-c",
+        "--check"
+      ],
+      "placeholder": "option",
+      "explanation": "`sha256sum -c SHA256SUMS` (long form `--check`) reads each `<digest>  <filename>` line, recomputes the file's digest and prints `<name>: OK` or `FAILED`. It exits 0 only when every listed file matches."
+    },
+    {
+      "id": "q09",
+      "type": "mcq",
+      "topic": "rsync trailing slash",
+      "prompt": "What is the difference between `rsync -a src/ dest/` and `rsync -a src dest/`?",
+      "options": [
+        "The first copies the contents of src into dest; the second creates dest/src and copies the directory itself",
+        "The first creates dest/src; the second copies only the files at the top of dest",
+        "They are identical because a trailing slash on any directory argument is ignored",
+        "The first deletes extra files in dest; the second appends them"
+      ],
+      "answer": 0,
+      "explanation": "A trailing slash on the **source** means \"the contents of this directory\": `src/` puts `file` at `dest/file`. Without it, rsync copies the directory entry itself, producing `dest/src/file`. A trailing slash on the destination makes no difference, and deletion requires `--delete`."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "zip and unzip",
+      "prompt": "Which pair of commands correctly archives the directory `docs` into `docs.zip` and extracts it into `out/` without cluttering the screen?",
+      "options": [
+        "zip -qr docs.zip docs  ·  unzip -q docs.zip -d out",
+        "zip -r docs.zip docs  ·  unzip -q docs.zip out",
+        "zip -q docs.zip docs/  ·  unzip -l docs.zip out",
+        "zip -rq docs.zip docs  ·  unzip -d docs.zip -q out"
+      ],
+      "answer": 0,
+      "explanation": "`zip -qr` recurses into the directory (`-r`) and stays quiet (`-q`); `unzip -q docs.zip -d out` extracts quietly into the directory named by `-d`. Option B passes `out` as a member filter instead of a destination; option C omits recursive mode; option D puts `-d` before the archive and uses it as a flag for a member name, and `-l` only lists."
+    }
+  ]
+}

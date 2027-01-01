@@ -1,0 +1,109 @@
+{
+  "module": "25-arrays",
+  "title": "Arrays — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "indexing",
+      "prompt": "For `a=(red green blue)`, what is `${a[1]}`?",
+      "options": [
+        "red",
+        "green",
+        "blue",
+        "empty"
+      ],
+      "answer": 1,
+      "explanation": "Indexed arrays start at index 0, so index 1 is the second element green."
+    },
+    {
+      "id": "q02",
+      "type": "output",
+      "topic": "length",
+      "prompt": "What does `a=(one \"two words\" three); echo ${#a[@]}` print?",
+      "accept": [
+        "3",
+        "3\n"
+      ],
+      "explanation": "`${#a[@]}` counts elements, not characters; there are three."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "quoting",
+      "prompt": "`for x in ${arr[@]}` preserves spaces inside each array element.",
+      "answer": false,
+      "explanation": "Unquoted array expansion splits on whitespace and expands globs; quote as \"${arr[@]}\"."
+    },
+    {
+      "id": "q04",
+      "type": "mcq",
+      "topic": "associative",
+      "prompt": "Which declaration creates an associative array named `ports`?",
+      "options": [
+        "`ports=(22 80)`",
+        "`declare -a ports=()`",
+        "`declare -A ports=()`",
+        "`declare -i ports=()`"
+      ],
+      "answer": 2,
+      "explanation": "`declare -A` creates an associative array; `-a` is indexed and `-i` is an integer variable."
+    },
+    {
+      "id": "q05",
+      "type": "output",
+      "topic": "slice",
+      "prompt": "What does `a=(one two three four); echo \"${a[@]:1:2}\"` print?",
+      "accept": [
+        "two three",
+        "two three\n"
+      ],
+      "explanation": "Offset 1 skips one, length 2 takes two and three joined by a single space when echoed unquoted expansion of the expanded words."
+    },
+    {
+      "id": "q06",
+      "type": "mcq",
+      "topic": "mapfile",
+      "prompt": "Why is `mapfile -t lines` preferred over plain `mapfile lines`?",
+      "options": [
+        "It reads faster",
+        "It strips trailing newlines from each element",
+        "It sorts the lines",
+        "It creates an associative array"
+      ],
+      "answer": 1,
+      "explanation": "The -t option removes the trailing delimiter (newline) from each read line."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "safe array use",
+      "prompt": "Which fragments preserve array elements safely? Select all that apply.",
+      "options": [
+        "`printf '%s\\n' \"${arr[@]}\"`",
+        "`cmd \"${args[@]}\"`",
+        "`for x in \"${arr[@]}\"; do ...; done`",
+        "`out=$arr` to copy the whole array"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Quoted \"${arr[@]}\" preserves boundaries; `out=$arr` copies only element 0."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "array tasks",
+      "prompt": "Put the steps to build a safe array from a file's lines in order.",
+      "items": [
+        "Create an empty array `lines=()`",
+        "Read each line with `while IFS= read -r l || [ -n \"$l\" ]`",
+        "Append with `lines+=(\"$l\")`",
+        "Use `\"${lines[@]}\"` in later commands"
+      ],
+      "explanation": "Building with quoted reads and appends keeps each line as one element; quoted expansion passes each element safely."
+    }
+  ]
+}

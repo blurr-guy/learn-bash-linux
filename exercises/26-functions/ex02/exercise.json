@@ -1,0 +1,20 @@
+{
+  "id": "26-functions/ex02",
+  "num": 2,
+  "title": "Clamp values with a function",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `clamp.sh VALUE LOW HIGH` using a function `clamp` that prints VALUE clamped to the inclusive range LOW..HIGH. All three arguments must be integers (optional leading minus, digits, leading zeros allowed) and LOW must be less than or equal to HIGH. Bad argument count or invalid input prints `usage: clamp.sh VALUE LOW HIGH` on stderr and exits 2 with no stdout. The function prints the resulting integer and returns 0.",
+  "requirements": [
+    "Values below LOW print LOW; above HIGH print HIGH; inside the range print VALUE.",
+    "Negative bounds and leading zeros are handled as decimal integers.",
+    "Any non-integer, LOW>HIGH, or wrong argument count exits 2 with usage."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate and decimal-normalize all three arguments before calling clamp.",
+    "Define `clamp() { local v=$1 lo=$2 hi=$3; if [ \"$v\" -lt \"$lo\" ]; then v=$lo; elif [ \"$v\" -gt \"$hi\" ]; then v=$hi; fi; printf '%d\\n' \"$v\"; }`.",
+    "Check `low -le high` before calling."
+  ],
+  "solution_explanation": "The function uses three locals and returns the clamped value on stdout. Normalizing inputs in the script first avoids octal surprises and keeps the function focused on the range logic."
+}

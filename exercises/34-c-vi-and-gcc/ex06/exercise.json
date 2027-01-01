@@ -1,0 +1,20 @@
+{
+  "id": "34-c-vi-and-gcc/ex06",
+  "num": 6,
+  "title": "Recursive C checker",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `c-check.sh DIR` that recursively checks every regular file ending in `.c` under DIR with `gcc -std=c11 -Wall -Wextra -Werror -fsyntax-only`. Paths must be processed and printed in C byte order (`LC_ALL=C`), including paths containing spaces. For each file print `ok <path>` if gcc succeeds or `fail <path>` if gcc reports warnings or errors (suppress gcc diagnostics). After all files print `ok=<count> fail=<count>` and exit 0 when there are no failures or 1 otherwise. A directory with no `.c` files prints `ok=0 fail=0` and exits 0. Wrong argument count prints `usage: c-check.sh DIR` on stderr and exits 2 with no stdout. If DIR does not exist or is not a directory, print `c-check.sh: not a directory: <DIR>` on stderr and exit 1 with no stdout. No output should be produced before DIR is validated.",
+  "requirements": [
+    "All clean files across nested directories print `ok <path>` in sorted order and a zero failure summary.",
+    "A mix of clean and failing files (including a path with a space and ignored non-.c files) prints one status per .c file in sorted order, exits 1 and reports the correct counts.",
+    "Empty directories print only `ok=0 fail=0`; missing paths, plain files passed as DIR and wrong argument counts produce the exact stderr messages and exit codes with empty stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and non-empty DIR, then check `[ -d \"$dir\" ]` before running find, printing `c-check.sh: not a directory: %s` to stderr and exiting 1 on failure.",
+    "Enumerate with `find \"$dir\" -type f -name '*.c' -print | LC_ALL=C sort` and read the results using `while IFS= read -r file; do ...; done < <(...)`.",
+    "Inside the loop run gcc with `2>/dev/null` in an `if`; increment `ok` or `fail`, print `ok %s` or `fail %s`, and after the loop print the summary and end with `[ \"$fail\" -eq 0 ]` so the exit status matches whether failures occurred."
+  ],
+  "solution_explanation": "Validating DIR before calling find guarantees there is no partial output for a bad argument. `find -type f` ignores directories and symlinks, and `-name '*.c'` filters by suffix; piping through `LC_ALL=C sort` makes traversal order deterministic across filesystems. Reading the sorted list with `IFS=` preserves spaces in paths, and using gcc's exit status avoids parsing fragile diagnostic text."
+}

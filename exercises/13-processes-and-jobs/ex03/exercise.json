@@ -1,0 +1,20 @@
+{
+  "id": "13-processes-and-jobs/ex03",
+  "num": 3,
+  "title": "Signal names and numbers",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `signals.sh` that prints exactly three tab-separated lines for signals 1, 2 and 15: `<number><TAB><NAME>`, where NAME is obtained from `kill -l NUMBER` (for example `15<TAB>TERM`). Take no arguments and exit 0. If any arguments are given print `usage: signals.sh` on stderr and exit 2.",
+  "requirements": [
+    "Three lines are printed for 1, 2 and 15 with the signal names HUP, INT and TERM.",
+    "Columns are separated by a literal tab.",
+    "Arguments produce usage on stderr and exit 2; no stderr on success."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Loop over `1 2 15`.",
+    "Get the name with `kill -l \"$n\"`.",
+    "Use `printf '%s\\t%s\\n'` for tab separation."
+  ],
+  "solution_explanation": "`kill -l N` maps a signal number to its portable name. printf with a literal tab sets the format. Rejecting arguments up front keeps output clean."
+}

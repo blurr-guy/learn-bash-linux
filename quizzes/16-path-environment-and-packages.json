@@ -1,0 +1,111 @@
+{
+  "module": "16-path-environment-and-packages",
+  "title": "PATH, Environment and Packages — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "PATH lookup",
+      "prompt": "When you type a non-builtin command name without a slash, what does Bash do?",
+      "options": [
+        "Runs it from the current directory first",
+        "Searches PATH left to right and runs the first executable regular file",
+        "Searches PATH right to left",
+        "Searches /usr/bin only"
+      ],
+      "answer": 1,
+      "explanation": "PATH entries are tried in order; the first executable regular file wins."
+    },
+    {
+      "id": "q02",
+      "type": "mcq",
+      "topic": "type",
+      "prompt": "Which command prints only the kind of a name such as `builtin`, `keyword` or `file`?",
+      "options": [
+        "type -t NAME",
+        "type -a NAME",
+        "which NAME",
+        "command -V NAME"
+      ],
+      "answer": 0,
+      "explanation": "`-t` prints a single word; `-a` lists every match and `which` is external."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "export",
+      "prompt": "A shell variable assigned with `X=1` is automatically inherited by child processes.",
+      "answer": false,
+      "explanation": "Only exported variables enter the child environment: use `export X=1` or `X=1 command`."
+    },
+    {
+      "id": "q04",
+      "type": "output",
+      "topic": "child environment",
+      "prompt": "What does `X=hi; bash -c 'echo \"${X:-unset}\"'` print?",
+      "accept": [
+        "unset",
+        "unset\\n"
+      ],
+      "explanation": "A plain shell variable is not exported, so the child sees X unset."
+    },
+    {
+      "id": "q05",
+      "type": "mcq",
+      "topic": "startup files",
+      "prompt": "Which file does an interactive non-login Bash shell normally read?",
+      "options": [
+        "/etc/profile",
+        "~/.bash_profile",
+        "~/.bashrc",
+        "~/.profile"
+      ],
+      "answer": 2,
+      "explanation": "Interactive non-login shells read ~/.bashrc (plus the system bashrc on some distributions)."
+    },
+    {
+      "id": "q06",
+      "type": "multi",
+      "topic": "PATH",
+      "prompt": "Which statements about PATH are correct? Select all that apply.",
+      "options": [
+        "Entries are separated by colons",
+        "An empty entry can mean the current directory",
+        "`command -v` consults builtins, functions and aliases before PATH",
+        "`which` reports shell functions and aliases accurately"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "`which` is an external program that only knows PATH; the shell builtin `command -v` knows all command kinds. Empty PATH entries are a known risk."
+    },
+    {
+      "id": "q07",
+      "type": "fill",
+      "topic": "packages",
+      "prompt": "On Debian/Ubuntu, which query command checks whether package P is installed and shows its status?",
+      "accept": [
+        "dpkg -s P",
+        "dpkg -s",
+        "dpkg-query -s P"
+      ],
+      "explanation": "`dpkg -s P` shows package status; `dpkg -l` lists packages and `apt-cache policy P` shows candidate and installed versions."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "Lookup precedence",
+      "prompt": "Put the stages in the order Bash resolves a command word from first to last.",
+      "items": [
+        "Aliases (if alias expansion applies)",
+        "Shell keywords such as if and while",
+        "Functions",
+        "Builtins such as cd and echo",
+        "External files found through PATH"
+      ],
+      "explanation": "Bash checks aliases, then reserved words, functions, builtins, and finally searches PATH for an external file."
+    }
+  ]
+}

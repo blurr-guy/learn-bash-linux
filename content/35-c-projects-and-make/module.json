@@ -1,0 +1,45 @@
+{
+  "id": "35-c-projects-and-make",
+  "num": 35,
+  "part": "C",
+  "title": "C Projects and Make",
+  "tagline": "Structure multi-file C projects, write Makefiles with variables, pattern rules and header dependencies, and automate clean rebuilds.",
+  "level": "Intermediate",
+  "minutes": 65,
+  "prerequisites": [
+    "34-c-vi-and-gcc"
+  ],
+  "objectives": [
+    "Organise a C project into headers, sources and a separate build directory.",
+    "Compile translation units separately and link objects into executables.",
+    "Write Makefile rules with variables, pattern rules and automatic variables.",
+    "Track header dependencies so edits trigger correct incremental rebuilds.",
+    "Implement safe clean targets and generate Makefiles from scripts."
+  ],
+  "sections": [
+    {
+      "file": "01-project-layout.md",
+      "title": "Project Layout, Headers and Include Paths"
+    },
+    {
+      "file": "02-separate-compilation.md",
+      "title": "Separate Compilation and Linking"
+    },
+    {
+      "file": "03-makefile-basics.md",
+      "title": "Makefiles: Targets, Prerequisites and Recipes"
+    },
+    {
+      "file": "04-variables-and-patterns.md",
+      "title": "Variables, Pattern Rules and Automatic Variables"
+    },
+    {
+      "file": "05-dependencies-and-clean.md",
+      "title": "Header Dependencies, Incremental Rebuilds and Clean"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

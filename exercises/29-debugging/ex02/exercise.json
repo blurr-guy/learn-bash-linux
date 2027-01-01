@@ -1,0 +1,20 @@
+{
+  "id": "29-debugging/ex02",
+  "num": 2,
+  "title": "CRLF scanner",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `crlf-scan.sh FILE` that counts line endings in FILE. A line terminated by CR LF counts as one CRLF line (its content before the ending ends with a carriage return). A line terminated by LF alone counts as an LF line. A final line with no terminating newline always counts as an LF line, even if its last byte is a carriage return. Print `crlf=<C>`, `lf=<L>`, and `total=<C+L>` on separate lines and exit 0. An empty file gives all zeros. Missing or unreadable FILE prints `crlf-scan.sh: cannot read: <FILE>` on stderr and exits 1; wrong argument count prints `usage: crlf-scan.sh FILE` on stderr and exits 2.",
+  "requirements": [
+    "CRLF lines are recognised by the carriage return before the newline; unterminated final lines count as lf.",
+    "Empty files and files without a final newline are handled; CR-only endings do not make a CRLF line.",
+    "Missing files exit 1 with the exact message; wrong usage exits 2 with no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and readability first.",
+    "Read with `while true; do if IFS= read -r line; then ... else ... break; fi; done < \"$file\"`.",
+    "In the terminated branch, `[[ $line == *$'\\r' ]]` selects CRLF; in the else branch any non-empty `$line` adds one LF line."
+  ],
+  "solution_explanation": "Using an explicit `while true` loop keeps `read`'s success status meaningful: success means a newline was found, so a trailing carriage return means CRLF. Failure with a non-empty partial value is an unterminated line and counts as LF regardless of its last character."
+}

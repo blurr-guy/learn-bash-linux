@@ -1,0 +1,20 @@
+{
+  "id": "32-networking-from-scripts/ex06",
+  "num": 6,
+  "title": "Offline service mesh checker",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `mesh-check.sh CATALOG DIR` that validates a JSON catalog and checks each listed service response using curl over `file://`. CATALOG is a readable JSON file containing an array of unique-named objects with: `name` and `file` matching `^[A-Za-z0-9][A-Za-z0-9._-]*$`; `host` an IPv4 address in one of the documentation ranges `192.0.2.0/24`, `198.51.100.0/24` or `203.0.113.0/24`, with four octets (0 or non-zero-leading decimal 0–255); `port` an integer 1–65535. DIR is an existing directory. Wrong argument count prints `usage: mesh-check.sh CATALOG DIR` on stderr and exits 2. Missing/unreadable CATALOG prints `mesh-check.sh: cannot read catalog: <CATALOG>` on stderr and exits 1; DIR missing/not a directory prints `mesh-check.sh: not a directory: <DIR>` on stderr and exits 1; invalid CATALOG JSON or schema prints `mesh-check.sh: invalid catalog: <CATALOG>` on stderr and exits 1; all three error cases print no stdout. For each catalog entry in name order (C byte order), fetch `file://$PWD/<DIR>/<file>` with `curl -fsS --connect-timeout 3 --max-time 5` into a temporary response file; the response is valid only if it is a JSON object whose `service` equals the entry's `name` and whose `status` is `ok` or `degraded`. Print `check <name> http://<host>:<port> status=<status>` for valid responses (using the response's status) and `check <name> http://<host>:<port> status=fail` otherwise. After all entries print `ok=<valid count> fail=<fail count>` and exit 0 if fail is 0 or 1 otherwise. Use a temporary response file created with mktemp and removed by an EXIT trap; bad catalog validation must happen before any check output.",
+  "requirements": [
+    "All valid responses produce status lines sorted by name with ok/degraded statuses and summary; degraded counts as a valid response.",
+    "A mismatched service, invalid JSON response or missing response file reports `status=fail` for that entry only, continues with later entries, and exits 1 with the right fail count.",
+    "CRLF in catalog is fine; non-documentation hosts, malformed octets, paths with slashes in `file`, duplicate names, bad JSON, missing catalog, non-directory DIR and usage all produce exact errors with empty stdout and proper exit codes."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 2`; check CATALOG readable and DIR directory first (in that order). Then validate CATALOG with one `jq -e` expression; define jq helper functions inside the filter, e.g. `def ident: type == \"string\" and test(\"^[A-Za-z0-9][A-Za-z0-9._-]*$\"); def docip: ...;`, check array shape, `all(.[]; ...)`, and unique names.",
+    "For `docip`, split the string on `.`: `split(\".\") as $p | ($p | length) == 4 and (($p[0] + \".\" + $p[1] + \".\" + $p[2]) == \"192.0.2\" or ... ) and ($p[3] | test(\"^(0|[1-9][0-9]{0,2})$\") and (tonumber <= 255))` (ensure the test guards `tonumber`).",
+    "Create `resp=$(mktemp)` and trap rm. Sort catalog rows with `jq -r 'sort_by(.name)[] | [.name, .host, (.port|tostring), .file] | @tsv' \"$catalog\" | LC_ALL=C sort -t $'\\t' -k1,1`; loop `while IFS=$'\\t' read -r name host port file`, compute `url=\"file://$PWD/$dir/$file\"`, fetch with curl to `$resp`, then `if jq -e --arg name \"$name\" 'type == \"object\" and .service == $name and (.status == \"ok\" or .status == \"degraded\")' \"$resp\" >/dev/null 2>&1; then st=$(jq -r .status \"$resp\"); ok=$((ok+1)); else st=fail; fail=$((fail+1)); fi`; print the check line and accumulate counters."
+  ],
+  "solution_explanation": "Validating the catalog completely before the loop guarantees no partial output for malformed input. Enforcing documentation IP ranges keeps example data safe and deterministic, and the allow-list regex on `file` prevents path traversal because it excludes slashes and leading dots. The response check binds each response's service field to the catalog entry name, catching misrouted replies; each fetch uses a fresh temp file so stale content cannot be mistaken for a valid response."
+}

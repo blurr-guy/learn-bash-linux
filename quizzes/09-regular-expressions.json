@@ -1,0 +1,139 @@
+{
+  "module": "09-regular-expressions",
+  "title": "Regular Expressions — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "Dialects",
+      "prompt": "Which grep command uses Extended Regular Expressions?",
+      "options": [
+        "grep 'a|b' file",
+        "grep -E 'a|b' file",
+        "grep -e 'a|b' file",
+        "grep -r 'a|b' file"
+      ],
+      "answer": 1,
+      "explanation": "`-E` selects ERE. `-e` only introduces a pattern when there are several; plain grep uses BRE where alternation is `\\|`."
+    },
+    {
+      "id": "q02",
+      "type": "mcq",
+      "topic": "Anchors",
+      "prompt": "What does `grep -E '^$' file` print?",
+      "options": [
+        "Every line",
+        "Empty lines only",
+        "Lines containing a dollar sign",
+        "Nothing ever"
+      ],
+      "answer": 1,
+      "explanation": "`^` immediately followed by `$` matches a line of zero length, i.e. an empty line."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "Escaping",
+      "prompt": "In `grep -E 'a.b'`, the dot matches any single character.",
+      "answer": true,
+      "explanation": "In ERE, `.` is a wildcard for any character except newline; `\\.` matches a literal dot."
+    },
+    {
+      "id": "q04",
+      "type": "output",
+      "topic": "Classes",
+      "prompt": "What does `printf 'a1\\\\nb2\\\\ncc\\\\n' | grep -E '^[a-z][0-9]$'` print?",
+      "accept": [
+        "a1,b2",
+        "a1 b2",
+        "a1\\nb2"
+      ],
+      "explanation": "The first character must be a lowercase letter and the second a digit; `cc` fails."
+    },
+    {
+      "id": "q05",
+      "type": "mcq",
+      "topic": "Quantifiers",
+      "prompt": "Which ERE matches a string of two to four digits only?",
+      "options": [
+        "^[0-9]{2,4}$",
+        "^[0-9]{2,4}",
+        "[0-9]{2,4}$",
+        "^[0-9]+{2,4}$"
+      ],
+      "answer": 0,
+      "explanation": "Both anchors and a valid ERE interval are needed. `+{2,4}` is invalid semantics."
+    },
+    {
+      "id": "q06",
+      "type": "mcq",
+      "topic": "Options",
+      "prompt": "Which option prints only the matched text rather than the whole line?",
+      "options": [
+        "-c",
+        "-n",
+        "-o",
+        "-v"
+      ],
+      "answer": 2,
+      "explanation": "`-o` (only-matching) prints each matching part on its own line. `-c` counts lines and `-v` inverses the match."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "grep exit status",
+      "prompt": "Which statements about grep's exit status are correct? Select all that apply.",
+      "options": [
+        "0 means at least one line matched",
+        "1 means no line matched",
+        "2 means an error such as a missing file",
+        "0 means every line matched"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "grep returns 0 for any match, 1 for no match and 2 for errors; it does not require all lines to match."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "Testing a pattern",
+      "prompt": "Put the steps for safely validating an input line with a regex in order.",
+      "items": [
+        "Quote the pattern in single quotes so the shell leaves it alone",
+        "Anchor it with ^ and $ when the whole line must match",
+        "Test it against a positive and a negative sample",
+        "Use grep -qx or [[ ... =~ ... ]] with a captured group only when needed"
+      ],
+      "explanation": "Build from quoted anchored pieces and test both outcomes before trusting the pattern."
+    },
+    {
+      "id": "q09",
+      "type": "fill",
+      "topic": "grep -w",
+      "prompt": "Which grep option limits a match to a whole word?",
+      "accept": [
+        "-w",
+        "grep -w",
+        "word"
+      ],
+      "explanation": "`-w` requires non-word characters (or line edges) around the match, so `cat` does not match `concat`."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Grouping",
+      "prompt": "What does `grep -E '^(ab|cd)+$'` match?",
+      "options": [
+        "Only ab or cd once",
+        "Repetitions of ab or cd, at least once, covering the whole line",
+        "Any line containing ab or cd",
+        "One of the letters a, b, c, d repeated"
+      ],
+      "answer": 1,
+      "explanation": "The group alternates ab or cd, `+` repeats it one or more times, and anchors require the whole line."
+    }
+  ]
+}

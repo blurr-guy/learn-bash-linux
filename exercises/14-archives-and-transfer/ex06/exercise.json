@@ -1,0 +1,21 @@
+{
+  "id": "14-archives-and-transfer/ex06",
+  "num": 6,
+  "title": "Safe archive extractor",
+  "difficulty": "Challenge",
+  "minutes": 18,
+  "prompt": "Unpacking an archive is risky when member names can escape the destination. Write a defensive extractor in `answer.sh` that is invoked as:\n\n```text\nbash answer.sh ARCHIVE DEST\n```\n\nIt must follow this exact contract:\n\n1. **Argument check.** Exactly two arguments are required (`ARCHIVE` and `DEST`). Otherwise print `usage: answer.sh ARCHIVE DEST` to standard error, print nothing to standard output, create nothing, and exit with status 2.\n2. **List first.** Read the member names with `tar -tf \"$ARCHIVE\"`. If the archive cannot be listed (missing or corrupt file), print `ERROR: cannot list archive` to standard error, print nothing to standard output, create nothing, and exit with status 3.\n3. **Refuse unsafe members before creating anything.** Inspect each non-empty member name. A member is unsafe if it starts with `/` (absolute path) or contains `..` as a whole path component (for example `../escape.txt`, `safe/../../escape.txt`, `dir/..`). On the **first** unsafe member in listing order, print exactly:\n\n   ```text\n   REFUSED: unsafe member: <member-name>\n   ```\n\n   to standard output, do **not** create `DEST` and do not extract anything, and exit with status 1.\n4. **Safe extraction.** If every member is safe, create `DEST` if needed (`mkdir -p`), extract the archive into it (`tar -xf \"$ARCHIVE\" -C \"$DEST\"`), count the regular files under `DEST` (`find \"$DEST\" -type f | wc -l`), print `EXTRACTED: <count>` to standard output, and exit with status 0. Write nothing to standard error on success.\n\nFor example, a safe archive containing `fakefs` extracts into `DEST/fakefs/...` and prints `EXTRACTED: 23`. An archive whose first unsafe member is `../escape.txt` prints `REFUSED: unsafe member: ../escape.txt` and exits 1 without creating `DEST`.",
+  "requirements": [
+    "Validate the argument count, archive readability and safety of every member before creating DEST or extracting anything.",
+    "Treat a member as unsafe if it starts with `/` or has a `..` path component; report the first unsafe member in listing order as `REFUSED: unsafe member: <name>` on stdout and exit 1.",
+    "Use `tar -tf` for inspection and `tar -xf ... -C ...` for extraction so compressed archives are handled automatically.",
+    "On success print `EXTRACTED: <number of regular files under DEST>`, write nothing to stderr, and exit 0; on bad arguments or unreadable archives print the specified error to stderr and exit 2 or 3."
+  ],
+  "fixtures": ["fakefs"],
+  "hints": [
+    "Save the member list in a variable (`members=\"$(tar -tf \"$archive\")\"`) and loop over it with `while IFS= read -r member; do ... done <<< \"$members\"`. Test `if [[ \"$member\" == /* || \"/$member/\" == *\"/../\"* ]]; then`.",
+    "Check argument count first (`if [ \"$#\" -ne 2 ]`), then list the archive and test the listing's exit status (`if ! members=\"$(tar -tf \"$archive\" 2>/dev/null)\"; then`). Only after the loop finishes without refusing may you run `mkdir -p \"$dest\"` and `tar -xf \"$archive\" -C \"$dest\"`.",
+    "In the refusal branch use `printf 'REFUSED: unsafe member: %s\\n' \"$member\"; exit 1` before mkdir. For the count use `find \"$dest\" -type f | wc -l | tr -d ' '` and `printf 'EXTRACTED: %s\\n' \"$count\"`."
+  ],
+  "solution_explanation": "The solution checks `$#` first, lists members with `tar -tf` (suppressing tar's own stderr while testing its exit status), and scans every member before touching the destination. A member starting with `/` or surrounded by slashes containing `/../` is refused immediately on stdout with exit status 1, so DEST is never created. Only after all members pass does it create DEST, extract, count regular files with find and print the report. The checker builds a good archive from the fakefs fixture plus traversal (`../`), nested (`safe/../../`), absolute (`/`) and missing archives in its private meta directory, and verifies outputs, exit statuses and that no files escaped or destinations were created."
+}

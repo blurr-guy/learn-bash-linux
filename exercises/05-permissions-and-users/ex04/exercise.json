@@ -1,0 +1,21 @@
+{
+  "id": "05-permissions-and-users/ex04",
+  "num": 4,
+  "title": "Audit a tree with find -perm",
+  "difficulty": "Hard",
+  "minutes": 12,
+  "prompt": "Build a small tree with deliberately mixed permissions, then audit it with `find -perm`.\n\nCreate exactly this structure under `audit/`:\n\n| Path | Type | Mode |\n|---|---|---:|\n| `audit/notes.txt` | file | `644` |\n| `audit/open.txt` | file | `666` |\n| `audit/secret.txt` | file | `600` |\n| `audit/helper` | file | `4755` |\n| `audit/runner` | file | `2755` |\n| `audit/shared` | directory | `1777` |\n| `audit/plain` | directory | `755` |\n\nThen print a two-section report, with each section's matches sorted:\n\n```text\nworld-writable:\naudit/open.txt\naudit/shared\nspecial:\naudit/helper\naudit/runner\naudit/shared\n```\n\nUse `find audit -perm -o+w` for the first section and `find audit -perm /7000` for the second. The first finds entries with other-write; the second finds entries with any of setuid, setgid or sticky.",
+  "requirements": [
+    "Create the seven entries with the exact modes in the table (contents may be one short line each).",
+    "Print the literal header `world-writable:` and then the sorted matches from `find audit -perm -o+w`.",
+    "Print the literal header `special:` and then the sorted matches from `find audit -perm /7000`.",
+    "Print paths as `find` reports them (`audit/...`), one per line, with no mode numbers in the output."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Create directories first with `mkdir -p audit/shared audit/plain`, then write each file and run `chmod` on it. `chmod 4755 audit/helper` and `chmod 1777 audit/shared` are allowed on your own files.",
+    "`find audit -perm -o+w` uses the 'all of these bits' form: other-write must be set. `find audit -perm /7000` uses the 'any of these bits' form: setuid, setgid or sticky.",
+    "Pipe each `find` through `sort` so the order is stable. Print the header with `printf 'world-writable:\\n'` before the first pipeline and `printf 'special:\\n'` before the second."
+  ],
+  "solution_explanation": "The solution creates the tree with explicit `chmod` calls, then runs two `find -perm` audits. `-perm -o+w` matches `open.txt` (666) and `shared` (1777); `-perm /7000` matches `helper` (4755), `runner` (2755) and `shared` (1777, sticky). The checker compares the exact report and independently verifies every created mode, so a script that only prints the expected paths fails."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "05-permissions-and-users/ex02",
+  "num": 2,
+  "title": "Decode a mode string",
+  "difficulty": "Medium",
+  "minutes": 8,
+  "prompt": "Write a script that takes one argument — a ten-character `ls -l` mode string such as `-rwxr-xr--` or `drwx------` — and prints its three-digit octal mode.\n\nThe first character is the file type (`-` for a regular file, `d` for a directory) and must be ignored. The next nine characters are the three permission triplets. For example:\n\n```text\n$ ./answer.sh -rwxr-xr--\n754\n$ ./answer.sh drwx------\n700\n```\n\nYour script must work for any valid combination of `r`, `w`, `x` and `-` in the nine permission positions.",
+  "requirements": [
+    "Accept the mode string as `$1` and print only the three octal digits.",
+    "Ignore the first character (the file type).",
+    "Compute each digit from its triplet: `r` = 4, `w` = 2, `x` = 1, `-` = 0.",
+    "Exit with status 0 for a valid mode string and print no extra text."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Bash can take a substring with `${mode:1:3}` (owner), `${mode:4:3}` (group) and `${mode:7:3}` (other). Loop over the characters of each triplet.",
+    "One way to score a triplet is a loop with a `case` statement: add 4 for `r`, 2 for `w`, 1 for `x`, and nothing for `-`.",
+    "Keep three running totals or build a string: for each triplet compute `value`, then append it with `octal+=\"$value\"`. Print the result once at the end."
+  ],
+  "solution_explanation": "The reference solution strips the type character, then walks the nine permission characters three at a time. A `case` statement maps each letter to its bit value, and the three accumulated digits are printed as one string. The checker runs the script on several modes, including a directory and a mode with no permissions, so hard-coding one answer cannot pass."
+}

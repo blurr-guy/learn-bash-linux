@@ -1,0 +1,20 @@
+{
+  "id": "21-parameter-expansion/ex05",
+  "num": 5,
+  "title": "Word statistics from one string",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `word-report.sh TEXT` that lowercases TEXT, splits it into whitespace-separated words (globbing disabled), and for each word prints `<word> len=<length>` on its own line. After the words print `words=<count> chars=<sum of word lengths> longest=<longest word>`; ties keep the first longest word, and if there are no words print `longest=-`. TEXT may be empty or whitespace-only but must be exactly one argument; wrong argument count prints `usage: word-report.sh TEXT` on stderr and exits 2.",
+  "requirements": [
+    "Words are lowercased, printed in input order with their individual lengths, then the summary line.",
+    "Punctuation stays attached to words; runs of whitespace separate words and are not counted in chars.",
+    "chars is the sum of word lengths (spaces excluded); empty or whitespace input prints only `words=0 chars=0 longest=-`."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1`; lowercase with `text=${1,,}` and `set -f`.",
+    "Loop `for w in $text`, maintaining words, chars and longest; use an explicit counter so the first word always initializes longest.",
+    "Length of a word is `${#w}`; update longest only when `len -gt ${#longest}`, then print the summary after the loop."
+  ],
+  "solution_explanation": "The unquoted loop splits on whitespace (with globbing disabled) while `${#w}` measures each word. Tracking the first word via the count avoids a sentinel bug, and updating longest only on a strictly larger length preserves the first word on ties."
+}

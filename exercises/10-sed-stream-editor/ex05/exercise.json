@@ -1,0 +1,20 @@
+{
+  "id": "10-sed-stream-editor/ex05",
+  "num": 5,
+  "title": "Three-way sorted list comparison",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `compare-lists.sh A B` that treats each file as a list of lines and reports how they relate. Ignore blank lines and duplicates. Print exactly:\n\n```text\nonly-a\n<lines only in A, sorted>\nonly-b\n<lines only in B, sorted>\nboth\n<lines in both, sorted>\n```\n\nAlways print all three headings; when a section is empty print nothing between its heading and the next. Use `LC_ALL=C` ordering. Wrong argument count prints `usage: compare-lists.sh A B` on stderr and exits 2; a missing/unreadable file prints `compare-lists.sh: cannot read: <FILE>` on stderr and exits 1 before any output.",
+  "requirements": [
+    "Each of the three sections follows its heading with unique sorted lines (or nothing).",
+    "Blank lines and duplicates are removed before comparing; sections are separated by nothing extra.",
+    "Ordering is byte order; bad usage exits 2; unreadable input exits 1 with no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments and both files before printing any heading.",
+    "Prepare sorted unique streams with `LC_ALL=C sort -u` using process substitution or temp files.",
+    "Use `comm -23`, `comm -13` and `comm -12` on the same two sorted streams, printing each heading first."
+  ],
+  "solution_explanation": "`sort -u` removes blanks? It does not remove blank lines! Filter them with `grep -v '^$'` or `sed '/^$/d'` before deduplicating. Then comm's three column-suppression forms give only-a, only-b, and both from identical sorted inputs."
+}

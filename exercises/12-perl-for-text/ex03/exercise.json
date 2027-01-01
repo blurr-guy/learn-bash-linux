@@ -1,0 +1,20 @@
+{
+  "id": "12-perl-for-text/ex03",
+  "num": 3,
+  "title": "Sum a CSV column",
+  "difficulty": "Medium",
+  "minutes": 9,
+  "prompt": "Write a script that reads CSV lines from stdin. The first line is always a header and is ignored. Each remaining line is `item,price` where `price` is a non-negative integer. Print a single summary line:\n\n```text\ntotal=<sum of prices> items=<number of data rows>\n```\n\nComma-separated fields contain no quotes or embedded commas. With only a header (or empty input), print `total=0 items=0`. Exit 0.",
+  "requirements": [
+    "The header row is never counted or summed.",
+    "Output is exactly `total=S items=N` on one line, where S is the sum of the second field and N is the number of data rows.",
+    "Header-only or empty input prints `total=0 items=0`."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Use `perl -F, -lane` so each line is split on commas into `@F`.",
+    "Skip the first record with `next if $. == 1;` then do `$t += $F[1]; $n++`.",
+    "Print in an `END` block: `printf \"total=%d items=%d\\n\", $t, $n`; Perl treats undef totals as 0 in printf."
+  ],
+  "solution_explanation": "`-F,` sets the autosplit separator to a comma. `$.` is the input line number, so skipping line 1 removes the header. The `END` block always runs, printing zeros when no data rows were seen because numeric `printf` coerces undef to 0 under warnings-free one-liners."
+}

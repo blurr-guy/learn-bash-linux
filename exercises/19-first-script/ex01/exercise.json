@@ -1,0 +1,20 @@
+{
+  "id": "19-first-script/ex01",
+  "num": 1,
+  "title": "Personal greeting script",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `hello.sh NAME` that prints `Hello, NAME!` on stdout. If there is not exactly one argument, or the argument is empty, print `usage: hello.sh NAME` on stderr and exit 2. On success exit 0 and write nothing to stderr.",
+  "requirements": [
+    "Valid call prints exactly `Hello, <NAME>!` and exits 0.",
+    "A NAME with spaces or punctuation is preserved literally.",
+    "Zero arguments, two arguments or an empty NAME print the usage line and exit 2 with no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Check `$# -ne 1` and `[ -z \"$1\" ]` before using `$1`.",
+    "Use `printf 'Hello, %s!\\n' \"$1\"` so the value is never reinterpreted.",
+    "Send the usage line to stderr with `>&2` and `exit 2`."
+  ],
+  "solution_explanation": "Checking the argument count before expanding `$1` keeps the script safe under `set -u`; printf treats the name as data and the usage path exits with the conventional status 2."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "16-path-environment-and-packages/ex05",
+  "num": 5,
+  "title": "Installed package report from dpkg list",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `dpkg-report.sh FILE` that reads a `dpkg -l`-style listing from FILE. Lines whose first whitespace-separated field is exactly `ii` are installed packages: field 2 is the package name and field 3 is the version. Print one line `<name>=<version>` per installed package sorted by package name in ascending byte order (LC_ALL=C), then print `installed=<N>` where N is the number of installed packages. Ignore all other lines (headers, blanks, `rc` or `un` states). Wrong argument count prints `usage: dpkg-report.sh FILE` on stderr and exit 2; a missing or unreadable FILE prints `dpkg-report.sh: cannot read: <FILE>` on stderr and exits 1.",
+  "requirements": [
+    "Only lines with first field ii are included; name and version come from fields 2 and 3.",
+    "Output is sorted by name in byte order followed by the installed count.",
+    "Empty or no-installed input prints `installed=0`; missing file exits 1 with the message; wrong usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments and readability first.",
+    "Extract with `awk '$1 == \"ii\" { printf \"%s=%s\\\\n\", $2, $3 }' -- \"$1\"`.",
+    "Pipe through `LC_ALL=C sort`, count with `wc -l`, and avoid SIGPIPE/last-line issues by saving sorted output to a temp file."
+  ],
+  "solution_explanation": "Filtering on the state field and sorting in the C locale makes the report deterministic. A temp file lets the script print the lines and count them without running the filter twice or tripping pipefail."
+}

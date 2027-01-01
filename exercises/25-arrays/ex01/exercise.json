@@ -1,0 +1,20 @@
+{
+  "id": "25-arrays/ex01",
+  "num": 1,
+  "title": "Reverse and count arguments",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `reverse.sh WORD...` that prints `count=<N>` where N is the number of arguments, followed by the arguments in reverse order, one per line, preserved exactly (including spaces and empty arguments). With no arguments print only `count=0`.",
+  "requirements": [
+    "The first line is the argument count.",
+    "Arguments appear last-to-first on separate lines; empty arguments print as empty lines.",
+    "No arguments yields count=0 and exit 0."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Store arguments with `args=(\"$@\")`, then use `${#args[@]}`.",
+    "Loop indexes from `len - 1` down to 0 with a C-style for loop.",
+    "Print `\"${args[$i]}\"` with printf inside the loop."
+  ],
+  "solution_explanation": "`args=(\"$@\")` copies every argument as its own element, and indexing from the end preserves order and exact contents without word splitting."
+}

@@ -1,0 +1,46 @@
+{
+  "id": "15-system-info-and-disks",
+  "num": 15,
+  "part": "A",
+  "title": "System Info and Disks",
+  "tagline": "Read the machine: identity, uptime, df, du, free, lsblk, dates, environment and tty without guessing.",
+  "level": "Beginner",
+  "minutes": 45,
+  "prerequisites": [
+    "01-unix-shell-and-help",
+    "07-pipes-and-filters"
+  ],
+  "objectives": [
+    "Query system identity, uptime, load and memory with the right commands.",
+    "Distinguish df filesystem usage from du file usage and check inode exhaustion.",
+    "Map block devices and mounts with lsblk, findmnt, mount and fstab.",
+    "Format and parse dates safely in UTC and understand epoch seconds.",
+    "Inspect environment variables and terminal state in scripts."
+  ],
+  "sections": [
+    {
+      "file": "01-identity-and-uptime.md",
+      "title": "System Identity, Uptime and Who You Are"
+    },
+    {
+      "file": "02-filesystem-usage.md",
+      "title": "Filesystem Usage with df and du"
+    },
+    {
+      "file": "03-memory-load.md",
+      "title": "Memory, Swap and Load"
+    },
+    {
+      "file": "04-block-devices.md",
+      "title": "Block Devices, Mounts and lsblk"
+    },
+    {
+      "file": "05-dates-env-tty.md",
+      "title": "Dates, Environment, TTY and History"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

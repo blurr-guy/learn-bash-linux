@@ -1,0 +1,20 @@
+{
+  "id": "32-networking-from-scripts/ex01",
+  "num": 1,
+  "title": "Curl file fetcher",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `fetch-source.sh SOURCE DEST` that fetches SOURCE with `curl -fsS --connect-timeout 3 --max-time 5`. SOURCE is either an explicit URL containing `://` or a local path relative to the current directory; in the latter case construct a `file://` URL from `$PWD` and SOURCE. Write the downloaded bytes atomically to DEST via a temporary file in DEST's directory so an existing DEST is preserved if the fetch fails. On success print `fetched=<DEST> bytes=<byte count>` and exit 0. Wrong argument count or an empty argument prints `usage: fetch-source.sh SOURCE DEST` on stderr and exits 2 with no stdout. If DEST's parent is not an existing directory or DEST itself is a directory, print `fetch-source.sh: cannot write: <DEST>` on stderr and exit 1 with no stdout. If the fetch fails print `fetch-source.sh: fetch failed: <SOURCE>` on stderr and exit 1 with no stdout.",
+  "requirements": [
+    "Existing files are overwritten only on success; an empty source produces bytes=0.",
+    "A source in a nested output directory works and the downloaded content matches byte-for-byte.",
+    "Failed fetches leave an existing DEST unchanged and create no partial file; invalid destination and usage errors use the exact messages and exit codes."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 2` and non-empty arguments. Check `dir=$(dirname -- \"$dest\")` is a directory and `[ ! -d \"$dest\" ]` before fetching.",
+    "Convert SOURCE with `case $source in *://*) url=$source ;; *) url=\"file://$PWD/$source\" ;; esac`. Create `tmp=$(mktemp \"$dir/.fetch.XXXXXX\")` and trap removal.",
+    "Run `if ! curl -fsS --connect-timeout 3 --max-time 5 -o \"$tmp\" \"$url\" 2>/dev/null; then ... exit 1; fi`; on success measure `wc -c < \"$tmp\"`, `mv -f -- \"$tmp\" \"$dest\"`, and print the summary."
+  ],
+  "solution_explanation": "Building the file URL from `$PWD` keeps local practice offline, while the same curl call works unchanged for explicit URLs. Staging in a temp file beside DEST means a failed fetch never truncates the previous file, and pre-validating the destination guarantees consistent error reporting."
+}

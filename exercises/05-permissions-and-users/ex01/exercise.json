@@ -1,0 +1,21 @@
+{
+  "id": "05-permissions-and-users/ex01",
+  "num": 1,
+  "title": "Set three modes and prove them",
+  "difficulty": "Easy",
+  "minutes": 6,
+  "prompt": "Create three files in the current directory with exact permissions, then print the modes so the result can be checked.\n\n| File | Mode | Content |\n|---|---:|---|\n| `secret.txt` | `600` | `classified` |\n| `team.txt` | `640` | `shared with the team` |\n| `run.sh` | `755` | `#!/usr/bin/env bash` on the first line and `echo ok` on the second |\n\nFinish by printing the three modes with `stat -c '%a %n' secret.txt team.txt run.sh`. The output must be exactly:\n\n```text\n600 secret.txt\n640 team.txt\n755 run.sh\n```",
+  "requirements": [
+    "Create all three files with the exact contents shown in the table.",
+    "Set the modes with `chmod`; do not rely on the umask to produce them.",
+    "Print exactly three lines in the order `secret.txt`, `team.txt`, `run.sh`, using `stat -c '%a %n'`.",
+    "Do not print any other text."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Write each file first, then change its mode. `chmod 600 secret.txt` is the numeric form you need for the first one.",
+    "The content lines can be written with `printf 'classified\\n' > secret.txt`. The `run.sh` file needs two lines; `printf '#!/usr/bin/env bash\\necho ok\\n'` writes both.",
+    "Your final command is `stat -c '%a %n' secret.txt team.txt run.sh`. If it prints 644 for a file, the `chmod` for that file did not run."
+  ],
+  "solution_explanation": "The reference solution writes each file with `printf`, sets its mode explicitly with numeric `chmod`, and prints the modes with `stat`. The checker compares the exact three-line output and independently verifies each file's mode and content, so a script that merely prints the expected text does not pass."
+}

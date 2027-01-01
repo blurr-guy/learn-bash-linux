@@ -1,0 +1,20 @@
+{
+  "id": "18-networking-tools/ex05",
+  "num": 5,
+  "title": "Unexpected listening ports",
+  "difficulty": "Hard",
+  "minutes": 12,
+  "prompt": "Write a script `unexpected-ports.sh SSFILE ALLOWED` that audits a saved `ss`-style listing against a list of allowed ports.\n\n- `ALLOWED` has one port number per line; blank lines and `#` comments are ignored.\n- `SSFILE` is an `ss`-style table with a header line. For each data row whose State is `LISTEN`, extract the port from the local address (the part after the last colon of field 3).\n- If the port is not allowed, print `unexpected <port> <netid>` on stdout (in input order). Allowed listeners print nothing themselves.\n- After processing all rows, print `listeners=<T> unexpected=<U>` where T is the number of LISTEN rows seen and U is how many were unexpected.\n- Exit 0. Wrong argument count: print `usage: unexpected-ports.sh SSFILE ALLOWED` on stderr and exit 2. If a file is missing: `unexpected-ports.sh: not a file: <path>` on stderr and exit 1.",
+  "requirements": [
+    "Only LISTEN rows are counted; unexpected ones print `unexpected <port> <netid>` before the summary.",
+    "The summary `listeners=T unexpected=U` is always the last line.",
+    "Missing files exit 1 with the not-a-file message; wrong argument count exits 2 with usage."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Check `$#` and `[ -f ]` for both files before reading them.",
+    "Load ALLOWED into an associative array keyed by the trimmed port number.",
+    "Read SSFILE line by line, skip the first line, split fields with `read -r -a f <<< \"$line\"`, and test `${f[1]}` for `LISTEN`; the port is `${f[2]##*:}`."
+  ],
+  "solution_explanation": "An associative array turns the allowed list into constant-time membership tests. The `${f[2]##*:}` parameter expansion removes everything through the last colon, handling IPv4 and bracketed IPv6. Counting inside the loop gives the summary and the script keeps going after unexpected ports rather than failing early."
+}

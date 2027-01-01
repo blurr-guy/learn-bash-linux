@@ -1,0 +1,110 @@
+{
+  "module": "19-first-script",
+  "title": "Your First Bash Script — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "shebang",
+      "prompt": "What is the purpose of `#!/usr/bin/env bash` on line 1 of a script?",
+      "options": [
+        "It is a comment ignored by everyone",
+        "It names the interpreter the kernel should run for the file",
+        "It makes the file executable",
+        "It sets the PATH variable"
+      ],
+      "answer": 1,
+      "explanation": "The kernel reads `#!` and executes the named interpreter with the script path; execute permission and chmod are separate."
+    },
+    {
+      "id": "q02",
+      "type": "mcq",
+      "topic": "running",
+      "prompt": "A script has a valid shebang and is named `task.sh`. Which command definitely does NOT require execute permission?",
+      "options": [
+        "`./task.sh`",
+        "`bash task.sh`",
+        "`/path/to/task.sh` when executable",
+        "`env task.sh`"
+      ],
+      "answer": 1,
+      "explanation": "`bash task.sh` passes the file to Bash as an argument, so only read permission is needed; direct execution checks the execute bit."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "source",
+      "prompt": "Running `./setup.sh` lets a `cd` inside it change the working directory of your interactive shell.",
+      "answer": false,
+      "explanation": "`./setup.sh` starts a child process; only `source setup.sh` (or `. setup.sh`) runs in the current shell."
+    },
+    {
+      "id": "q04",
+      "type": "output",
+      "topic": "arguments",
+      "prompt": "What does `printf 'one\\ntwo\\n' | bash -c 'echo \"count=$#\"' a b` print?",
+      "accept": [
+        "count=0",
+        "count=0\\n"
+      ],
+      "explanation": "`bash -c` with arguments after the command string sets `$0` to a and `$1` to b, so `$#` is 0."
+    },
+    {
+      "id": "q05",
+      "type": "fill",
+      "topic": "vars",
+      "prompt": "Which variable holds the exit status of the most recently completed command?",
+      "accept": [
+        "$?",
+        "?",
+        "$status"
+      ],
+      "explanation": "`$?` is the previous command's exit status; save it right away if you run another command before testing it."
+    },
+    {
+      "id": "q06",
+      "type": "mcq",
+      "topic": "exit codes",
+      "prompt": "What does `exit 2` at the end of a script mean?",
+      "options": [
+        "Success",
+        "The script failed with status 2",
+        "The process was killed by signal 2",
+        "The script cannot be executed"
+      ],
+      "answer": 1,
+      "explanation": "Non-zero statuses signal failure; usage errors conventionally use 2. 128+N would mean signal N."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "best practice",
+      "prompt": "Which practices make a first script safer and clearer? Select all that apply.",
+      "options": [
+        "Check `$#` before using `$1`",
+        "Quote expansions such as `\"$name\"` and `\"$@\"`",
+        "Print error messages to stderr with `>&2`",
+        "Use `echo $text` so globbing expands paths"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Validation, quoting and stderr errors are basics; unquoted `$text` with echo subjects data to word splitting and globbing."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "First script",
+      "prompt": "Put the steps for creating and running a script in order.",
+      "items": [
+        "Write the shebang and commands into a file",
+        "Syntax-check it with bash -n",
+        "Add execute permission with chmod",
+        "Run it as ./script.sh with arguments"
+      ],
+      "explanation": "A script is written, checked for syntax, marked executable and then run; checking before chmod is harmless but the natural workflow is write, check, chmod, run."
+    }
+  ]
+}

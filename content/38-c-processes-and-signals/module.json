@@ -1,0 +1,47 @@
+{
+  "id": "38-c-processes-and-signals",
+  "num": 38,
+  "part": "C",
+  "title": "C Processes and Signals",
+  "tagline": "Create processes with fork, replace them with exec, reap exit status with waitpid, handle signals safely with sigaction and connect processes through pipes.",
+  "level": "Advanced",
+  "minutes": 70,
+  "prerequisites": [
+    "36-c-memory-management",
+    "37-c-libraries-and-gdb"
+  ],
+  "objectives": [
+    "Explain the Unix process model, PIDs, parent-child relationships and zombie reaping.",
+    "Create child processes with fork, replace them with execvp/execlp and report exec failures.",
+    "Decode wait status words with WIFEXITED/WEXITSTATUS and WIFSIGNALED/WTERMSIG.",
+    "Install signal handlers with sigaction and share flags using volatile sig_atomic_t.",
+    "Connect processes with pipes, close unused descriptors and observe EOF correctly.",
+    "Supervise multiple workers deterministically and avoid common process and signal bugs."
+  ],
+  "sections": [
+    {
+      "file": "01-process-model.md",
+      "title": "Processes, fork and the Parent-Child Relationship"
+    },
+    {
+      "file": "02-exec-and-wait.md",
+      "title": "Replacing a Process with exec and Reaping It"
+    },
+    {
+      "file": "03-wait-and-status.md",
+      "title": "Waiting and Decoding Exit Status"
+    },
+    {
+      "file": "04-signals-and-sigaction.md",
+      "title": "Signals, Handlers and sigaction"
+    },
+    {
+      "file": "05-pipes-and-ipc.md",
+      "title": "Pipes and Parent-Child Communication"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

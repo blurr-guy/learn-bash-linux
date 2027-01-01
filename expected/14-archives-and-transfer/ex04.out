@@ -1,0 +1,4 @@
+ARCHIVE=backup.tar.gz
+FILES=6
+CHECKSUM=OK
+RESTORE=OK

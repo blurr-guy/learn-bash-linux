@@ -1,0 +1,3 @@
+Hello, World!
+Unix is powerful.
+Bash is fun.

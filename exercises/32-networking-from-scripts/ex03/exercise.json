@@ -1,0 +1,20 @@
+{
+  "id": "32-networking-from-scripts/ex03",
+  "num": 3,
+  "title": "Service API summary",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `api-summary.sh SOURCE` that fetches JSON from SOURCE using curl (explicit URL with `://`, otherwise a local path converted to a `file://` URL from `$PWD`) and summarises an array of service objects. Each object must have `name` matching `^[A-Za-z0-9_-]+$`, `port` an integer from 1 to 65535, and `healthy` a boolean. On success print one line per service sorted by name in C byte order: `service=<name> port=<port> state=<up|down> endpoint=http://127.0.0.1:<port>/health`, then a final line `total=<n> up=<u> down=<d>`. An empty array prints only `total=0 up=0 down=0`. If the fetch fails print `api-summary.sh: fetch failed: <SOURCE>` on stderr and exit 1 with no stdout. If the payload is invalid JSON or violates the schema print `api-summary.sh: invalid data: <SOURCE>` on stderr and exit 1 with no stdout. Wrong argument count prints `usage: api-summary.sh SOURCE` on stderr and exits 2.",
+  "requirements": [
+    "Mixed services are sorted by name and report up/down state and endpoint using the port value; totals are correct.",
+    "Names with underscores and hyphens sort in C byte order; the empty array prints only the totals line.",
+    "Fetch failures, malformed JSON, non-array JSON and schema violations all exit 1 with the exact message and empty stdout; usage errors exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and non-empty SOURCE, convert to URL with a `case`, fetch into `tmp=$(mktemp)` with an EXIT trap and `curl -fsS --connect-timeout 3 --max-time 5 -o \"$tmp\" \"$url\" 2>/dev/null`.",
+    "Validate with `jq -e 'type == \"array\" and all(.[]; type == \"object\" and (.name | type == \"string\" and test(\"^[A-Za-z0-9_-]+$\")) and (.port | type == \"number\" and . == floor and . >= 1 and . <= 65535) and (.healthy | type == \"boolean\"))' \"$tmp\" >/dev/null 2>&1`.",
+    "Format with `jq -r 'sort_by(.name)[] | \"service=\\(.name) port=\\(.port) state=\\(if .healthy then \"up\" else \"down\" end) endpoint=http://127.0.0.1:\\(.port)/health\"' \"$tmp\" | awk '{print} /state=up/ {up++; next} {down++} END {printf \"total=%d up=%d down=%d\\n\", up + down, up, down}'`."
+  ],
+  "solution_explanation": "Fetching to a temporary file separates transfer failure from validation failure and lets the schema filter and the formatter read the same bytes. Sorting inside jq with ASCII-only validated names gives C-locale byte order without another process, and awk counts states while emitting the formatted lines in order."
+}

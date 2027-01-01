@@ -1,0 +1,46 @@
+{
+  "id": "29-debugging",
+  "num": 29,
+  "part": "B",
+  "title": "Debugging",
+  "tagline": "Find bugs fast with bash -n, ShellCheck, xtrace and custom PS4 prefixes, ERR traps, CRLF detection and defensive fixes.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "prerequisites": [
+    "27-exit-codes-and-traps",
+    "28-advanced-io"
+  ],
+  "objectives": [
+    "Check scripts statically with bash -n and understand ShellCheck warning classes.",
+    "Trace execution with set -x/bash -x, customise PS4, and redirect xtrace with BASH_XTRACEFD.",
+    "Recognise common bugs including unquoted tests, unchecked cd and CRLF line endings.",
+    "Inspect variables, commands and failing line numbers with declare -p, type -t and ERR traps.",
+    "Fix root causes defensively and build regression tests."
+  ],
+  "sections": [
+    {
+      "file": "01-syntax-and-static-checks.md",
+      "title": "Syntax Checks and Static Analysis"
+    },
+    {
+      "file": "02-tracing-with-x.md",
+      "title": "Tracing Execution with set -x and PS4"
+    },
+    {
+      "file": "03-common-bugs.md",
+      "title": "Common Script Bugs to Look For"
+    },
+    {
+      "file": "04-diagnostic-tools.md",
+      "title": "Inspecting Variables, Commands and Errors"
+    },
+    {
+      "file": "05-fixing-bugs-defensively.md",
+      "title": "Fixing Bugs Defensively"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

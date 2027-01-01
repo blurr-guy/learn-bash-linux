@@ -1,0 +1,5 @@
+error-lines=3
+error-files=fakefs/logs/error.log
+non-info=83
+timeout-lines=9
+first-warn=2026-12-19T08:01:09Z [WARN] slow request

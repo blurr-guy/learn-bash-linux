@@ -1,0 +1,117 @@
+{
+  "module": "37-c-libraries-and-gdb",
+  "title": "C Libraries, Linking and Debugging — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "static archive",
+      "prompt": "Which command creates a static library archive containing `foo.o`?",
+      "options": [
+        "`gcc -shared -o libfoo.a foo.o`",
+        "`ar rcs libfoo.a foo.o`",
+        "`ld -static libfoo.a foo.o`",
+        "`nm libfoo.a foo.o`"
+      ],
+      "answer": 1,
+      "explanation": "`ar rcs` creates an archive and adds an index; static libraries are `.a` archives of object files."
+    },
+    {
+      "id": "q02",
+      "type": "fill",
+      "topic": "pic flag",
+      "prompt": "Which gcc option compiles a source file as position-independent code suitable for a shared library?",
+      "accept": [
+        "-fPIC",
+        "-fpic"
+      ],
+      "explanation": "`-fPIC` generates position-independent code required for most shared library objects."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "link order",
+      "prompt": "On a typical Unix linker, libraries that provide symbols should appear after the object files that reference them.",
+      "answer": true,
+      "explanation": "The linker scans left to right, pulling archive members only for symbols already known to be undefined."
+    },
+    {
+      "id": "q04",
+      "type": "output",
+      "topic": "archive listing",
+      "prompt": "What does `ar t libfoo.a` print for an archive created from `foo.o`?",
+      "accept": [
+        "foo.o"
+      ],
+      "explanation": "`ar t` lists archive member names, one per line."
+    },
+    {
+      "id": "q05",
+      "type": "mcq",
+      "topic": "runtime loader",
+      "prompt": "A program links successfully but fails at startup with a missing shared library. Which variable adds a directory for the runtime loader to search during testing?",
+      "options": [
+        "`PATH`",
+        "`LD_LIBRARY_PATH`",
+        "`CFLAGS`",
+        "`INCLUDE_PATH`"
+      ],
+      "answer": 1,
+      "explanation": "`LD_LIBRARY_PATH` is consulted by the dynamic loader for shared library search directories."
+    },
+    {
+      "id": "q06",
+      "type": "fill",
+      "topic": "link flag",
+      "prompt": "To link a library file `libfoo.so` using gcc's short option, which flag is used after the object files?",
+      "accept": [
+        "-lfoo",
+        "-l foo"
+      ],
+      "explanation": "`-lfoo` asks the linker to find `libfoo.so` or `libfoo.a` in its library search path."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "shared library build",
+      "prompt": "Which elements are part of a clean shared library build? Select all that apply.",
+      "options": [
+        "Compile library objects with `-fPIC`",
+        "Link the shared object with `-shared` and an appropriate `-soname`",
+        "Keep the header with declarations available to callers",
+        "Link object files before compiling them"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Position-independent objects, shared linking with a soname and a public header are essential; source compiles before objects are linked."
+    },
+    {
+      "id": "q08",
+      "type": "mcq",
+      "topic": "symbol types",
+      "prompt": "In `nm` output, what does `U` next to a symbol mean?",
+      "options": [
+        "The symbol is defined in this object as code",
+        "The symbol is undefined here and must be provided elsewhere",
+        "The symbol is a static local variable",
+        "The symbol is a debugging entry"
+      ],
+      "answer": 1,
+      "explanation": "`U` marks undefined references resolved at link time; `T`/`D`/`B` are defined symbols."
+    },
+    {
+      "id": "q09",
+      "type": "fill",
+      "topic": "gdb backtrace",
+      "prompt": "In gdb, which short command prints the current call stack backtrace?",
+      "accept": [
+        "bt",
+        "backtrace"
+      ],
+      "explanation": "`bt` prints the call stack so you can see the chain of calls leading to the current point."
+    }
+  ]
+}

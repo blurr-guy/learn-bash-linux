@@ -1,0 +1,20 @@
+{
+  "id": "35-c-projects-and-make/ex05",
+  "num": 5,
+  "title": "Incremental rebuild demonstration",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `rebuild-demo.sh DIR` that creates a small project in DIR, builds it, changes a header macro, rebuilds, and proves that header dependencies trigger recompilation. Create DIR if needed; if it exists as a non-directory or cannot be created print `rebuild-demo.sh: cannot create: <DIR>` on stderr and exit 1 with no stdout. The project must contain `shared.h` defining `BASE` (initially 10), `alpha.c` defining `int alpha(void)` returning `BASE + 1`, `beta.c` defining `int beta(void)` returning `BASE + 2`, `main.c` printing `alpha=<a> beta=<b> total=<a+b>` (using the two functions), and a Makefile using `CC ?= gcc`, strict `CFLAGS`, target `app` from `main.o`, `alpha.o` and `beta.o`, pattern rule `%.o: %.c shared.h`, and a `clean` target. Each compile recipe must first run `@echo compile $@` and each link recipe `@echo link $@` (then the real command), and `make` is invoked with `-s` so only those echo lines and program output appear. After the first build run the program; then rewrite `shared.h` with `BASE` set to 20 and make it newer than all build outputs by waiting one second and touching it (`sleep 1; touch DIR/shared.h`); rebuild and run the program again. The script's stdout is exactly the first build messages, first program output, second build messages and second program output, in that order. Wrong argument count or empty DIR prints `usage: rebuild-demo.sh DIR` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "First build prints compile lines for main.o, alpha.o and beta.o in that order, then link app, then `alpha=11 beta=12 total=23`; the second build repeats the compile and link lines and prints `alpha=21 beta=22 total=43`.",
+    "The Makefile contains strict warning flags, the pattern rule with `shared.h`, clean target and `.PHONY`; clean removes executable and object files while keeping all sources.",
+    "A plain file as DIR reports the cannot-create message with exit 1 and no stdout; wrong or no arguments print usage with exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate and create DIR as in earlier exercises. Write `shared.h`, `alpha.c`, `beta.c`, `main.c` and the Makefile with quoted here-documents; put real tabs before recipe lines and use `@echo compile $@` before the compile command.",
+    "Order `OBJS := main.o alpha.o beta.o` so make compiles in that order. Run `make -s -C \"$dir\"` for the first build, then `\"$dir/app\"`.",
+    "Rewrite `shared.h` with `BASE 20`, run `touch -d '2030-01-01 00:00:00' \"$dir/shared.h\"` to guarantee it is newer, run `make -s -C \"$dir\"` again and then `\"$dir/app\"`."
+  ],
+  "solution_explanation": "Listing `shared.h` as a prerequisite of the pattern rule makes every object depend on the macro header, so rewriting it forces all three objects and the link to rerun. The `@echo` recipe prefix prints a logical marker without echoing the full gcc command, making the rebuild set visible and deterministic. Waiting one second before touching the header removes clock-resolution flakiness while avoiding future-timestamp clock-skew warnings from make."
+}

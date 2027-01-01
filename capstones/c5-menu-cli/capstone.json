@@ -1,0 +1,75 @@
+{
+  "id": 5,
+  "slug": "c5-menu-cli",
+  "title": "Menu-Driven CLI Tool",
+  "summary": "Build `menu.sh`, an interactive student-records manager in pure Bash: a numbered menu, validated add/search/delete, a summary report and atomic saves to CSV.",
+  "scenario": "The department office keeps a small CSV of student marks and wants a zero-dependency tool on the lab machine. A lab assistant can run it, pick an action from a numbered menu and trust that invalid input never corrupts the file.",
+  "level": "Intermediate",
+  "minutes": 100,
+  "modules": [
+    "19-first-script",
+    "20-variables-and-expansion",
+    "22-input-and-arguments",
+    "23-conditionals",
+    "24-loops",
+    "25-arrays",
+    "26-functions"
+  ],
+  "brief": "brief.md",
+  "starterDir": "starter",
+  "starter": [
+    "menu.sh",
+    "students.csv"
+  ],
+  "deliverables": [
+    "menu.sh — the interactive records manager (pure Bash, executable)",
+    "README.md — how to run it, the menu map, data format and limits",
+    "tests.sh — a scripted run using a here-document that proves add, search, delete and summary work"
+  ],
+  "checklist": [
+    "`bash -n menu.sh` passes and `shellcheck menu.sh` reports no warnings you cannot justify",
+    "Running `./menu.sh --help` prints usage, options and the menu map, then exits 0",
+    "Option 1 prints every student as a readable numbered row, including the header fields",
+    "Option 2 asks for a branch (case-insensitive) and prints only matching students, or a clear 'no matches' line",
+    "Option 3 rejects a duplicate roll, a blank name, a blank branch and marks outside 0–100 with an error on stderr and no change to the file",
+    "Option 3 accepts a valid student, reports the new roll, and the student appears in the next listing",
+    "Option 4 refuses an unknown roll, asks for confirmation (y/N), and only deletes on yes",
+    "Option 5 prints count, average marks (two decimals), highest mark and per-branch counts computed from the current data",
+    "Saving writes a temporary file and renames it into place; the original file is intact if the script is interrupted before the rename",
+    "Every read uses `IFS= read -r`, every expansion is quoted, and the script works when the data path contains spaces",
+    "Piped input (a here-document) drives a full session and EOF exits cleanly after saving",
+    "`--data FILE` reads and writes the given CSV file instead of the default `students.csv`"
+  ],
+  "rubric": [
+    {
+      "criterion": "Menu-driven behaviour",
+      "weight": 25,
+      "detail": "All six actions work from the numbered menu, re-prompt after bad choices, and quit/save cleanly; EOF is handled."
+    },
+    {
+      "criterion": "Validation and error handling",
+      "weight": 20,
+      "detail": "Roll uniqueness, name/branch non-empty, integer marks 0–100, delete confirmation, unknown roll and unreadable data are all handled with clear messages and correct exit codes."
+    },
+    {
+      "criterion": "Pure Bash data handling",
+      "weight": 20,
+      "detail": "Records are held in indexed arrays, parsed with IFS= read -r, and the summary is computed from the live arrays rather than a hard-coded answer or external CSV tool."
+    },
+    {
+      "criterion": "Safe file updates",
+      "weight": 15,
+      "detail": "Saves go to a mktemp file in the same directory, are validated, then renamed atomically; failures clean up; paths with spaces work."
+    },
+    {
+      "criterion": "Usability and documentation",
+      "weight": 10,
+      "detail": "--help, prompts, blank-line spacing and a short README make the tool self-explanatory; no unexplained magic output."
+    },
+    {
+      "criterion": "Style and testability",
+      "weight": 10,
+      "detail": "Quoted expansions, local variables, small functions, ShellCheck-clean, and a here-document test script proves the main flows."
+    }
+  ]
+}

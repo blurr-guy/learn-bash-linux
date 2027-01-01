@@ -1,0 +1,20 @@
+{
+  "id": "36-c-memory-management/ex03",
+  "num": 3,
+  "title": "Heap string join",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `string-join.sh SEP WORD...` that joins one or more WORD arguments with SEP. Wrong argument count (fewer than two arguments total) prints `usage: string-join.sh SEP WORD...` on stderr and exits 2 with no stdout; SEP and words may be empty strings. Compile a C program with strict warnings that takes SEP as `argv[1]` and the words as `argv[2..]`, computes the total length (`strlen(sep) * (word_count - 1) + sum of word lengths`), allocates exactly total+1 bytes with `malloc` using `sizeof *buffer`, checks for NULL, copies with `memcpy` (or loops), writes the terminating NUL, prints `joined=<result> len=<total>` on stdout, and frees the buffer. Use a temporary directory cleaned on exit and compile with `gcc -std=c11 -Wall -Wextra -Werror`.",
+  "requirements": [
+    "Joining `a b c` with `,` prints `joined=a,b,c len=5`; a multi-character separator with spaces is included in the length.",
+    "An empty separator joins words directly, and a single word prints the word with its length.",
+    "Fewer than two arguments prints usage with exit 2 and no stdout; empty separators and empty words are accepted."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -ge 2`. Pass SEP and words straight to the compiled binary using `\"$@\"` so spaces and empty arguments are preserved.",
+    "In C, loop from `i = 1` to `argc - 1` adding word lengths and separators in a `size_t total`. Allocate `char *out = malloc(total + 1); if (!out) return 1;`.",
+    "Copy with a cursor: for each word copy its bytes with `memcpy(out + pos, word, len)`, advance `pos`, insert separator bytes between words, set `out[total] = '\\0'`, print `joined=%s len=%zu\\n`, then `free(out)`."
+  ],
+  "solution_explanation": "Computing the total length first lets the program allocate the output exactly once and copy into it sequentially without repeated reallocation. Passing arguments as a vector preserves empty words and embedded spaces because the shell does not re-split quoted `\"$@\"`. Explicitly writing the NUL byte after `total` bytes guarantees a valid C string for `printf`."
+}

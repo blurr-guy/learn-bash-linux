@@ -1,0 +1,20 @@
+{
+  "id": "24-loops/ex05",
+  "num": 5,
+  "title": "Directory inventory",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `inventory.sh DIR` that recursively counts entries under DIR. Print three lines: `files=<regular file count>`, `dirs=<subdirectory count excluding DIR itself>`, and `largest=<basename of largest regular file, or ->`. The largest file is chosen by byte size; on ties pick the lexicographically smallest basename in byte order. If DIR is missing or not a directory print `inventory.sh: not a directory: <DIR>` on stderr and exit 1; wrong argument count prints `usage: inventory.sh DIR` on stderr and exit 2. Handle spaces in names and empty directories (files=0 dirs=0 largest=-).",
+  "requirements": [
+    "Nested files and directories are counted recursively; DIR itself is not counted as a subdirectory.",
+    "Ties in size choose the lexicographically smaller basename (byte order).",
+    "Empty directory prints zero counts and `largest=-`; missing DIR exits 1; wrong usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and `[ -d \"$1\" ]` first.",
+    "Use `while IFS= read -r -d '' p; do ...; done < <(find \"$1\" -print0)` so counters stay in the current shell.",
+    "For each entry `if [ -d \"$p\" ]`; elif `[ -f \"$p\" ]`, increment and compare size with `wc -c < \"$p\"`, updating on `size -gt max` or equal size with smaller basename."
+  ],
+  "solution_explanation": "Process substitution keeps the loop in the current shell so counters survive. `find -print0` plus `read -d ''` handles arbitrary filenames, and comparing basenames in the C locale with `[[ $base < $largest ]]` makes ties deterministic."
+}

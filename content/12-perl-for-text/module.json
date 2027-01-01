@@ -1,0 +1,47 @@
+{
+  "id": "12-perl-for-text",
+  "num": 12,
+  "part": "A",
+  "title": "Perl for Text Processing",
+  "tagline": "Meet the third text tool: Perl's variables, regexes and one-liners for the jobs where grep, sed and awk start to strain.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "prerequisites": [
+    "09-regular-expressions",
+    "11-awk-text-processing"
+  ],
+  "objectives": [
+    "Explain what Perl adds to grep, sed and awk and when a one-liner or a full script is the right tool.",
+    "Use scalars, arrays and hashes with Perl's quoting and interpolation rules and its numeric versus string operators.",
+    "Control flow with if/elsif/else, unless, while and foreach, including next and last.",
+    "Write regex matches with =~, apply /i, substitute with s///g, and capture groups into $1, $2.",
+    "Use split and join, read files with the <> loop, and write -ne, -pe, -pi and -lane one-liners.",
+    "Write modern scripts with strict and warnings, and recognise the = versus =~ mistake."
+  ],
+  "sections": [
+    {
+      "file": "01-why-perl.md",
+      "title": "Why Perl? The Third Text Tool in the Pipeline"
+    },
+    {
+      "file": "02-scalars-arrays-hashes.md",
+      "title": "Scalars, Arrays, Hashes, and Perl's Quoting Rules"
+    },
+    {
+      "file": "03-control-flow.md",
+      "title": "Conditionals, Loops, and Statement Modifiers"
+    },
+    {
+      "file": "04-regex-match-substitute.md",
+      "title": "Regex in Perl: =~, Captures, and s///g"
+    },
+    {
+      "file": "05-one-liners-and-scripts.md",
+      "title": "One-Liners, Angle Brackets, and Modern Perl Scripts"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Exam Tips, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

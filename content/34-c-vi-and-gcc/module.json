@@ -1,0 +1,46 @@
+{
+  "id": "34-c-vi-and-gcc",
+  "num": 34,
+  "part": "C",
+  "title": "C, vi and the GCC Toolchain",
+  "tagline": "Edit C in vi, drive gcc through preprocessing, compilation and linking, enforce strict warnings and propagate exit status.",
+  "level": "Intermediate",
+  "minutes": 60,
+  "prerequisites": [
+    "19-first-script",
+    "30-script-safety-and-style"
+  ],
+  "objectives": [
+    "Use vi's insert and command modes to edit and save C source.",
+    "Explain and invoke the preprocessing, compilation, assembly and linking stages.",
+    "Compile with strict warning flags and use program return values as exit status.",
+    "Organise small C programs across headers and multiple translation units with macros.",
+    "Wrap gcc in Bash scripts that compile, run and check C programs safely."
+  ],
+  "sections": [
+    {
+      "file": "01-vi-and-first-c.md",
+      "title": "vi Survival and Your First C Program"
+    },
+    {
+      "file": "02-compile-stages.md",
+      "title": "Preprocessing, Compiling, Assembling and Linking"
+    },
+    {
+      "file": "03-warnings-and-status.md",
+      "title": "Warnings, Diagnostics and Exit Status"
+    },
+    {
+      "file": "04-headers-and-multifile.md",
+      "title": "Headers, Macros and Multiple Source Files"
+    },
+    {
+      "file": "05-compiler-options.md",
+      "title": "Compiler Options and Command-Line Arguments"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

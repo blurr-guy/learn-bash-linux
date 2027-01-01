@@ -1,0 +1,20 @@
+{
+  "id": "30-script-safety-and-style/ex03",
+  "num": 3,
+  "title": "Idempotent line appender",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `idempotent-line.sh FILE LINE` that ensures FILE contains LINE as an exact full line. If FILE already has a line identical to LINE, change nothing and print `action=present`. Otherwise append LINE as a new line and print `action=added`: create FILE if missing; if an existing non-empty FILE does not end with a newline, first terminate that last line with a newline so LINE starts on its own line. LINE must be non-empty; wrong argument count or empty LINE prints `usage: idempotent-line.sh FILE LINE` on stderr and exits 2 with no stdout. If FILE exists but is not a regular file, or its parent directory does not exist, print `idempotent-line.sh: cannot write: <FILE>` on stderr and exit 1 with no stdout. Use fixed-string whole-line matching so LINE may start with `-` and contains no regex special meaning.",
+  "requirements": [
+    "Running the logic twice leaves one line: the second invocation reports `action=present`; lines that merely contain LINE as a substring do not count.",
+    "Existing content is preserved byte-for-byte when present; when adding to a file lacking a final newline, a newline is inserted before LINE.",
+    "Lines containing regex or option-like characters work; missing parent directories and directories as FILE exit 1; usage errors exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 2` and `[ -n \"$line\" ]`; check the parent directory with `dirname -- \"$file\"` and reject a directory FILE.",
+    "Detect presence with `grep -qxF -e \"$line\" -- \"$file\"` (only if FILE exists) and exit 0 printing `action=present`.",
+    "Check whether FILE is non-empty and lacks a trailing newline using `[ -s \"$file\" ] && [ -n \"$(tail -c 1 -- \"$file\")\" ]`; then append `printf '\\n%s\\n'` vs `printf '%s\\n'`."
+  ],
+  "solution_explanation": "`grep -qxF -e \"$line\"` matches the whole line with a fixed string and safely handles lines starting with `-`. Detecting the missing final newline via `tail -c 1` avoids merging LINE into the previous line, and all validation happens before any output or write."
+}

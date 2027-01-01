@@ -1,0 +1,20 @@
+{
+  "id": "06-streams-and-redirection/ex06",
+  "num": 6,
+  "title": "Route log lines by severity",
+  "difficulty": "Challenge",
+  "minutes": 14,
+  "prompt": "Write a script that reads log lines from stdin and splits them by severity:\n\n- Lines beginning with `ERROR:` are written to stderr.\n- Every other line is written unchanged to stdout.\n- After all input is consumed, print one summary line to stdout: `total=<N> errors=<E>` where N is the number of input lines and E is the number of ERROR lines.\n\nExit 0. Handle files with no trailing newline as one final line. Take no arguments.",
+  "requirements": [
+    "Each `ERROR:` line goes only to stderr, unchanged.",
+    "All other lines go to stdout unchanged, followed by the summary `total=N errors=E`.",
+    "N counts every input line and E counts only lines starting with `ERROR:`. Empty input prints `total=0 errors=0`."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Read with `while IFS= read -r line || [ -n \"$line\" ]; do ... done` so a final unterminated line is not lost.",
+    "Test the prefix with `case \"$line\" in ERROR:*) ... ;; esac`.",
+    "Keep counters in shell arithmetic and print the summary after the loop; send error lines with `>&2`."
+  ],
+  "solution_explanation": "`read` returns failure at end of input, so `|| [ -n \"$line\" ]` processes a last line without a newline. A `case` pattern routes severity, and counters give the final totals without buffering the file."
+}

@@ -1,0 +1,109 @@
+{
+  "module": "26-functions",
+  "title": "Functions — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "function args",
+      "prompt": "Inside a function `f`, what does `$1` refer to?",
+      "options": [
+        "The script path",
+        "The function's first argument",
+        "The first global variable",
+        "Always empty"
+      ],
+      "answer": 1,
+      "explanation": "Function calls set positional parameters for the body; the script's own $1 is restored after return."
+    },
+    {
+      "id": "q02",
+      "type": "output",
+      "topic": "return",
+      "prompt": "What status does `f() { return 3; }; f; echo $?` print?",
+      "accept": [
+        "3",
+        "3\n"
+      ],
+      "explanation": "return sets the function's exit status, available in $? immediately after the call."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "local",
+      "prompt": "A variable assigned inside a Bash function without `local` is global to the current shell.",
+      "answer": true,
+      "explanation": "Bash variables are global unless declared local; functions can modify caller variables."
+    },
+    {
+      "id": "q04",
+      "type": "mcq",
+      "topic": "output",
+      "prompt": "How should a function send the string `ok` to its caller for capture?",
+      "options": [
+        "`return ok`",
+        "`echo ok` and caller uses `v=$(f)`",
+        "`exit ok`",
+        "`local ok`"
+      ],
+      "answer": 1,
+      "explanation": "return only takes a numeric status; print to stdout and capture with command substitution."
+    },
+    {
+      "id": "q05",
+      "type": "mcq",
+      "topic": "scope",
+      "prompt": "What does `x=outer; f() { local x=inner; echo $x; }; f; echo $x` print?",
+      "options": [
+        "inner then outer",
+        "inner then inner",
+        "outer then outer",
+        "outer then inner"
+      ],
+      "answer": 0,
+      "explanation": "local x shadows outer only during the call; outer x is untouched."
+    },
+    {
+      "id": "q06",
+      "type": "multi",
+      "topic": "good functions",
+      "prompt": "Which are good function practices? Select all that apply.",
+      "options": [
+        "Use `local` for scratch variables",
+        "Send diagnostics to stderr",
+        "Forward arguments with `\"$@\"`",
+        "Use `return \"$result\"` to return strings"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Locals, stderr diagnostics and quoted \"$@\" are correct; return accepts only a numeric status."
+    },
+    {
+      "id": "q07",
+      "type": "fill",
+      "topic": "getopts",
+      "prompt": "Which variable should a function reset locally before running a new getopts loop?",
+      "accept": [
+        "OPTIND",
+        "$OPTIND"
+      ],
+      "explanation": "`local OPTIND=1` resets option parsing state for each function call."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "function call",
+      "prompt": "Put the events of calling a function in order.",
+      "items": [
+        "Caller invokes `f a b`",
+        "Function body runs with `$1=a`, `$2=b`",
+        "Body prints output and/or executes `return N`",
+        "Caller regains its own positional parameters and sees status N"
+      ],
+      "explanation": "Each call pushes fresh positional parameters and locals; returning restores the caller's state and exposes status N."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "10-sed-stream-editor/ex04",
+  "num": 4,
+  "title": "Redact IPv4-like addresses in place",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `redact-ips.sh FILE` that replaces every IPv4-shaped address in FILE with `[redacted]` in place and keeps the original as `FILE.bak`. An IPv4-shaped address is ERE `([0-9]{1,3}\\.){3}[0-9]{1,3}`. All matches on every line are replaced. The script prints `redacted FILE (backup FILE.bak)` on stdout. Wrong argument count prints `usage: redact-ips.sh FILE` on stderr and exits 2; missing/unreadable FILE prints `redact-ips.sh: cannot read: <FILE>` on stderr and exits 1 and creates no backup.",
+  "requirements": [
+    "Every IPv4-shaped match is replaced by `[redacted]`, including multiple per line.",
+    "FILE contains the edited text and FILE.bak contains the byte-for-byte original.",
+    "Stdout is exactly `redacted FILE (backup FILE.bak)`; invalid usage/files produce no changes."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate the file before modifying anything.",
+    "Use `sed -E -i.bak 's/([0-9]{1,3}\\.){3}[0-9]{1,3}/[redacted]/g' -- \"$1\"`.",
+    "Print the summary with both paths after sed succeeds."
+  ],
+  "solution_explanation": "`-E` enables ERE so `{1,3}` and the group repeat are readable. `-i.bak` saves the original before writing the edited stream. The dotted-quad is matched as a shape at any position, and `g` handles every match per line."
+}

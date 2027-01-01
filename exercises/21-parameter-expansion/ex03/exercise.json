@@ -1,0 +1,20 @@
+{
+  "id": "21-parameter-expansion/ex03",
+  "num": 3,
+  "title": "Name initials",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `initials.sh FULLNAME` that trims leading and trailing spaces/tabs from FULLNAME, splits the remaining text on whitespace into words (globbing disabled), and prints `initials=<letters>` where each letter is the first character of a word converted to uppercase, concatenated with no spaces. If FULLNAME is empty or whitespace-only print `initials.sh: empty name` on stderr and exit 2. Wrong argument count prints `usage: initials.sh FULLNAME` on stderr and exit 2.",
+  "requirements": [
+    "Words are separated by any run of whitespace; each contributes its first character uppercased.",
+    "Leading/trailing whitespace is ignored; internal multiple spaces, tabs and glob characters are not expanded.",
+    "Empty or whitespace-only input prints the error and exits 2; no arguments prints usage and exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1`; trim with `${name#\"${name%%[![:space:]]*}\"}` and `${name%\"${name##*[![:space:]]}\"}`.",
+    "Use `set -f` to disable globbing, then loop `for w in $name`.",
+    "Take the first character with `${w:0:1}`, uppercase with `${c^^}`, append to a result string, then print `initials=$out`."
+  ],
+  "solution_explanation": "Trimming keeps the emptiness check accurate. The unquoted loop deliberately splits on whitespace while `set -f` stops `*` and `?` from expanding; substring and case expansions extract each initial without external tools."
+}

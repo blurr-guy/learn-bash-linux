@@ -1,0 +1,46 @@
+{
+  "id": "13-processes-and-jobs",
+  "num": 13,
+  "part": "A",
+  "title": "Processes and Jobs",
+  "tagline": "See what the kernel runs: process lifecycle, PIDs, fork/exec/wait, ps, signals, and controlling background jobs.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "prerequisites": [
+    "01-unix-shell-and-help",
+    "06-streams-and-redirection"
+  ],
+  "objectives": [
+    "Distinguish programs from processes and read PIDs, PPIDs and process states.",
+    "Explain fork, exec and wait and why builtins must run in the shell process.",
+    "Send signals by name and number and choose TERM before KILL.",
+    "Use &, $!, wait, jobs, fg, bg and nohup correctly in interactive and scripted work.",
+    "Inspect processes through ps, pgrep, /proc and simulated process tables."
+  ],
+  "sections": [
+    {
+      "file": "01-programs-and-processes.md",
+      "title": "Programs, Processes, PIDs and States"
+    },
+    {
+      "file": "02-fork-exec-wait.md",
+      "title": "Creating Processes: fork, exec and wait"
+    },
+    {
+      "file": "03-signals.md",
+      "title": "Signals and kill"
+    },
+    {
+      "file": "04-jobs-and-background.md",
+      "title": "Background Jobs, wait, fg, bg and nohup"
+    },
+    {
+      "file": "05-observing-and-limits.md",
+      "title": "Observing Processes, Priority and Resource Use"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "26-functions",
+  "num": 26,
+  "part": "B",
+  "title": "Functions",
+  "tagline": "Package commands as reusable functions with local variables, clear output and exit status, recursion and sourced libraries.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "prerequisites": [
+    "24-loops",
+    "25-arrays"
+  ],
+  "objectives": [
+    "Define and call functions with their own positional parameters.",
+    "Use local variables and arrays to avoid clobbering caller state.",
+    "Distinguish stdout results from the 0–255 return status.",
+    "Write recursive functions and share helpers by sourcing files.",
+    "Apply helper patterns for usage, validation and local getopts parsing."
+  ],
+  "sections": [
+    {
+      "file": "01-defining-functions.md",
+      "title": "Defining and Calling Functions"
+    },
+    {
+      "file": "02-locals-and-scope.md",
+      "title": "Local Variables and Scope"
+    },
+    {
+      "file": "03-return-and-output.md",
+      "title": "Output Versus Exit Status"
+    },
+    {
+      "file": "04-recursion-and-libraries.md",
+      "title": "Recursion and Sharing Function Libraries"
+    },
+    {
+      "file": "05-function-patterns.md",
+      "title": "Practical Function Patterns"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

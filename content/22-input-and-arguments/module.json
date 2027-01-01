@@ -1,0 +1,46 @@
+{
+  "id": "22-input-and-arguments",
+  "num": 22,
+  "part": "B",
+  "title": "Input and Arguments",
+  "tagline": "Read input with read and IFS, process positional parameters and shift, and build real command-line interfaces with getopts and long options.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "prerequisites": [
+    "20-variables-and-expansion",
+    "21-parameter-expansion"
+  ],
+  "objectives": [
+    "Read lines and fields safely with read, -r, IFS and timeouts.",
+    "Process files line by line in the current shell without losing data to subshells.",
+    "Manipulate positional parameters with set --, shift and quoted \"$@\".",
+    "Parse short options with getopts, OPTIND and OPTARG.",
+    "Design a complete CLI with help, long options, -- and consistent exit codes."
+  ],
+  "sections": [
+    {
+      "file": "01-read-basics.md",
+      "title": "Reading Input with read"
+    },
+    {
+      "file": "02-reading-lines-loops.md",
+      "title": "Reading Files Line by Line Safely"
+    },
+    {
+      "file": "03-positional-and-shift.md",
+      "title": "Positional Parameters and shift"
+    },
+    {
+      "file": "04-parsing-short-options.md",
+      "title": "Parsing Short Options with getopts"
+    },
+    {
+      "file": "05-robust-cli.md",
+      "title": "Building a Complete Command-Line Interface"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

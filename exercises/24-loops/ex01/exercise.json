@@ -1,0 +1,20 @@
+{
+  "id": "24-loops/ex01",
+  "num": 1,
+  "title": "Countdown",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `countdown.sh N` that prints the integers from N down to 1 one per line, then prints `go`. N must be a decimal integer from 1 to 20 (leading zeros allowed). Wrong argument count, a non-integer or an out-of-range N prints `usage: countdown.sh N` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "N=3 prints `3`, `2`, `1`, `go`.",
+    "N=1 prints `1` then `go`; leading zeros such as 03 are accepted.",
+    "Zero, negative, non-numeric, too large or missing arguments exit 2 with usage on stderr."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and `[[ $1 =~ ^[0-9]+$ ]]` before arithmetic.",
+    "Convert with `n=$((10#$1))` and require 1–20.",
+    "Use `for ((i = n; i >= 1; i--))` and print `go` after the loop."
+  ],
+  "solution_explanation": "Validation happens before output. Base-10 conversion handles leading zeros safely and the C-style loop counts down cleanly before the final line."
+}

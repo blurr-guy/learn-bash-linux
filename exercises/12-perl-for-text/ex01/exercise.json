@@ -1,0 +1,20 @@
+{
+  "id": "12-perl-for-text/ex01",
+  "num": 1,
+  "title": "Uppercase filter with Perl",
+  "difficulty": "Easy",
+  "minutes": 5,
+  "prompt": "Write a Bash script that uses `perl` to read all of stdin and print every line converted to uppercase ASCII letters (`a-z` become `A-Z`). Other characters, including digits, punctuation and spaces, are unchanged. Exit 0 and take no arguments.",
+  "requirements": [
+    "Each line is printed with ASCII letters uppercased.",
+    "Digits, punctuation and spaces are preserved exactly.",
+    "The script exits 0; empty input prints nothing."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Use `perl -pe` to apply code to each line and auto-print the result.",
+    "`tr/a-z/A-Z/` transliterates lowercase letters to uppercase inside the Perl expression.",
+    "Wrap the whole Perl command: `perl -pe 'tr/a-z/A-Z/'`."
+  ],
+  "solution_explanation": "`-p` wraps the expression in a loop that reads each input line into `$_`, runs the code and prints `$_`. `tr/a-z/A-Z/` transliterates only the listed lowercase characters, leaving everything else untouched."
+}

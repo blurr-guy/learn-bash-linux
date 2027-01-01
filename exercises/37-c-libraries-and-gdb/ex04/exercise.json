@@ -1,0 +1,20 @@
+{
+  "id": "37-c-libraries-and-gdb/ex04",
+  "num": 4,
+  "title": "Static library project with Makefile",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `library-project.sh DIR` that creates and builds a reusable static library project in DIR. If DIR is an existing non-directory or cannot be created print `library-project.sh: cannot create: <DIR>` on stderr and exit 1 with no stdout. The project must contain `include/report.h` declaring `long long report_sum(const int *values, size_t n);` and `int report_max(const int *values, size_t n);` (include `<stddef.h>` in the header), `src/report.c` implementing both, `src/main.c` calling them on `{4, 8, 15, 16, 23, 42}` and printing `count=6 sum=108 max=42`, and a `Makefile` using `CC ?= gcc`, `CFLAGS ?= -std=c11 -Wall -Wextra -Werror`, `AR ?= ar`, `ARFLAGS := rcs`, pattern rule `build/%.o: src/%.c include/report.h` compiling with `-Iinclude`, archive target `lib/libreport.a` built with `$(AR) $(ARFLAGS)`, executable `app` linked with `main.o` and `-Llib -lreport`, `all` and `clean` targets (clean removes `app`, `build/*.o`, `lib/libreport.a`), order-only directory prerequisites, and `.PHONY: all clean`. Build silently with `make -s -C DIR` (suppress output); on failure print `library-project.sh: build failed: <DIR>` on stderr and exit 1 with no stdout. Then run `DIR/app`. Wrong argument count or empty DIR prints `usage: library-project.sh DIR` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "The built program prints `count=6 sum=108 max=42`; header, sources, Makefile, object, archive and executable exist, the archive contains `report.o` and exports `report_sum` and `report_max`.",
+    "Makefile contains strict flags, pattern rule with header dependency, `ar` archive rule, `-Llib -lreport`, clean target and `.PHONY`; clean removes app, object and archive while preserving sources and header, and make rebuilds successfully afterward.",
+    "A plain file as DIR prints the cannot-create message with exit 1 and empty stdout; wrong or empty arguments print usage with exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate and create DIR. Create `include`, `src`, `build` directories. Write header with include guard and `<stddef.h>`, `report.c`, `main.c`, and the Makefile using quoted here-documents with real tabs in recipes.",
+    "Makefile essentials: `all: app`; `lib/libreport.a: build/report.o | lib` with recipe `$(AR) $(ARFLAGS) $@ $<`; `app: build/main.o lib/libreport.a` with recipe linking `build/main.o -Llib -lreport`; pattern rule compiling to `build/%.o` with `-Iinclude`; `build lib:` targets using `mkdir -p $@`; `clean` removing `app $(LIB) build/report.o build/main.o`.",
+    "Run `if ! make -s -C \"$dir\" >/dev/null 2>&1; then ...; fi`, then `\"$dir/app\"`."
+  ],
+  "solution_explanation": "The archive rule packages only the library object while the executable links the main object against `-Llib -lreport`, so the final binary embeds the library code. Order-only prerequisites (`| build`, `| lib`) ensure output directories exist without marking targets stale when directory timestamps change. Putting header dependencies on the pattern rule ensures changes to `report.h` rebuild both translation units."
+}

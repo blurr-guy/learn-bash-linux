@@ -1,0 +1,21 @@
+{
+  "id": "05-permissions-and-users/ex06",
+  "num": 6,
+  "title": "Symbolic chmod calculator",
+  "difficulty": "Challenge",
+  "minutes": 15,
+  "prompt": "Implement a small calculator for symbolic `chmod` expressions. Your script receives two arguments: a current three-digit octal mode and a symbolic expression, and it prints the new three-digit octal mode.\n\nExamples:\n\n```text\n$ ./answer.sh 640 u+x\n740\n$ ./answer.sh 640 u+x,g-w,o=r\n744\n$ ./answer.sh 755 u=rw,go=r\n644\n```\n\nSupport these forms, which are the ones the lessons use:\n\n- A who part made of `u`, `g`, `o` and/or `a`; an empty who means all three classes.\n- One operator per comma-separated clause: `+`, `-` or `=`.\n- Permission letters `r`, `w` and `x`; an empty permission list after `=` clears the class.\n- `a` is shorthand for `u`, `g` and `o` together.\n\nClauses are applied left to right, exactly as `chmod` applies them.",
+  "requirements": [
+    "Accept the starting mode as `$1` and the expression as `$2`.",
+    "Support `+`, `-` and `=` with `u`, `g`, `o`, `a` and an empty who.",
+    "Apply comma-separated clauses from left to right and print exactly three octal digits.",
+    "Do not modify any file; this is a pure calculation."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Split the starting mode into three digits with arithmetic: `u=$((mode / 100))`, `g=$((mode / 10 % 10))`, `o=$((mode % 10))`. A permission letter can be turned into a bit mask: `r` = 4, `w` = 2, `x` = 1.",
+    "For each clause, separate the who part from the operator with `${clause%%[+-=]*}` and take the operator and permissions from the remainder. If the who part is empty, treat it as `ugo`.",
+    "For `+` use `value=$((value | mask))`, for `-` use `value=$((value & ~mask))`, and for `=` use `value=$mask`. Rebuild the result with `printf '%d%d%d\\n' \"$u\" \"$g\" \"$o\"`."
+  ],
+  "solution_explanation": "The solution parses each comma-separated clause into a who list, an operator and a permission mask, then updates the owner, group and other digits according to the operator. `a` is expanded to all three classes and an empty who is treated the same way. The checker runs eight expressions covering add, remove, set, multi-class and multi-clause forms, so a lookup table for the examples will not pass."
+}

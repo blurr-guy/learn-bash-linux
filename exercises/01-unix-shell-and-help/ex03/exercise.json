@@ -1,0 +1,20 @@
+{
+  "id": "01-unix-shell-and-help/ex03",
+  "num": 3,
+  "title": "What weekday was that?",
+  "difficulty": "Medium",
+  "minutes": 8,
+  "prompt": "A friend asks on which weekday three dates fall: **15 August 2027**, **26 January 2027** and **1 January 2030**. Instead of guessing, let GNU `date` work it out for you.\n\nWrite a script that prints one line per date in the order listed, in the form `YYYY-MM-DD: Weekday`:\n\n```text\n2027-08-15: Sunday\n2027-01-26: Tuesday\n2030-01-01: Tuesday\n```\n\nUse the fixed-date option so the result never depends on today's date or on the machine's time zone.",
+  "requirements": [
+    "Print exactly three lines, in the order 2027-08-15, 2027-01-26, 2030-01-01.",
+    "Each line is the ISO date, a colon, a space, and the full weekday name (for example `Sunday`).",
+    "Use `date -u -d` and the `%A` format code to compute each weekday (do not hard-code the day names)."
+  ],
+  "fixtures": [],
+  "hints": [
+    "GNU `date` can describe a fixed date with `-d 'YYYY-MM-DD'` and work in UTC with `-u`. The format code for the full weekday name is `%A`.",
+    "Try one in your terminal: `date -u -d '2027-08-15' '+%A'` prints `Sunday`. You need that answer on the same line as the date.",
+    "Use command substitution inside a double-quoted `echo`: `echo \"2027-08-15: $(date -u -d '2027-08-15' '+%A')\"`, then repeat the pattern for the other two dates."
+  ],
+  "solution_explanation": "Each line echoes the fixed date string followed by command substitution around `date -u -d`. `-u` makes the calculation UTC and `%A` asks for the full weekday name, so the output is identical on every machine."
+}

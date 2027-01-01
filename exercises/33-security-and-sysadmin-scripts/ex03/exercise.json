@@ -1,0 +1,20 @@
+{
+  "id": "33-security-and-sysadmin-scripts/ex03",
+  "num": 3,
+  "title": "World-writable file audit",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `world-writable.sh DIR` that audits directory DIR recursively for world-writable regular files without following symlinks. For every regular file under DIR whose mode has the world-write bit set, print `ww <octal-mode> <path>` where `<octal-mode>` is the mode as printed by `stat -c '%a'` and `<path>` is the path beginning with DIR as given, sorted by path in C byte order (`LC_ALL=C`). Then print `count=<number of findings>`. Directories, symlinks and special files are ignored, and files may be in nested directories with spaces or other unusual characters in their names. An empty result prints only `count=0` and exits 0. If DIR is missing or not a directory print `world-writable.sh: not a directory: <DIR>` on stderr and exit 1 with no stdout; wrong argument count prints `usage: world-writable.sh DIR` on stderr and exits 2. Use NUL-delimited `find -print0` output and a NUL-safe sort so all filenames work.",
+  "requirements": [
+    "World-writable regular files are listed with their octal modes and exact paths in C byte order, with the correct count.",
+    "Non-world-writable files, directories even when world-writable, and symlinks to world-writable files are ignored.",
+    "Paths with spaces and nested directories work; empty directories print count=0; missing/non-directory DIR exits 1 and usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and `[ -d \"$dir\" ]` first.",
+    "Use `while IFS= read -r -d '' f; do ...; done < <(find \"$dir\" -type f -perm -0002 -print0 | LC_ALL=C sort -z)`.",
+    "Inside loop `mode=$(stat -c '%a' -- \"$f\")`, print `ww %s %s\\n`, increment count; after loop print `count=%d`."
+  ],
+  "solution_explanation": "`find -type f -perm -0002 -print0` restricts results to regular files with the world-write bit and never traverses symlinks, while NUL delimiters survive newlines and spaces in names. Sorting the NUL stream with `sort -z` gives byte-order output before printing, and process substitution keeps the counter in the current shell."
+}

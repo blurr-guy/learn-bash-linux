@@ -1,0 +1,21 @@
+{
+  "id": "17-scheduling-and-boot/ex02",
+  "num": 2,
+  "title": "Generate a crontab from plain-English specs",
+  "difficulty": "Medium",
+  "minutes": 12,
+  "prompt": "Your team keeps a short plain-English list of the jobs it wants scheduled. Write a script that reads a spec file (path in `$1`) and translates every line into a user-crontab line.\n\nThe spec file has one job per line, using exactly these four forms:\n\n```text\ndaily HH:MM COMMAND              ->  M H * * * COMMAND\nweekly DAY HH:MM COMMAND         ->  M H * * D COMMAND\nmonthly HH:MM COMMAND            ->  M H 1 * * COMMAND\nevery N minutes COMMAND          ->  */N * * * * COMMAND\n```\n\n- `HH:MM` is 24-hour time; split out the hour and minute and print them as plain numbers **without leading zeros** (`02:15` becomes minute `15`, hour `2`; `00:00` becomes `0 0`).\n- `DAY` is a three-letter lowercase weekday: `sun mon tue wed thu fri sat`. Convert it to a cron weekday number using **Sunday = 0, Monday = 1, …, Saturday = 6**.\n- `COMMAND` is everything after the time (it may contain spaces and options) and is copied unchanged.\n\nFor example, this spec:\n\n```text\ndaily 02:15 /usr/local/bin/backup.sh\nweekly mon 09:30 /usr/local/bin/weekly-report.sh\nevery 10 minutes /usr/local/bin/health-check.sh\nmonthly 00:00 /usr/local/bin/monthly-invoice.sh\n```\n\nmust produce exactly these four lines:\n\n```text\n15 2 * * * /usr/local/bin/backup.sh\n30 9 * * 1 /usr/local/bin/weekly-report.sh\n*/10 * * * * /usr/local/bin/health-check.sh\n0 0 1 * * /usr/local/bin/monthly-invoice.sh\n```",
+  "requirements": [
+    "Read the spec file path from `$1` and print one crontab line per spec line, in input order.",
+    "Translate `daily`, `weekly DAY`, `monthly` and `every N minutes` into the five-field cron schedule shown above.",
+    "Print hour and minute without leading zeros and map `sun`–`sat` to weekday numbers 0–6.",
+    "Copy the command (with all its arguments) unchanged after the five schedule fields."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Read the file with `while read -r kind rest; do … done < \"$1\"`. `kind` is the first word (`daily`, `weekly`, `monthly`, `every`); `rest` is everything after it.",
+    "Split `HH:MM` with `IFS=: read -r h m <<< \"$time\"`, then use arithmetic `$((10#$m))` and `$((10#$h))` so `08` and `09` are read as decimal, not octal.",
+    "In the `weekly` branch, take the day with `day=\"${rest%% *}\"; rest=\"${rest#* }\"`, then map it with a `case` (`sun) d=0;; mon) d=1;; …`). For `every`, strip `N` and then the word `minutes` the same way before printing `*/$n * * * * $cmd`."
+  ],
+  "solution_explanation": "The reference solution reads the spec file line by line, splits the leading keyword from the rest with parameter expansion, and uses a `case` for the four forms. The time is split on `:` and converted with base-10 arithmetic so leading zeros disappear. The checker runs the script on the four-line example from the prompt and on a second spec with a Sunday job and a 15-minute interval, comparing the complete output."
+}

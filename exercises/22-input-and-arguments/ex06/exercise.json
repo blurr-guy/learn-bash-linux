@@ -1,0 +1,20 @@
+{
+  "id": "22-input-and-arguments/ex06",
+  "num": 6,
+  "title": "Mixed short and long option parser",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `parse-opts.sh` that parses options for a hypothetical tool and prints the resulting configuration. Options: `-v` and `--verbose` increment a verbose counter; `-q` and `--quiet` set quiet to 1; `-o FILE`, `-oFILE`, `--output FILE` and `--output=FILE` set the output file (default `out.txt`); `-I DIR`, `-IDIR`, `--include DIR` and `--include=DIR` append DIR to the include list; `-h` and `--help` print `usage: parse-opts.sh [-v]... [-q] [-o FILE] [-I DIR] [--] [ARG...]` on stdout and exit 0; `--` ends option parsing. Short flags may be clustered (`-vq`); a short option that takes a value uses the rest of the cluster if present, otherwise the next argument (so `-vqoFILE` and `-vo FILE` work). Option parsing stops at the first argument that is not an option; remaining arguments are operands, printed even if they start with `-`. On success print `verbose=<count>`, `quiet=<0|1>`, `output=<file>`, then `include=<dir>` for each include in order, then `arg=<value>` for each operand. Unknown long option prints `parse-opts.sh: unknown option: <token>` on stderr and exits 2; unknown short option prints `parse-opts.sh: unknown option: -<char>`; a missing value prints `parse-opts.sh: option <name> needs a value` (where name is `-o`, `-I`, `--output` or `--include`) and exits 2. All errors write nothing to stdout.",
+  "requirements": [
+    "Default run with no arguments prints verbose=0, quiet=0, output=out.txt and nothing else.",
+    "Repeated -v counts up; -o/--output last wins; every -I/--include appends in encounter order; -h/--help prints usage on stdout and exits 0.",
+    "Short clusters and attached values work; `--` and the first non-option argument stop parsing; all error messages and exit statuses match exactly."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Keep state variables initialized (`verbose=0 quiet=0 output=out.txt includes=()`) and loop with `while [ \"$#\" -gt 0 ]; do case $1 in ... esac; done`.",
+    "For long forms use patterns `--output=*`, `--output`, `--include=*`, `--include`, `--verbose`, `--quiet`, `--help`, `--`, `--*`.",
+    "For `-?*` inspect characters one by one from `rest=${tok#-}`; for `o`/`I` take the remaining characters as value if non-empty, else require `$2` and `shift` before the outer `shift`; unknown character reports `-$c`."
+  ],
+  "solution_explanation": "Long options have distinct names and optional `=value` forms, so a case statement handles them directly. Short clusters need a character loop that can hand the remainder of the token to an option expecting a value, or consume the next argument. Breaking on the first operand preserves remaining arguments untouched, and validating missing values before doing work gives clean errors."
+}

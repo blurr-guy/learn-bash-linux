@@ -1,0 +1,20 @@
+{
+  "id": "21-parameter-expansion/ex02",
+  "num": 2,
+  "title": "Slug generator",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `slug.sh TEXT` that prints two lines: `slug=<slug>` and `length=<N>`. Build the slug by: converting ASCII letters to lowercase; turning every character in the set space, tab, newline, underscore into `-`; squeezing consecutive `-` into one; and removing leading and trailing `-`. Other characters stay unchanged. TEXT may be empty (the result is an empty slug with length 0). Wrong argument count prints `usage: slug.sh TEXT` on stderr and exits 2.",
+  "requirements": [
+    "Letters are lowercased and whitespace/underscore runs become a single hyphen.",
+    "Leading and trailing hyphens disappear; other punctuation is preserved.",
+    "Empty TEXT yields `slug=` and `length=0`; wrong argument count exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1`; assign `s=$1`.",
+    "Lowercase with `${s,,}`, then use `printf '%s' \"$s\" | tr -s '[:space:]_' '-'` to map and squeeze.",
+    "Collapse any remaining `--` with a loop `while [[ $s == *--* ]]; do s=${s//--/-}; done`, strip with `${s#-}` and `${s%-}`, and print `${#s}`."
+  ],
+  "solution_explanation": "Case conversion is a parameter expansion; `tr -s` maps and squeezes whitespace and underscores into single hyphens; parameter replacement and prefix/suffix removal finish the cleanup before the length is read from `${#s}`."
+}

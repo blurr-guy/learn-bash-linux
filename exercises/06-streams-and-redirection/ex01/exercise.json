@@ -1,0 +1,20 @@
+{
+  "id": "06-streams-and-redirection/ex01",
+  "num": 1,
+  "title": "Three streams report",
+  "difficulty": "Easy",
+  "minutes": 5,
+  "prompt": "Write a script that demonstrates the three standard streams. It takes no arguments and exits 0, writing exactly:\n\n- to stdout: `stdout line one` then `stdout line two` on separate lines\n- to stderr: `stderr line one` on a line of its own",
+  "requirements": [
+    "stdout contains exactly the two lines `stdout line one` and `stdout line two`.",
+    "stderr contains the line `stderr line one`.",
+    "The script exits with status 0."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Use `printf '%s\\n'` or `echo` for the normal lines.",
+    "Send the error line with a redirection: `echo \"stderr line one\" >&2`.",
+    "Nothing else should be printed to stdout."
+  ],
+  "solution_explanation": "stdout (fd 1) and stderr (fd 2) are separate channels. `>&2` duplicates fd 1's output onto fd 2 for that command, so only the warning reaches stderr."
+}

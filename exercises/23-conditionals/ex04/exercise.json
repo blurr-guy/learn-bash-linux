@@ -1,0 +1,20 @@
+{
+  "id": "23-conditionals/ex04",
+  "num": 4,
+  "title": "Filename extension dispatch",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `dispatch.sh FILENAME` that takes the basename (drop everything through the last `/`), lowercases it, then prints `<text> <kind>` where text is the lowercased basename and kind is chosen by its extension: `sh`/`bash` -> shell, `py` -> python, `c`/`h` -> c, `md`/`txt` -> docs, `jpg`/`jpeg`/`png` -> image, anything else or no extension -> unknown. A dot at the very start of the basename with no later dot (like `.bashrc`) means no extension. Wrong argument count or an empty argument prints `usage: dispatch.sh FILENAME` on stderr and exits 2.",
+  "requirements": [
+    "Output uses the lowercased basename only, not the directory part.",
+    "Multiple dots use the last extension; uppercase extensions work.",
+    "A leading-dot name without another dot is unknown; wrong or empty input exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and `[[ -n $1 ]]`; `base=${1##*/}` then `base=${base,,}`.",
+    "Detect an extension with `[[ $base == ?*.* ]]`; then `ext=${base##*.}`.",
+    "Use `case $ext in sh|bash) ... ;; esac` and print `$base $kind`."
+  ],
+  "solution_explanation": "Parameter expansion extracts and lowercases the basename before a case statement maps the extension. Requiring an earlier character via `?*.*` treats `.bashrc` as extensionless while `.env.local` still has extension local."
+}

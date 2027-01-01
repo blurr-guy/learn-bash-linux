@@ -1,0 +1,20 @@
+{
+  "id": "29-debugging/ex03",
+  "num": 3,
+  "title": "Selective xtrace to a file",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `trace-sum.sh N` that validates N as a decimal integer from 1 to 20 (leading zeros allowed) and computes the sum 1+2+...+N. Trace only this region with xtrace enabled: set `n=<N>`, set `sum=0`, run a C-style loop `for ((i = 1; i <= n; i++)); do sum=$((sum + i)); done`, then run `set +x`. Before `set -x`, set `PS4='trace> '` and direct xtrace to a temporary file opened on descriptor 9 using `BASH_XTRACEFD=9`. After the traced region, unset `BASH_XTRACEFD`, close descriptor 9, copy the temporary file to stderr, and print on stdout `sum=<total>` followed by `trace=<number of lines in the trace file>`. Remove the temporary file with an EXIT trap. On success exit 0. Invalid or missing N prints `usage: trace-sum.sh N` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "stdout is exactly `sum=<total>` then `trace=<line count>`; the trace lines appear only on stderr with the `trace> ` prefix.",
+    "The trace file has 5 + 3*N lines for the prescribed traced region: N=1 gives 8, N=3 gives 14.",
+    "The trace includes the final `trace> set +x` line, and bad or missing N exits 2 with usage."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments and range, then create `tmp=$(mktemp)` and `trap 'rm -f -- \"$tmp\"' EXIT`.",
+    "Open fd 9, set `BASH_XTRACEFD=9`, `PS4='trace> '`, set `n` and `sum=0`, then `set -x` before the loop and `set +x` after it.",
+    "After `set +x`, `unset BASH_XTRACEFD`, `exec 9>&-`, copy the file to stderr, count lines with `wc -l`, and print the two stdout lines."
+  ],
+  "solution_explanation": "Following the prescribed traced lines exactly makes the trace line count deterministic (the loop condition is traced once more than it succeeds). Redirecting xtrace to descriptor 9 keeps the trace off stderr until the script deliberately copies it there after tracing ends, so the script's own stdout remains clean."
+}

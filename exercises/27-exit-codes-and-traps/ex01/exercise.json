@@ -1,0 +1,20 @@
+{
+  "id": "27-exit-codes-and-traps/ex01",
+  "num": 1,
+  "title": "Exit with validation",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `exit-with.sh N [MESSAGE]` that validates N as a decimal integer from 0 to 255 (leading zeros allowed). If MESSAGE is given (at most one extra argument since one message can include spaces as a single argument), print it on stdout; otherwise print `bye`. Then exit with status N. Wrong argument count (no N or more than two arguments) or invalid/out-of-range N prints `usage: exit-with.sh N [MESSAGE]` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "The script exits with status N and prints MESSAGE or bye before exiting.",
+    "N=0 exits successfully; N=000 is 0; N=255 works.",
+    "Non-numeric N, N>255 or too many arguments exit 2 with usage and no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1 || $# -eq 2`, digits regex, and range after `10#$1`.",
+    "Set `message=${2:-bye}` after validation.",
+    "Print the message then `exit \"$n\"`."
+  ],
+  "solution_explanation": "Validation before printing ensures misuse emits only the stderr usage. The final `exit` propagates the requested status, including 0, rather than defaulting to the status of printf."
+}

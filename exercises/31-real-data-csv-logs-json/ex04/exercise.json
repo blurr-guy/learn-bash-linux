@@ -1,0 +1,20 @@
+{
+  "id": "31-real-data-csv-logs-json/ex04",
+  "num": 4,
+  "title": "JSON service report",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `json-report.sh FILE` that reads a JSON array of service objects, each with `name` (string), `port` (number), `healthy` (boolean) and `latency_ms` (number). Use `jq` to parse and extract the data. On stdout print one line per service sorted by `name` in C byte order: `service=<name> port=<port> state=<up|down> latency=<latency_ms>` where state is `up` when `healthy` is true and `down` otherwise. After the service lines print `up=<count> down=<count>` and `avg_latency=<average of latency_ms with two decimals>`. For an empty array print only `up=0 down=0` and `avg_latency=0.00`. Success exits 0. If FILE is missing, not a regular file or unreadable print `json-report.sh: cannot read: <FILE>` on stderr and exit 1 with no stdout. If FILE is not valid JSON or its top-level value is not an array print `json-report.sh: invalid data: <FILE>` on stderr and exit 1 with no stdout. Wrong argument count prints `usage: json-report.sh FILE` on stderr and exits 2.",
+  "requirements": [
+    "Services are sorted by name; each line reports the port, up/down state and latency exactly.",
+    "Counts and average cover all services (two decimals; 0.00 for an empty array).",
+    "Invalid JSON, non-array JSON, missing files and wrong usage produce the exact messages and exit statuses with empty stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments and readability; test structure with `if ! jq -e 'type == \"array\"' \"$file\" >/dev/null 2>&1; then ... exit 1; fi`.",
+    "Extract TSV rows with `jq -r '.[] | [.name, (.port | tostring), (if .healthy then \"up\" else \"down\" end), (.latency_ms | tostring)] | @tsv' \"$file\" | LC_ALL=C sort -t $'\\t' -k1,1`.",
+    "Pipe the TSV into `awk -F'\\t' 'NF >= 4 { printf \"service=%s port=%s state=%s latency=%s\\n\", $1, $2, $3, $4; ... } END { printf \"up=%d down=%d\\n\", up, down; ... avg ... }'`, handling zero rows in END."
+  ],
+  "solution_explanation": "`jq -e 'type == \"array\"'` both validates the JSON syntax and checks the schema before any output is produced. Emitting tab-separated fields lets `LC_ALL=C sort` order by name deterministically, and awk formats the summary and computes the average with printf rounding while safely handling the empty-array case."
+}

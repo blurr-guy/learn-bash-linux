@@ -1,0 +1,20 @@
+{
+  "id": "09-regular-expressions/ex01",
+  "num": 1,
+  "title": "Integer classifier",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `integer.sh VALUE` that prints `integer` if VALUE is a non-empty sequence of ASCII digits (0-9), and `not-integer` otherwise.",
+  "requirements": [
+    "Prints exactly `integer` or `not-integer` on one line.",
+    "VALUE is tested as a whole string, so `12a` and `1 2` are not integers.",
+    "Negative numbers and decimal points are `not-integer`; wrong argument count exits 2 with `usage: integer.sh VALUE`."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Check `$# -eq 1`; then use `[[ $1 =~ ^[0-9]+$ ]]`.",
+    "In `[[ ]]`, quote the regex in a variable or leave it unquoted on the right of `=~`.",
+    "Print with `printf '%s\\n'` and exit 0."
+  ],
+  "solution_explanation": "Bash's `=~` performs ERE matching. Anchoring with `^` and `$` ensures the entire argument is digits."
+}

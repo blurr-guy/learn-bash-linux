@@ -1,0 +1,20 @@
+{
+  "id": "28-advanced-io/ex03",
+  "num": 3,
+  "title": "Copy a file through descriptors",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `fd-copy.sh SRC DST` that copies SRC to DST byte-for-byte using file descriptors opened by the shell plus `cat`: open SRC on fd 3 and DST on fd 4, run `cat <&3 >&4`, close both, then print `copied=<number of bytes in DST>` (using `wc -c`). Validate arguments and that SRC is a readable file and DST is not a directory; if SRC cannot be read print `fd-copy.sh: cannot read: <SRC>` on stderr and exit 1; if DST cannot be written (e.g. its directory is missing or is a directory itself) print `fd-copy.sh: cannot write: <DST>` on stderr and exit 1. Wrong argument count prints `usage: fd-copy.sh SRC DST` on stderr and exit 2. No stdout on errors.",
+  "requirements": [
+    "The destination has exactly the same content as the source, including spaces, tabs and missing final newlines.",
+    "The printed byte count matches the size of the destination; copying to a new file in an existing directory succeeds.",
+    "Missing source or invalid destination exits 1 with the specific message, usage errors exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 2`; check `[ -f \"$1\" ] && [ -r \"$1\" ]`; check `! [ -d \"$2\" ]` and that its directory exists and is writable (`dirname -- \"$2\"`).",
+    "Open `exec 3< \"$1\"` and `exec 4> \"$2\"`, then `cat <&3 >&4`, then close both descriptors.",
+    "Compute `bytes=$(wc -c < \"$2\" | tr -d ' ')` and print `copied=$bytes`."
+  ],
+  "solution_explanation": "Opening both files on dedicated descriptors and running cat preserves bytes exactly. Validation before opening avoids partial or misleading files; closing fd 3 and 4 releases them, and wc -c yields the destination size."
+}

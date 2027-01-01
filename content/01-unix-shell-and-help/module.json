@@ -1,0 +1,44 @@
+{
+  "id": "01-unix-shell-and-help",
+  "num": 1,
+  "part": "A",
+  "title": "Unix, the Shell, and Getting Help",
+  "tagline": "What UNIX is, where your commands actually run, how to read a command line — and how to find the answer to any question yourself.",
+  "level": "Beginner",
+  "minutes": 45,
+  "objectives": [
+    "Explain what UNIX is, how it relates to Linux, and how the kernel, shell and terminal fit together.",
+    "Decode a shell prompt and split any command into its name, options and arguments.",
+    "Find out who and where you are with whoami, id, pwd, tty, hostname, uname and echo.",
+    "Use man, --help, type, which and whatis to learn a command without leaving the terminal.",
+    "Run the day-one commands comfortably, including formatted date output, cal, cat and wc.",
+    "Recognise the classic first-week mistakes — case sensitivity, missing quotes, confusing exit with shutdown."
+  ],
+  "prerequisites": [],
+  "sections": [
+    {
+      "file": "01-why-unix-and-the-shell.md",
+      "title": "Why UNIX? A 55-Year-Old Idea That Still Runs the World"
+    },
+    {
+      "file": "02-anatomy-of-a-command.md",
+      "title": "The Anatomy of a Command"
+    },
+    {
+      "file": "03-accounts-login-prompt.md",
+      "title": "Accounts, Login, and Reading the Prompt"
+    },
+    {
+      "file": "04-help-without-google.md",
+      "title": "Finding Help Without Google"
+    },
+    {
+      "file": "05-first-commands.md",
+      "title": "Your First Commands, One at a Time"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

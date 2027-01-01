@@ -1,0 +1,21 @@
+{
+  "id": "03-files-inodes-and-links/ex06",
+  "num": 6,
+  "title": "Link and inode audit",
+  "difficulty": "Challenge",
+  "minutes": 15,
+  "prompt": "Write an audit script that takes one directory argument and reports broken symbolic links and hard-linked files inside it, using two sorted sections:\n\n```text\nBROKEN SYMLINKS\n<path>\n...\nHARD LINKS (nlink>=2)\n<path> nlink=<count>\n...\n```\n\nRules:\n\n- Consider every entry under the directory recursively. Paths are printed exactly as `find DIR` prints them (starting with the argument as given, with any trailing slash removed).\n- **Broken symlinks:** entries of type symbolic link (`-type l`) whose target does not exist (`! -e`). Print the heading `BROKEN SYMLINKS` always, then the sorted paths (one per line); if there are none, print `(none)` instead.\n- **Hard-linked files:** regular files (`-type f`) with a link count of 2 or more. Print the heading `HARD LINKS (nlink>=2)` always, then lines `<path> nlink=<count>` sorted by path; if there are none print `(none)`. Do not follow symbolic links, and never report directories (their link count includes `.` and `..`).\n- A symlink to an existing file is neither broken nor a hard link.\n- Separate the two sections with exactly one blank line. Sort with `LC_ALL=C sort`.\n- Usage: `audit.sh DIR`. With no argument or a non-directory, print `usage: audit.sh DIR` on stderr and exit 2.",
+  "requirements": [
+    "Print both headings always, and print `(none)` when a section is empty.",
+    "Broken symlinks: entries of type `l` under DIR whose target does not exist.",
+    "Hard-linked files: regular files with link count 2 or more, shown as `<path> nlink=<count>`.",
+    "One blank line between sections; sort with `LC_ALL=C`; bad usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Broken links: `find \"$dir\" -type l -print0`, then loop with `while IFS= read -r -d '' link` and test `[ ! -e \"$link\" ]`.",
+    "Hard links: `find \"$dir\" -type f -links +1 -print0`, then print each with `stat -c '%h'` for the link count.",
+    "Collect each section into a temp file or array, sort at the end with `LC_ALL=C`, and test `[ -s file ]` to decide between printing the list and `(none)`. Remember `find \"$dir\"` (with any trailing slash removed) keeps the paths in the form the checker expects."
+  ],
+  "solution_explanation": "The `-type l` scan tests each link with `[ -e ]` without emitting errors, so dangling links are found cleanly. The `-links +1` predicate restricts to regular files, so directories are never listed. Sorting with `LC_ALL=C` makes the report stable across locales."
+}

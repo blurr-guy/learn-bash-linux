@@ -1,0 +1,106 @@
+{
+  "module": "31-real-data-csv-logs-json",
+  "title": "Real Data: CSV, Logs and JSON — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "jq raw",
+      "prompt": "Which `jq` option prints string values without JSON quotes or escaping?",
+      "options": [
+        "`-r`",
+        "`-e`",
+        "`-s`",
+        "`-c`"
+      ],
+      "answer": 0,
+      "explanation": "`-r` means raw output for strings."
+    },
+    {
+      "id": "q02",
+      "type": "output",
+      "topic": "trailing field",
+      "prompt": "What does `printf 'a,b,\\n' | { IFS=, read -r -a f; echo ${#f[@]}; }` print?",
+      "accept": [
+        "2",
+        "2\\n"
+      ],
+      "explanation": "`read -a` discards the empty field after the final comma unless a sentinel comma is appended."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "jq -e",
+      "prompt": "`jq -e` exits with status 0 when the filter's last output is neither `false` nor `null`.",
+      "answer": true,
+      "explanation": "`-e` sets the exit status from the last output; false/null give status 1."
+    },
+    {
+      "id": "q04",
+      "type": "fill",
+      "topic": "slurp",
+      "prompt": "Which jq option slurps a stream of JSON values into a single array?",
+      "accept": [
+        "-s",
+        "--slurp"
+      ],
+      "explanation": "`-s` / `--slurp` collects all inputs into one array."
+    },
+    {
+      "id": "q05",
+      "type": "mcq",
+      "topic": "sorting",
+      "prompt": "For CSV rows `name,score`, which command sorts by score descending numerically then name ascending in byte order?",
+      "options": [
+        "`sort -t, -k2,2nr -k1,1`",
+        "`LC_ALL=C sort -t, -k2,2nr -k1,1`",
+        "`LC_ALL=C sort -t, -k2,2r -k1,1`",
+        "`sort -k2 -n`"
+      ],
+      "answer": 1,
+      "explanation": "Prefix `LC_ALL=C`, set the delimiter with `-t,`, sort numerically descending on key 2 then ascending key 1."
+    },
+    {
+      "id": "q06",
+      "type": "multi",
+      "topic": "correct statements",
+      "prompt": "Which statements are correct? Select all that apply.",
+      "options": [
+        "A trailing `\\r` from CRLF files remains in the last CSV field unless stripped",
+        "`awk -F,` splits commas even inside quoted fields",
+        "Running sort under `LC_ALL=C` makes output independent of the user's locale",
+        "`jq` prints strings without quotes by default"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "CRLF contaminates fields, awk's `-F,` is naive about quotes, and C locale fixes sort order; jq quotes strings unless `-r` is used."
+    },
+    {
+      "id": "q07",
+      "type": "order",
+      "topic": "report pipeline",
+      "prompt": "Put the stages of a CSV leaderboard report in order.",
+      "items": [
+        "Validate the input file and strip CR from numeric fields",
+        "Filter rows and accumulate scores with awk",
+        "Sort rows with LC_ALL=C and numeric keys",
+        "Format the final columns with printf"
+      ],
+      "explanation": "Clean, filter/aggregate, deterministic sort, then present; validation first avoids partial reports."
+    },
+    {
+      "id": "q08",
+      "type": "output",
+      "topic": "jq boolean",
+      "prompt": "What does `jq -r '.ok' <<< '{\"ok\":true}'` print?",
+      "accept": [
+        "true",
+        "true\\n"
+      ],
+      "explanation": "`-r` prints booleans as the raw text `true`."
+    }
+  ]
+}

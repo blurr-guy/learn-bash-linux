@@ -1,0 +1,47 @@
+{
+  "id": "09-regular-expressions",
+  "num": 9,
+  "part": "A",
+  "title": "Regular Expressions",
+  "tagline": "Describe text by its shape: BRE and ERE syntax, anchors, classes, quantifiers, grouping and grep's regex options.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "prerequisites": [
+    "04-globbing-and-quoting",
+    "08-finding-and-searching"
+  ],
+  "objectives": [
+    "Tell Basic and Extended Regular Expressions apart and escape metacharacters correctly.",
+    "Anchor matches and use wildcards, bracket classes and POSIX character classes.",
+    "Apply quantifiers, groups and alternation to build and read ERE patterns.",
+    "Use grep's regex-related options to select, count and extract matches.",
+    "Compose practical validation and extraction patterns without over-matching.",
+    "Avoid the common quoting, escaping and anchoring mistakes in regex commands."
+  ],
+  "sections": [
+    {
+      "file": "01-bre-vs-ere.md",
+      "title": "BRE and ERE: Two Regex Dialects"
+    },
+    {
+      "file": "02-anchors-classes.md",
+      "title": "Anchors, Wildcards, and Character Classes"
+    },
+    {
+      "file": "03-quantifiers-groups.md",
+      "title": "Quantifiers, Grouping, and Alternation"
+    },
+    {
+      "file": "04-grep-regex-options.md",
+      "title": "grep ERE Options That Change the Match"
+    },
+    {
+      "file": "05-practical-patterns.md",
+      "title": "Practical Patterns and Readable Regexes"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

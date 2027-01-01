@@ -1,0 +1,20 @@
+{
+  "id": "24-loops/ex03",
+  "num": 3,
+  "title": "Multiplication table",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `table.sh N` that prints the N times table from 1 to N inclusive, one line per factor in the form `i x N = P` (for example `3 x 5 = 15`). N must be a decimal integer 1–12 (leading zeros allowed); otherwise print `usage: table.sh N` on stderr and exit 2 with no stdout.",
+  "requirements": [
+    "Lines run from i=1 through i=N in order with spaces around x and =.",
+    "Products are exact; N=1 prints a single line.",
+    "Bad, out-of-range or missing N exits 2 with usage on stderr."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate argument count, digits, and range after `10#$1`.",
+    "Use a C-style loop from 1 to N.",
+    "Print with `printf '%d x %d = %d\\n' \"$i\" \"$n\" $((i * n))`."
+  ],
+  "solution_explanation": "Converting with base 10 and using the normalized number in the loop and the format string keeps output exact and handles leading zeros cleanly."
+}

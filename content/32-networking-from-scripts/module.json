@@ -1,0 +1,46 @@
+{
+  "id": "32-networking-from-scripts",
+  "num": 32,
+  "part": "B",
+  "title": "Networking from Scripts",
+  "tagline": "Call APIs safely with curl, timeouts and bounded retries; validate hosts, ports and URLs; parse JSON with jq.",
+  "level": "Advanced",
+  "minutes": 55,
+  "prerequisites": [
+    "18-networking-tools",
+    "31-real-data-csv-logs-json"
+  ],
+  "objectives": [
+    "Use curl with quiet, fail-safe flags, timeouts and output files.",
+    "Detect curl and payload failures in pipelines and validate JSON with jq.",
+    "Implement bounded retry loops with validation and atomic replacement.",
+    "Validate schemes, hosts and ports before building URLs or sending requests.",
+    "Fetch APIs and transform or construct JSON safely with jq."
+  ],
+  "sections": [
+    {
+      "file": "01-curl-basics.md",
+      "title": "Fetching Data with curl"
+    },
+    {
+      "file": "02-errors-and-pipes.md",
+      "title": "Status, Errors and Safe Pipelines"
+    },
+    {
+      "file": "03-retries-and-timeouts.md",
+      "title": "Retries, Timeouts and Bounded Loops"
+    },
+    {
+      "file": "04-hosts-ports-and-urls.md",
+      "title": "Validating Hosts, Ports and URLs"
+    },
+    {
+      "file": "05-apis-and-jq.md",
+      "title": "APIs and JSON with jq"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

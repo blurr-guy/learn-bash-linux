@@ -1,0 +1,21 @@
+{
+  "id": "14-archives-and-transfer/ex03",
+  "num": 3,
+  "title": "Compress the log directory with gzip",
+  "difficulty": "Medium",
+  "minutes": 8,
+  "prompt": "The fixture directory `fakefs/logs` contains four plain-text `.log` files. Compress every `*.log` file **in place** with `gzip`, so each original `NAME.log` is replaced by `NAME.log.gz` and no `.log` files remain.\n\nThen print one line per compressed file in sorted filename order, giving its name and the number of lines in its decompressed content (count lines by decompressing, for example with `zcat`):\n\n```text\napp1.log.gz 2\napp2.log.gz 2\nerror.log.gz 3\nrun.log.gz 3\n```",
+  "requirements": [
+    "Compress all four `.log` files in `fakefs/logs` with gzip so only the `.log.gz` files remain.",
+    "Print one line per `.log.gz` file in sorted order in the form `<filename> <line-count>`.",
+    "Read the line counts from the compressed files (for example `zcat`), not from hard-coded numbers.",
+    "Exit with status 0 and write nothing to standard error."
+  ],
+  "fixtures": ["fakefs/logs"],
+  "hints": [
+    "`gzip fakefs/logs/*.log` compresses each matching file in place and removes the original. Use `ls fakefs/logs` to see the new names.",
+    "To count lines inside a gzip file without restoring it, `zcat file.gz | wc -l` prints the number. Trim spaces with `tr -d ' '` or command substitution when formatting.",
+    "Loop over the compressed files with `for f in fakefs/logs/*.log.gz; do ...; done`, print `$(basename \"$f\")` and the line count from `zcat \"$f\" | wc -l`. Shell globs expand in sorted order."
+  ],
+  "solution_explanation": "`gzip fakefs/logs/*.log` replaces each log with its `.gz` version. A `for` loop over the glob `fakefs/logs/*.log.gz` visits files in sorted order; `zcat` decompresses each to standard output and `wc -l` counts lines. The checker verifies the exact output, confirms the original `.log` files are gone, tests every `.gz` with `gzip -t`, and compares the SHA-256 of each decompressed stream with the known digest of the original fixture file."
+}

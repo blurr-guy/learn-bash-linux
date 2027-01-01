@@ -1,0 +1,20 @@
+{
+  "id": "18-networking-tools/ex06",
+  "num": 6,
+  "title": "Exposed services report",
+  "difficulty": "Challenge",
+  "minutes": 16,
+  "prompt": "Write a script `exposed-services.sh SSFILE SERVICES` that reports the distinct TCP ports listening in an `ss`-style table and maps each to a service name.\n\n- `SSFILE`: first line is a header; data rows have Netid and State as fields 1 and 2, local `address:port` as field 3. Consider only rows where Netid is `tcp` and State is `LISTEN`.\n- `SERVICES`: services-file format `name port/proto [aliases]`; blank lines and `#` comments are ignored. A listener port matches an entry whose `port/proto` equals `<port>/tcp`. If several entries match, the first one wins.\n- Count each distinct port only once (IPv4 and IPv6 listeners on the same port are one listener).\n- Output one line per listening port in ascending numeric port order: `<port> <service>` where `<service>` is `unknown` if no services entry matches.\n- Final line: `listeners=<number of distinct ports> unknown=<number of unknown ports>`.\n- Exit 0. Wrong argument count prints `usage: exposed-services.sh SSFILE SERVICES` on stderr and exits 2. A missing file prints `exposed-services.sh: not a file: <path>` on stderr and exits 1.",
+  "requirements": [
+    "Distinct TCP LISTEN ports appear once each, sorted numerically ascending, with the first matching service name or `unknown`.",
+    "The summary counts distinct ports and how many were unknown.",
+    "Non-TCP rows, non-LISTEN rows and duplicate ports do not affect the counts; bad usage exits 2 and missing files exit 1."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Load SERVICES into an associative array keyed by the whole `port/proto` field (for example `443/tcp`); assign only if the key is absent so the first entry wins.",
+    "Scan SSFILE skipping the header; keep a `seen` associative array and an array of ports for every distinct TCP LISTEN port.",
+    "Sort the port list with `sort -n` (only if non-empty) and look up `svc[$port/tcp]` with `:-unknown`, counting the missings for the summary."
+  ],
+  "solution_explanation": "Two associative arrays make the join simple: `svc` keeps the first service name for each `port/tcp` key, and `seen` de-duplicates ports across interface addresses. Sorting the collected ports numerically produces a stable report, and `${svc[$key]:-unknown}` safely supplies a fallback without triggering unset-variable errors."
+}

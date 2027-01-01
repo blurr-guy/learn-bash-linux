@@ -1,0 +1,20 @@
+{
+  "id": "29-debugging/ex01",
+  "num": 1,
+  "title": "Syntax checker",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `syntax-check.sh FILE...` that validates at least one argument and checks each existing readable regular file in order with `bash -n`, suppressing `bash -n` diagnostics. For each FILE print `ok <FILE>` if `bash -n` exits 0, otherwise `fail <FILE>`. After all files print `failed=<number of failing files>` and exit 0 if none failed or 1 otherwise. If any argument is missing, not a regular file or unreadable, print `syntax-check.sh: cannot read: <FILE>` on stderr for the first such argument and exit 1 with no stdout. With no arguments print `usage: syntax-check.sh FILE...` on stderr and exit 2.",
+  "requirements": [
+    "Valid files print `ok <FILE>`; syntax errors print `fail <FILE>`; the summary line follows all file lines.",
+    "All files are checked even after one fails, and the script exits 1 when any failed.",
+    "Missing/unreadable files abort before any stdout with the exact message; no arguments prints usage and exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 0` first with usage exit 2.",
+    "Pre-validate every argument with `[ -f \"$f\" ] && [ -r \"$f\" ]` before printing anything.",
+    "Loop again running `if bash -n \"$f\" 2>/dev/null; then ... else ... fi`, count failures, then end with `[ \"$fail\" -eq 0 ]`."
+  ],
+  "solution_explanation": "Pre-validation guarantees no partial output when a later argument is missing. The second loop maps `bash -n`'s exit status to `ok`/`fail`, and the final test both prints the count and supplies the script's exit status."
+}

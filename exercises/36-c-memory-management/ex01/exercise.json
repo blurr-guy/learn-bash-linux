@@ -1,0 +1,20 @@
+{
+  "id": "36-c-memory-management/ex01",
+  "num": 1,
+  "title": "Squares from the heap",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `alloc-squares.sh N` that validates N as a decimal integer from 1 to 1000 (leading zeros allowed) and compiles a C program that allocates an array of N `int` values with `malloc` using `sizeof *ptr`, checks for allocation failure, fills element `i` (0-based) with `(i + 1) * (i + 1)`, computes the sum and last value, prints `count=<N> sum=<sum> last=<last>` using the canonical decimal N, frees the array and exits 0. Wrong argument count, non-decimal input or out-of-range N prints `usage: alloc-squares.sh N` on stderr and exits 2 with no stdout. Use a temporary directory cleaned on exit and compile with `gcc -std=c11 -Wall -Wextra -Werror`.",
+  "requirements": [
+    "N=4 prints `count=4 sum=30 last=16`; N=1 prints `count=1 sum=1 last=1`.",
+    "Leading zeros such as 010 are accepted and printed canonically as `count=10 sum=385 last=100`.",
+    "N=0, N=1001, non-numeric input and missing arguments print the usage message on stderr, exit 2 and produce no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and match `^0*([0-9]{1,4})$`; convert with `n=$((10#${BASH_REMATCH[1]}))` and reject values below 1 or above 1000.",
+    "Create `tmp=$(mktemp -d)` with an EXIT trap. Write a C program taking N via `argv` or an unquoted here-document constant; use `int *values = malloc(n * sizeof *values); if (!values) return 1;` and free before returning.",
+    "Loop with a `long long sum` so the result does not overflow, print `count=%d sum=%lld last=%lld\\n` with `(long long)(n * n)`, then run the compiled binary."
+  ],
+  "solution_explanation": "Allocating `n * sizeof *values` keeps the size tied to the element type. A `long long` accumulator avoids overflow for N up to 1000, and freeing the block before returning demonstrates the allocation/free pairing even in a tiny program. Validating and canonicalizing N in Bash keeps the compiled program simple."
+}

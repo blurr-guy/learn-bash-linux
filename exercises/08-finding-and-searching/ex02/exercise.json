@@ -1,0 +1,22 @@
+{
+  "id": "08-finding-and-searching/ex02",
+  "num": 2,
+  "title": "Size, depth and permissions",
+  "difficulty": "Medium",
+  "minutes": 8,
+  "prompt": "A teammate wants three short lists from `fakefs/` to plan a clean-up: which log files are suspiciously big, what sits at the top of the tree, and which files are executable. Write a script that prints the report below.\n\n```text\nBIG LOGS:\nfakefs/logs/app1.log\nfakefs/logs/app2.log\nfakefs/logs/error.log\nTOP LEVEL:\nfakefs/README.md\nEXECUTABLE:\nfakefs/scripts/backup.sh\nfakefs/scripts/deploy.sh\nfakefs/scripts/hello.sh\n```\n\n`BIG LOGS` means regular `.log` files **strictly larger than 60 bytes**, at any depth. `TOP LEVEL` means regular files directly inside `fakefs` (not in its subdirectories). `EXECUTABLE` means regular files anywhere under `fakefs` for which the owner execute bit is set.",
+  "requirements": [
+    "Print `BIG LOGS:` then each regular `*.log` file under `fakefs` with size greater than 60 bytes, sorted.",
+    "Print `TOP LEVEL:` then each regular file directly inside `fakefs` (depth 1 only), sorted.",
+    "Print `EXECUTABLE:` then each regular file under `fakefs` that is executable by its owner, sorted.",
+    "Use `-size +60c`, `-maxdepth 1` and `-perm -u+x` (or equivalent find tests) so only the intended files qualify.",
+    "Print no blank lines or extra text, write nothing to standard error, and exit 0."
+  ],
+  "fixtures": ["fakefs"],
+  "hints": [
+    "Each section is again an `echo` heading followed by a `find` command piped to `sort`. Combine `-type f` with the appropriate test: `-size +60c` for big files, `-maxdepth 1` for the top level, and `-perm -u+x` for owner-executable files.",
+    "For size, `find fakefs -type f -name '*.log' -size +60c | sort` selects files larger than 60 bytes. For depth, put `-maxdepth 1` before `-type f`. For permissions, `find fakefs -type f -perm -u+x | sort` checks that the owner execute bit is set without demanding an exact mode such as 755.",
+    "The complete script has six lines: the three `echo` headings, each immediately followed by its sorted `find` pipeline (`-type f -name '*.log' -size +60c`, `-maxdepth 1 -type f`, and `-type f -perm -u+x`). Note that `run.log` is only 27 bytes, so it must not appear."
+  ],
+  "solution_explanation": "The three `find` commands select by different attributes. `-size +60c` compares exact bytes and excludes the 27-byte `run.log`; `-maxdepth 1` keeps only `fakefs/README.md` at the top level; `-perm -u+x` requires the owner execute bit, which `lib.sh` lacks even though its name ends in `.sh`. The checker compares the entire stdout with the expected report and confirms the section headings and line count."
+}

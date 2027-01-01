@@ -1,0 +1,108 @@
+{
+  "module": "30-script-safety-and-style",
+  "title": "Script Safety and Style — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "strict mode",
+      "prompt": "Which header exits on unchecked failures, rejects unset variables and fails pipelines when any stage fails?",
+      "options": [
+        "`set -euo pipefail`",
+        "`set -x`",
+        "`set -o noclobber`",
+        "`set -f`"
+      ],
+      "answer": 0,
+      "explanation": "`-e` errexit, `-u` nounset and `-o pipefail` together form strict mode."
+    },
+    {
+      "id": "q02",
+      "type": "truefalse",
+      "topic": "errexit exceptions",
+      "prompt": "Under `set -e`, a failing command used as the condition of `if` does not abort the script.",
+      "answer": true,
+      "explanation": "Commands in if/while conditions are exempt from errexit."
+    },
+    {
+      "id": "q03",
+      "type": "fill",
+      "topic": "temp dir",
+      "prompt": "Which command creates a unique temporary directory and prints its path?",
+      "accept": [
+        "mktemp -d"
+      ],
+      "explanation": "`mktemp -d` makes a private temporary directory."
+    },
+    {
+      "id": "q04",
+      "type": "mcq",
+      "topic": "empty tmp",
+      "prompt": "Why is `rm -rf -- \"$tmp/\"` dangerous when `tmp` might be empty?",
+      "options": [
+        "It only removes hidden files",
+        "It expands to `rm -rf -- /`, targeting the root directory",
+        "It fails harmlessly",
+        "It deletes the current script"
+      ],
+      "answer": 1,
+      "explanation": "An empty variable leaves the slash, which is the root path. Use `${tmp:?}` and avoid a trailing slash."
+    },
+    {
+      "id": "q05",
+      "type": "output",
+      "topic": "grep count",
+      "prompt": "What does `printf 'a\\nb\\na\\n' > f; grep -cxF -e a -- f` print?",
+      "accept": [
+        "2",
+        "2\\n"
+      ],
+      "explanation": "`-c` counts matching lines, `-x` matches whole lines and `-F` treats the pattern literally."
+    },
+    {
+      "id": "q06",
+      "type": "multi",
+      "topic": "portability",
+      "prompt": "Which are real GNU versus BSD/macOS differences? Select all that apply.",
+      "options": [
+        "`sed -i` backup suffix syntax differs",
+        "`stat -c` is GNU while macOS commonly uses `stat -f`",
+        "`readlink -f` is missing on older macOS",
+        "`tr` reads stdin on GNU but not on BSD"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "`sed -i`, `stat` and `readlink -f` differ; `tr` is POSIX on both."
+    },
+    {
+      "id": "q07",
+      "type": "mcq",
+      "topic": "iterating files",
+      "prompt": "Which is the safest way to process regular `.txt` files in a directory whose names may contain spaces?",
+      "options": [
+        "`for f in $(ls *.txt)`",
+        "`for f in *.txt` with quoted expansions (or `find ... -print0` for trees)",
+        "`for f in $dir/*.txt` with the variable unquoted",
+        "`for f in `cat filelist``"
+      ],
+      "answer": 1,
+      "explanation": "Globs and quoted array/find loops preserve file names; command substitution splits on whitespace."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "atomic replace",
+      "prompt": "Put the atomic file replacement steps in order.",
+      "items": [
+        "Validate inputs and locate the destination directory",
+        "Create a temp file in that same directory with mktemp",
+        "Write the new content to the temp file and verify the write succeeded",
+        "Rename the temp file onto the target with mv"
+      ],
+      "explanation": "Same-directory mv is an atomic rename; the trap removes the temp if any earlier step fails."
+    }
+  ]
+}

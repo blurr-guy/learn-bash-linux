@@ -1,0 +1,20 @@
+{
+  "id": "30-script-safety-and-style/ex06",
+  "num": 6,
+  "title": "Verified directory backup",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `backup-tree.sh SRC BACKUP_ROOT LABEL` that makes a verified snapshot of directory SRC at `BACKUP_ROOT/LABEL`. Validate that SRC is a directory (`backup-tree.sh: not a directory: <SRC>` on stderr, exit 1) and LABEL matches `^[A-Za-z0-9][A-Za-z0-9._-]*$` (otherwise print `usage: backup-tree.sh SRC BACKUP_ROOT LABEL` on stderr and exit 2; wrong argument count uses the same usage and exit 2). Create BACKUP_ROOT with `mkdir -p` if needed. If `BACKUP_ROOT/LABEL` already exists, print `backup-tree.sh: already exists: <BACKUP_ROOT>/<LABEL>` on stderr and exit 1 with no stdout and without modifying it. Otherwise create a staging directory inside BACKUP_ROOT with `mktemp -d \"$root/.backup.XXXXXX\"`, remove it with an EXIT trap if still present, copy SRC's contents (including hidden files) into the staging directory with `cp -Rp -- \"$SRC\"/.`, verify the copy with `diff -r` (on failure print `backup-tree.sh: verification failed` on stderr and exit 1), then rename the staging directory to `BACKUP_ROOT/LABEL` with `mv`. On success print `backed-up=<LABEL> files=<number of regular files in SRC>` and exit 0. Use strict mode (`set -euo pipefail`) and keep stdout empty on all errors.",
+  "requirements": [
+    "A nested tree including hidden files and names with spaces is copied exactly, and the file count includes all regular files recursively.",
+    "Running with an existing LABEL exits 1 with the exact message, leaves that backup untouched, and creates no new files there.",
+    "Empty SRC succeeds with files=0; labels with `/` or starting with `.` or `-` are rejected with usage exit 2; missing SRC exits 1 with no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Run validations first: argument count, `[ -d \"$src\" ]`, label regex. Then `mkdir -p -- \"$root\"` and check `[ -e \"$root/$label\" ]` before creating anything else.",
+    "Set `stage=$(mktemp -d \"$root/.backup.XXXXXX\")` and a cleanup function that removes `$stage` only when it is non-empty and a directory; register it with `trap cleanup EXIT`.",
+    "Copy with `cp -Rp -- \"$src\"/. \"$stage\"/`; verify with `diff -r -- \"$src\" \"$stage\" >/dev/null 2>&1`; count files by looping over `find \"$src\" -type f -print0`; then `mv -- \"$stage\" \"$root/$label\"` and set `stage=''` so the trap does nothing."
+  ],
+  "solution_explanation": "Validating the label against the allow-list prevents path traversal such as `../x`, and checking for an existing destination before staging protects previous backups. Staging in the same backup root makes the final `mv` atomic, `diff -r` proves the copy before it becomes visible under the final name, and clearing `stage` after the rename plus the guarded cleanup function prevents the trap from deleting the finished backup."
+}

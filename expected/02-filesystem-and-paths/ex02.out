@@ -1,0 +1,24 @@
+== top ==
+README.md
+docs
+empty-dir
+logs
+projects
+scripts
+tmp
+== dirs ==
+docs/
+empty-dir/
+logs/
+projects/
+scripts/
+tmp/
+== docs ==
+docs:
+archive
+guide.md
+notes.txt
+
+docs/archive:
+old.txt
+older.txt

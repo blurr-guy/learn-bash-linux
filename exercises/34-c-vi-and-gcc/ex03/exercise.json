@@ -1,0 +1,20 @@
+{
+  "id": "34-c-vi-and-gcc/ex03",
+  "num": 3,
+  "title": "Argument sum in C",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `sum-args.sh N...` that accepts one or more signed decimal integers (optional leading `-`, digits, leading zeros allowed), validates every argument, compiles a C program that sums them using `strtoll` over `argv`, and runs it. On success print exactly two lines: `sum=<total>` and `count=<number of arguments>`. With no arguments print `usage: sum-args.sh N...` on stderr and exit 2. If any argument is not a signed decimal integer (for example letters, empty string or `--`), print `sum-args.sh: invalid number: <argument>` on stderr, exit 2 and print no stdout. Validate all arguments before producing output and clean up temporary files.",
+  "requirements": [
+    "Positive, negative and zero arguments sum correctly and count reflects the number of arguments.",
+    "Leading zeros are parsed as decimal; a single negative argument prints a negative sum and count=1.",
+    "Invalid arguments such as letters or `--` produce the exact invalid-number message with exit 2 and empty stdout; no arguments prints usage and exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Check `$# -ge 1`, then loop over `\"$@\"` testing `[[ $arg =~ ^-?[0-9]+$ ]]`; on mismatch print the message with `%s` and exit 2 before compiling.",
+    "Create a temp directory with an EXIT trap. Write a C program that loops `i` from 1 to `argc-1`, adds `strtoll(argv[i], NULL, 10)` to a `long long total`, and prints `sum=%lld` then `count=%d`.",
+    "Compile with strict flags and execute `\"$tmp/sum\" \"$@\"`; the argument vector preserves negative numbers as arguments instead of letting the shell parse them as options."
+  ],
+  "solution_explanation": "Validating in Bash before compilation means invalid input never reaches the generated program and no partial output appears. Passing arguments through `\"$@\"` and parsing with `strtoll` base 10 keeps numeric conversion inside C, while the C program only prints data after all inputs have already been checked."
+}

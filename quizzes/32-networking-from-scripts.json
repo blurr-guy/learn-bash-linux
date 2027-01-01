@@ -1,0 +1,106 @@
+{
+  "module": "32-networking-from-scripts",
+  "title": "Networking from Scripts — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "curl fail",
+      "prompt": "What does adding `-f` (`--fail`) to `curl` do?",
+      "options": [
+        "Shows the progress meter",
+        "Exits non-zero and suppresses output on HTTP/transfer failures",
+        "Follows redirects",
+        "Retries automatically"
+      ],
+      "answer": 1,
+      "explanation": "`--fail` makes errors produce a non-zero exit status without printing the error body to stdout."
+    },
+    {
+      "id": "q02",
+      "type": "fill",
+      "topic": "timeout flag",
+      "prompt": "Which curl option limits the entire transfer attempt in seconds?",
+      "accept": [
+        "--max-time",
+        "max-time"
+      ],
+      "explanation": "`--max-time` caps total time for the operation; `--connect-timeout` caps only connection setup."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "curl silent",
+      "prompt": "Using `-s` alone also hides curl error messages, while `-sS` keeps errors visible.",
+      "answer": true,
+      "explanation": "`-s` hides progress and errors; `-S` re-enables error messages."
+    },
+    {
+      "id": "q04",
+      "type": "output",
+      "topic": "jq status",
+      "prompt": "What is the exit status of `jq -e '.ok'` for input `{\"ok\":false}`?",
+      "accept": [
+        "1",
+        "1\\n"
+      ],
+      "explanation": "`-e` exits 1 when the last output is false or null."
+    },
+    {
+      "id": "q05",
+      "type": "mcq",
+      "topic": "pipeline failures",
+      "prompt": "Which option makes `curl ... | jq ...` report curl's failure status?",
+      "options": [
+        "`set -o pipefail`",
+        "`set -u`",
+        "`jq -e` alone",
+        "`curl -s`"
+      ],
+      "answer": 0,
+      "explanation": "pipefail returns the rightmost non-zero command status in the pipeline."
+    },
+    {
+      "id": "q06",
+      "type": "fill",
+      "topic": "octal",
+      "prompt": "Which arithmetic expansion interprets a validated port with a leading zero as decimal base 10?",
+      "accept": [
+        "$((10#$port))",
+        "10#$port"
+      ],
+      "explanation": "The `10#` prefix forces base-10 interpretation."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "safe API script",
+      "prompt": "Which practices make an API script safer? Select all that apply.",
+      "options": [
+        "Validate URL scheme, host and port before calling curl",
+        "Use connect and total timeouts on every request",
+        "Build JSON payloads with `jq -n --arg` instead of string concatenation",
+        "Retry forever until the API answers"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Validation, timeouts and typed JSON construction are safe; unbounded retries can hang forever."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "retry attempt",
+      "prompt": "Put the steps of one validated fetch attempt in order.",
+      "items": [
+        "Fetch into a temporary file with curl -fsS and timeouts",
+        "Validate the response body with jq -e",
+        "Move the temporary file into place only after validation succeeds",
+        "On failure, count the attempt and retry only while attempts remain"
+      ],
+      "explanation": "Each attempt is bounded, validated before becoming visible, and loops only a limited number of times."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+example.com
+mail.example.org
+not a domain
+sub.domain.example.net
+http://example.com/path
+-bad.example.com
+example..com
+LAB.EXAMPLE.COM
+192.0.2.10
+lab-bash.example.io
+my_site.example.com
+example.c
+a.b
+this is not one
+good.example.edu

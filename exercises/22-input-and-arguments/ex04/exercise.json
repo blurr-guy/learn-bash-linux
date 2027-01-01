@@ -1,0 +1,20 @@
+{
+  "id": "22-input-and-arguments/ex04",
+  "num": 4,
+  "title": "Greeting tool with getopts",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `greet-opts.sh` using `getopts` with options `-u` (uppercase the whole output line), `-n NAME` (name, default `world`), `-t COUNT` (repeat count 1 to 5, default 1, leading zeros allowed) and `-h` (help). Use a leading colon in OPTSTRING for silent errors. Each repetition prints `Hello, NAME!` (or its uppercase form) on its own line. `-h` prints `usage: greet-opts.sh [-u] [-n NAME] [-t COUNT]` to stdout and exits 0. Missing option argument prints `greet-opts.sh: option -<c> requires an argument` on stderr and exits 2; unknown option prints `greet-opts.sh: invalid option: -<c>` on stderr and exits 2; after options any remaining operand prints `greet-opts.sh: unexpected argument: <arg>` on stderr and exits 2; bad/out-of-range count prints `greet-opts.sh: bad count: <raw>` on stderr and exits 2. Duplicate options use the last value. No stdout on errors.",
+  "requirements": [
+    "Default output is a single `Hello, world!` line; -n changes the name and -t repeats the line.",
+    "-u uppercases the entire line; -h prints the usage line on stdout and exits 0 even with other options.",
+    "Missing arguments, unknown options, extra operands and count outside 1–5 each exit 2 with the exact stderr message."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Use `while getopts ':un:t:h' opt; do case $opt in ... esac; done`, then `shift $((OPTIND - 1))`.",
+    "In the `:` branch print `greet-opts.sh: option -$OPTARG requires an argument`; in `\\?` print `invalid option: -$OPTARG`.",
+    "After the loop reject remaining `$# -gt 0`; validate raw count with `[[ =~ ^[0-9]+$ ]]` and 1..5; build the line, uppercase with `${line^^}`, print COUNT times."
+  ],
+  "solution_explanation": "Silent getopts mode gives us OPTARG for both `:` and `?` error cases so messages are consistent. Shifting by `OPTIND - 1` exposes leftover operands; validating count after parsing supports leading zeros and last-value-wins while `${line^^}` handles case conversion."
+}

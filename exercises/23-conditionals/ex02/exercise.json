@@ -1,0 +1,20 @@
+{
+  "id": "23-conditionals/ex02",
+  "num": 2,
+  "title": "Score to letter grade",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `grade.sh SCORE` that accepts an integer 0–100 (leading zeros allowed) and prints `A` for 90–100, `B` for 80–89, `C` for 70–79, `D` for 60–69 and `F` for 0–59. A non-integer or out-of-range value prints `grade.sh: bad score: <SCORE>` on stderr and exits 2; wrong argument count prints `usage: grade.sh SCORE` on stderr and exits 2. No stdout on errors.",
+  "requirements": [
+    "Every boundary maps to the higher grade: 90 is A, 80 is B, 70 is C, 60 is D.",
+    "Leading zeros are decimal; values outside 0–100 and non-digits are rejected.",
+    "Wrong argument count uses the usage message, bad value uses the bad score message; both exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1`; test digits with `^[0-9]+$`, then `n=$((10#$1))`.",
+    "Check `n -lt 0 || n -gt 100` after parsing.",
+    "Use descending `if ... elif` checks for >=90, >=80, >=70, >=60 else F."
+  ],
+  "solution_explanation": "Range checks ordered from highest to lowest give each grade in one branch. Parsing with `10#` handles leading zeros safely before comparing."
+}

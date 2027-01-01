@@ -1,0 +1,46 @@
+{
+  "id": "08-finding-and-searching",
+  "num": 8,
+  "part": "A",
+  "title": "Finding Files and Searching Text",
+  "tagline": "Stop guessing where a file lives or which log line matters: let find walk the tree and grep read the text, safely and at speed.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "objectives": [
+    "Locate files by name, type, size, age and permission with find, including bounded-depth searches.",
+    "Combine find tests with -not, -o and parenthesised groups, and act on matches with -print0, -exec and -delete.",
+    "Handle awkward file names safely with NUL-delimited pipelines and xargs -0.",
+    "Search text recursively with grep, choosing the right combination of -r, -n, -i, -v, -w, -x, -c, -l, -L, -o and -E.",
+    "Explain grep's three exit statuses and use them in scripts without swallowing errors.",
+    "Build fast, deterministic pipelines that join find and grep instead of searching the whole disk by hand."
+  ],
+  "prerequisites": [
+    "07-pipes-and-filters"
+  ],
+  "sections": [
+    {
+      "file": "01-find-by-name.md",
+      "title": "Finding Files by Name, Type and Depth"
+    },
+    {
+      "file": "02-find-by-size-time-and-permission.md",
+      "title": "Filtering by Size, Age, Permission and Action"
+    },
+    {
+      "file": "03-odd-names-locate-and-safety.md",
+      "title": "Odd File Names, locate, and Searching Safely"
+    },
+    {
+      "file": "04-grep-the-line-hunter.md",
+      "title": "grep: Reading Text One Line at a Time"
+    },
+    {
+      "file": "05-xargs-and-find-grep-pipelines.md",
+      "title": "xargs and Real find + grep Pipelines"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet and Checkpoint"
+    }
+  ]
+}

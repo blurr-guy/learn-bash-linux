@@ -1,0 +1,20 @@
+{
+  "id": "33-security-and-sysadmin-scripts/ex01",
+  "num": 1,
+  "title": "Failed login summary",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `failed-summary.sh LOG` that reads an authentication log and summarises failed password attempts. Strip one trailing carriage return from each line. A line counts as a failed attempt when it contains the text `Failed password for` and has a token `from` later on the line; the IP/host token immediately after the first such `from` is the client. Ignore all other lines. Print `total_failed=<number of matching lines>`; then for each client print `ip=<client> count=<n>` sorted by count descending and then client string ascending in C byte order. If no lines match print only `total_failed=0`. Exit 0 on success. If LOG is missing, not a regular file or unreadable print `failed-summary.sh: cannot read: <LOG>` on stderr and exit 1 with no stdout; wrong argument count prints `usage: failed-summary.sh LOG` on stderr and exits 2.",
+  "requirements": [
+    "Failed lines with both `for user` and `for invalid user` are counted, and non-failed lines are ignored.",
+    "Clients are ordered by count descending with ties broken by client ascending in C byte order.",
+    "CRLF logs work, lines without `from` after the failed phrase are ignored, empty files print total_failed=0, missing files exit 1 and usage errors exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and readability. Run one awk program over LOG.",
+    "In awk: `{ sub(/\\r$/, \"\"); if ($0 ~ /Failed password for/) { for (i = 1; i <= NF; i++) if ($i == \"from\") { ip = $(i + 1); c[ip]++; total++; break } } }`.",
+    "In END print total, copy keys to an array and insertion-sort them by `c[keys[j]] < c[k] || (c[keys[j]] == c[k] && keys[j] > k)` (descending count, ascending IP), then print each `ip=... count=...`."
+  ],
+  "solution_explanation": "Awk scans fields for the token `from` instead of assuming fixed column positions, so both `user` and `invalid user` lines work. Stripping carriage returns first prevents an IP token from picking up hidden characters. A hand-written insertion sort over clients avoids depending on gawk-only sort functions and gives the exact count-descending/name-ascending order."
+}

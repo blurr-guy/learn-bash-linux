@@ -1,0 +1,46 @@
+{
+  "id": "31-real-data-csv-logs-json",
+  "num": 31,
+  "part": "B",
+  "title": "Real Data: CSV, Logs and JSON",
+  "tagline": "Process CSV, access logs and JSON reliably with awk, jq, date and deterministic sorting.",
+  "level": "Advanced",
+  "minutes": 55,
+  "prerequisites": [
+    "11-awk-text-processing",
+    "28-advanced-io"
+  ],
+  "objectives": [
+    "Parse CSV fields safely, including CRLF endings and empty trailing fields.",
+    "Filter, aggregate and sort tabular reports deterministically with awk and sort.",
+    "Summarise access logs at scale with streaming field-based tools.",
+    "Query, transform and validate JSON using jq.",
+    "Convert and compare UTC timestamps and compute durations."
+  ],
+  "sections": [
+    {
+      "file": "01-csv-basics.md",
+      "title": "Reading CSV Data Safely"
+    },
+    {
+      "file": "02-csv-reports-and-filtering.md",
+      "title": "Filtering, Aggregating and Reporting CSV"
+    },
+    {
+      "file": "03-logs-and-text-at-scale.md",
+      "title": "Parsing Logs and Text at Scale"
+    },
+    {
+      "file": "04-json-with-jq.md",
+      "title": "Working with JSON using jq"
+    },
+    {
+      "file": "05-dates-and-timestamps.md",
+      "title": "Dates, Timestamps and Durations"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

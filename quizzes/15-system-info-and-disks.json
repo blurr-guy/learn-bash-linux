@@ -1,0 +1,111 @@
+{
+  "module": "15-system-info-and-disks",
+  "title": "System Info and Disks — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "df vs du",
+      "prompt": "Which command reports free and used space on mounted filesystems?",
+      "options": [
+        "du -sh /",
+        "df -h",
+        "free -h",
+        "lsblk"
+      ],
+      "answer": 1,
+      "explanation": "`df` reports filesystem-level space; `du` sums file sizes; `free` is memory; `lsblk` lists block devices."
+    },
+    {
+      "id": "q02",
+      "type": "mcq",
+      "topic": "du",
+      "prompt": "Which command prints only the one-level subdirectory totals under /var?",
+      "options": [
+        "du -sh /var",
+        "du -h --max-depth=1 /var",
+        "df -h /var",
+        "du -b /var/*"
+      ],
+      "answer": 1,
+      "explanation": "`--max-depth=1` limits recursion to immediate children; `-s` prints only one grand total."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "Memory",
+      "prompt": "On Linux a low `free` column in `free -m` is normal because the page cache uses memory; `available` is the better estimate of memory for new processes.",
+      "answer": true,
+      "explanation": "Buff/cache memory is reclaimable; `available` accounts for that, while swap activity signals real pressure."
+    },
+    {
+      "id": "q04",
+      "type": "fill",
+      "topic": "df",
+      "prompt": "Which option makes `df` report inode usage instead of block usage?",
+      "accept": [
+        "-i",
+        "df -i",
+        "i"
+      ],
+      "explanation": "`df -i` shows inodes used, free and use percentage."
+    },
+    {
+      "id": "q05",
+      "type": "mcq",
+      "topic": "lsblk",
+      "prompt": "What does `lsblk -dn -o NAME,SIZE,TYPE` print?",
+      "options": [
+        "A tree with headings and all columns",
+        "Block devices without a header, only name, size and type columns",
+        "Only mounted filesystems",
+        "Filesystem UUIDs"
+      ],
+      "answer": 1,
+      "explanation": "`-d` suppresses holders, `-n` removes headings and `-o` selects columns."
+    },
+    {
+      "id": "q06",
+      "type": "output",
+      "topic": "date",
+      "prompt": "What does `date -u -d @0 '+%Y-%m-%d'` print?",
+      "accept": [
+        "1970-01-01",
+        "1970-01-01\\n"
+      ],
+      "explanation": "Epoch zero is 1970-01-01 00:00:00 UTC."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "Environment",
+      "prompt": "Which statements about environment variables are correct? Select all that apply.",
+      "options": [
+        "`env` lists exported variables",
+        "`FOO=bar` alone is inherited by child processes",
+        "`export FOO` marks a shell variable for child processes",
+        "`FOO=bar command` sets FOO only for command"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "A plain assignment is a shell variable and is not exported until `export` or a command-prefix assignment."
+    },
+    {
+      "id": "q08",
+      "type": "mcq",
+      "topic": "Load",
+      "prompt": "What does the 15-minute load average in `uptime` approximate?",
+      "options": [
+        "Disk space used",
+        "The average number of runnable plus uninterruptible-sleep tasks over 15 minutes",
+        "Percentage of memory free",
+        "Number of logged-in users"
+      ],
+      "answer": 1,
+      "explanation": "Load averages count tasks wanting CPU plus tasks blocked in uninterruptible sleep, averaged over 1, 5 and 15 minutes."
+    }
+  ]
+}

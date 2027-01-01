@@ -1,0 +1,23 @@
+{
+  "id": "03-files-inodes-and-links/ex03",
+  "num": 3,
+  "title": "A file at a glance",
+  "difficulty": "Medium",
+  "minutes": 8,
+  "prompt": "Write a script that takes exactly one file argument and prints a four-line summary using the file-reading tools:\n\n```text\nfile=<name>\ntype=<regular|directory|other>\nlines=<count>\nhead=<first line>\ntail=<last line>\n```\n\nRules:\n\n- `<name>` is the argument as given; `type` is `regular` when `[ -f ]`, `directory` when `[ -d ]`, otherwise `other`.\n- If the argument is a regular file, `lines` is the newline count reported by `wc -l` (trimmed of spaces), `head` is the output of `head -n 1`, and `tail` is the output of `tail -n 1`. If the file is empty (`! [ -s ]`), print `lines=0`, `head=`, `tail=`.\n- If the argument is not a regular file, print the `file=` and `type=` lines only.\n- Missing argument: `usage: glance FILE` on stderr, exit 2. Path does not exist: `glance: not found: <path>` on stderr, exit 1.",
+  "requirements": [
+    "Print lines in the order `file=`, `type=`, and for regular files `lines=`, `head=`, `tail=`.",
+    "For an empty regular file print `lines=0`, `head=` and `tail=` with empty values after the `=`.",
+    "Non-regular files print only the `file=` and `type=` lines.",
+    "Wrong argument count prints `usage: glance FILE` on stderr and exits 2; a missing path reports `glance: not found: <path>` and exits 1."
+  ],
+  "fixtures": [
+    "text"
+  ],
+  "hints": [
+    "Read `lines`, `head` and `tail` with command substitution; strip the padding `wc -l` adds by using `awk '{print $1}'` or `read -r n _ < <(wc -l < \"$f\")`.",
+    "Checking `[ -s \"$f\" ]` before calling `head`/`tail` avoids printing leftover values for empty files.",
+    "Use `[ -f ]` then `[ -d ]` to classify; handle `$# -ne 1` and `! [ -e ]` first with early exits."
+  ],
+  "solution_explanation": "The script branches on the file type first, then on non-emptiness, so `head`/`tail` are only called on a non-empty regular file. Command substitution strips the trailing newline, and the `wc -l` padding is removed by reading its first field."
+}

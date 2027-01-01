@@ -1,0 +1,46 @@
+{
+  "id": "30-script-safety-and-style",
+  "num": 30,
+  "part": "B",
+  "title": "Script Safety and Style",
+  "tagline": "Write strict, quoted, idempotent scripts with mktemp, traps, atomic replacements, validated input and portable idioms.",
+  "level": "Advanced",
+  "minutes": 55,
+  "prerequisites": [
+    "27-exit-codes-and-traps",
+    "29-debugging"
+  ],
+  "objectives": [
+    "Structure scripts with strict mode, functions, constants and a main entry point.",
+    "Create and clean temporary files and directories with mktemp and traps.",
+    "Quote expansions, validate input, avoid eval and iterate files safely.",
+    "Make scripts idempotent and portable across Bash versions and GNU/BSD tools.",
+    "Design verified backup and deploy flows with staging and atomic renames."
+  ],
+  "sections": [
+    {
+      "file": "01-style-and-structure.md",
+      "title": "Script Style and Structure"
+    },
+    {
+      "file": "02-safe-temp-files.md",
+      "title": "Safe Temporary Files and Atomic Replacements"
+    },
+    {
+      "file": "03-quoting-and-validation.md",
+      "title": "Quoting, Validation and Avoiding eval"
+    },
+    {
+      "file": "04-reentrant-idempotent-and-portability.md",
+      "title": "Idempotency, Locking and Portability"
+    },
+    {
+      "file": "05-backup-and-deploy-design.md",
+      "title": "Backup and Deployment Script Design"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

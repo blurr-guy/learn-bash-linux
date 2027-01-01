@@ -1,0 +1,20 @@
+{
+  "id": "35-c-projects-and-make/ex04",
+  "num": 4,
+  "title": "Calculator project generator",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `create-calc.sh DIR [ARG...]` that creates a complete multi-file C calculator project in DIR, builds it with make and runs it. Create DIR if needed; if DIR exists as a non-directory or cannot be created print `create-calc.sh: cannot create: <DIR>` on stderr and exit 1 with no stdout. Write `calc.h` declaring `long long calc_add(long long a, long long b);`, `calc_sub(...)` and `calc_mul(...)`; `calc.c` defining them; `main.c` implementing `calc add|sub|mul A B` using `strtoll` with base 10 for A and B, printing `result=<value>` on success, or printing `calc: usage: calc add|sub|mul A B` on stderr and exiting 2 for wrong argument count, unknown operation or non-numeric/out-of-range operands; and a `Makefile` with `CC ?= gcc`, `CFLAGS ?= -std=c11 -Wall -Wextra -Werror`, target `calc` from `main.o` and `calc.o`, a pattern rule `%.o: %.c calc.h`, a `clean` target removing `calc`, `main.o` and `calc.o`, and `.PHONY: all clean`. Build silently with `make -s -C DIR` (suppress build output); on failure print `create-calc.sh: build failed: <DIR>` on stderr and exit 1 with no stdout. Then run `DIR/calc` with the arguments after DIR, propagating stdout, stderr and exit status. No arguments or empty DIR prints `usage: create-calc.sh DIR [ARG...]` on stderr and exits 2.",
+  "requirements": [
+    "add, sub and mul print the correct result, including negative operands and multi-digit numbers; project files, objects and executable exist and the Makefile has strict flags, pattern rule, header dependency, clean target and `.PHONY`.",
+    "The generated Makefile's clean target removes the executable and both objects while keeping sources; make rebuilds successfully afterward.",
+    "Invalid operation, missing operand or non-numeric operand makes the compiled program print its usage to stderr and exit 2; using a plain file as DIR prints the cannot-create message with exit 1 and empty stdout; missing arguments print wrapper usage with exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Check `$# -ge 1` and non-empty DIR; validate/create the directory with the cannot-create error. Use quoted here-documents for `calc.h`, `calc.c`, `main.c` and the Makefile (real tabs via tab characters in the recipe lines).",
+    "In `main.c`, require `argc == 4`, select the operation with `strcmp`, parse operands with `strtoll(argv[2], &end, 10)` checking `*end == '\\0'` and `errno == ERANGE` (include `<errno.h>`), and print `result=%lld\\n`. Any error prints the usage to `stderr` and returns 2.",
+    "After writing files, run `if ! make -s -C \"$dir\" >/dev/null 2>&1; then ...; fi`, shift DIR away and execute `\"$dir/calc\" \"$@\"`."
+  ],
+  "solution_explanation": "Splitting arithmetic into `calc.c` with declarations in `calc.h` forces the Makefile to compile and link two translation units, exercising the pattern rule and header dependency. Parsing with `strtoll` and checking the end pointer rejects trailing garbage that `atoi` would silently accept, while `errno` catches overflow. The wrapper shifts DIR away so all remaining arguments reach the program unchanged."
+}

@@ -1,0 +1,45 @@
+{
+  "id": "25-arrays",
+  "num": 25,
+  "part": "B",
+  "title": "Arrays",
+  "tagline": "Store lists in indexed arrays and key/value maps in associative arrays, slice and iterate them, and build them safely from input and commands.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "prerequisites": [
+    "24-loops"
+  ],
+  "objectives": [
+    "Create, index, append, slice and iterate indexed arrays.",
+    "Use associative arrays for lookup tables, counters and seen sets.",
+    "Quote array expansions correctly to preserve element boundaries.",
+    "Build arrays from input with mapfile and read -a instead of unsafe word splitting.",
+    "Apply array patterns for sets, joins, stacks and command argument lists."
+  ],
+  "sections": [
+    {
+      "file": "01-indexed-arrays.md",
+      "title": "Indexed Arrays"
+    },
+    {
+      "file": "02-associative-arrays.md",
+      "title": "Associative Arrays"
+    },
+    {
+      "file": "03-slicing-and-iteration.md",
+      "title": "Slicing, Indexes and Array Operations"
+    },
+    {
+      "file": "04-arrays-and-input.md",
+      "title": "Building Arrays from Input and Commands"
+    },
+    {
+      "file": "05-array-patterns.md",
+      "title": "Common Array Patterns: Sets, Joins and Stacks"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

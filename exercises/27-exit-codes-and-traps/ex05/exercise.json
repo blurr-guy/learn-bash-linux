@@ -1,0 +1,20 @@
+{
+  "id": "27-exit-codes-and-traps/ex05",
+  "num": 5,
+  "title": "Guarded retry loop",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `retry.sh N CMD...` that validates N as a decimal integer from 1 to 5 (leading zeros allowed) and requires at least one CMD argument. It runs the command `\"$@\"` (the words after N, preserving spaces and empty arguments) up to N times, suppressing the command's stdout and stderr. After each failed attempt before the last, print `attempt <i> failed` on stdout. On the first success print `succeeded=<i>` and exit 0. If all N attempts fail print `failed=<N>` on stderr and exit 1; the script must not abort early under `set -e` when the command fails. Invalid N, too few arguments or wrong usage prints `usage: retry.sh N CMD...` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "A command that succeeds on first run prints only `succeeded=1`.",
+    "A command that always fails with N=3 prints `attempt 1 failed`, `attempt 2 failed` on stdout, `failed=3` on stderr, and exits 1.",
+    "Command arguments with spaces are preserved; invalid N or missing CMD exits 2 with usage."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -ge 2`, digits, then `n=$((10#$1))` in 1..5; `shift` once to leave `\"$@\"` as the command.",
+    "Loop `for ((i=1; i<=n; i++))`; run the command with `if \"$@\" >/dev/null 2>&1; then echo \"succeeded=$i\"; exit 0; fi`.",
+    "On failure if `i < n` print `attempt $i failed`; after the loop print `failed=$n` to stderr and exit 1."
+  ],
+  "solution_explanation": "Using the command inside an `if` condition makes failures normal, so errexit does not abort the loop. Shifting N away keeps the remaining arguments in `\"$@\"`, which forwards spaces and empty arguments verbatim to the command."
+}

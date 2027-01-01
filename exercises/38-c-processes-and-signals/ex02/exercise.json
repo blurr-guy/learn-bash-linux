@@ -1,0 +1,20 @@
+{
+  "id": "38-c-processes-and-signals/ex02",
+  "num": 2,
+  "title": "Exec status reporter",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `exec-report.sh CMD [ARG...]` that runs CMD with its arguments using `fork` and `execvp`, waits for it, and reports how it ended. The child inherits stdout and stderr so the command's own output appears normally. The parent prints exactly one summary line to stdout after the child finishes: `exit=<code>` if the child exited normally, or `signal=<number>` if it was terminated by a signal. The script itself exits 0 after printing the summary. If CMD cannot be executed, the child must print `exec-report.sh: cannot run: <CMD>` on stderr and exit 127, so the parent reports `exit=127`. Validate at least one non-empty argument, else print `usage: exec-report.sh CMD [ARG...]` on stderr and exit 2 with no stdout. Compile with `gcc -std=c11 -Wall -Wextra -Werror` in a temporary directory cleaned on exit. Flush stdout before forking.",
+  "requirements": [
+    "`printf 'hi\\n'` prints the child output then `exit=0`; `sh -c 'echo zero; exit 0'` prints `zero` then `exit=0`; `sh -c 'exit 5'` prints only `exit=5`.",
+    "A command terminated by SIGTERM prints only `signal=15`; a missing command prints `exec-report.sh: cannot run: <CMD>` on stderr and `exit=127` on stdout.",
+    "Arguments with spaces are passed through intact; missing, empty or only-whitespace commands are not special—missing args produce usage with exit 2 and no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -ge 1` and `[ -n \"$1\" ]`. Create a temp dir with an EXIT trap and write a C program using a quoted here-document.",
+    "In C call `fflush(stdout)`, then `fork()`. In the child call `execvp(argv[1], &argv[1])`; if it returns, `fprintf(stderr, \"exec-report.sh: cannot run: %s\\n\", argv[1]); _exit(127);`.",
+    "In the parent `waitpid(pid, &status, 0)`, then if `WIFEXITED(status)` print `exit=%d\\n` with `WEXITSTATUS`, else if `WIFSIGNALED(status)` print `signal=%d\\n` with `WTERMSIG`. Run the binary with `\"$@\"`."
+  ],
+  "solution_explanation": "The child replaces itself with the requested command via `execvp`, which searches `PATH` and passes the argument vector unchanged. Printing and flushing before `fork` avoids duplicated buffered output, and `_exit(127)` in the child reports exec failure without running inherited cleanup handlers. The parent classifies the wait status with `WIFEXITED`/`WIFSIGNALED` and prints a single deterministic summary line after the child's output has completed."
+}

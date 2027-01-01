@@ -1,0 +1,20 @@
+{
+  "id": "37-c-libraries-and-gdb/ex06",
+  "num": 6,
+  "title": "Dual static and shared build",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `dual-link.sh DIR` that builds the same small library both statically and shared from one header/source and prints results from both linked programs. If DIR is an existing non-directory or cannot be created print `dual-link.sh: cannot create: <DIR>` on stderr and exit 1 with no stdout. Write `DIR/api.h` declaring `int api_value(int n);`, `DIR/api.c` defining `int api_value(int n) { return n * 5 + 1; }`, and `DIR/main.c` printing only `<value>` followed by a newline for `api_value(7)` (which is 36). Build: a non-PIC `build/api.o` archived into `lib/libapi.a` with `ar rcs`; `build/main_static.o` linked against `lib/libapi.a` into `app-static`; a PIC `build/api.pic.o` linked with `-shared -Wl,-soname,libapi.so.1` into `lib/libapi.so.1` with relative symlink `lib/libapi.so -> libapi.so.1`; and `build/main_shared.o` linked with `-L DIR/lib -lapi` into `app-shared` (library after object). Run `app-static` directly and `app-shared` with `LD_LIBRARY_PATH=DIR/lib`; print exactly `static=<static program stdout>` then `shared=<shared program stdout>`. Use `gcc -std=c11 -Wall -Wextra -Werror` and include `-I DIR` when compiling. Leave all project files in DIR. Wrong argument count or empty DIR prints `usage: dual-link.sh DIR` on stderr and exits 2 with no stdout. Suppress build diagnostics and on build failure print `dual-link.sh: build failed: <DIR>` on stderr and exit 1 with no stdout.",
+  "requirements": [
+    "The script prints `static=36` then `shared=36`; header, sources, both objects, PIC object, archive, shared library and symlink, both executables exist.",
+    "readelf shows `app-static` has no NEEDED entry for libapi, while `app-shared` NEEDED is `libapi.so.1` and the shared library SONAME is `libapi.so.1`; the archive contains `api.o`.",
+    "A plain file as DIR prints cannot-create with exit 1 and empty stdout; missing or empty arguments print usage with exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate and create DIR; create `build` and `lib`. Write `api.h`, `api.c`, `main.c` with quoted here-documents. Compile `main.c` once to `build/main.o` and use it for both links, or compile separate copies; use `-I\"$dir\"`.",
+    "Build static: `gcc ... -c api.c -o build/api.o`, `ar rcs lib/libapi.a build/api.o`, link `gcc build/main_static.o lib/libapi.a -o app-static` (archive after object). Build shared: compile `api.c` with `-fPIC` to `build/api.pic.o`, `gcc -shared -Wl,-soname,libapi.so.1 -o lib/libapi.so.1 build/api.pic.o`, symlink, link `gcc build/main_shared.o -L\"$dir/lib\" -lapi -o app-shared`.",
+    "Capture outputs: `static_result=$(\"$dir/app-static\")` and `shared_result=$(LD_LIBRARY_PATH=\"$dir/lib\" \"$dir/app-shared\")`; print `static=%s\\nshared=%s\\n`. Wrap all gcc/ar steps in a failure branch that prints the build-failed message."
+  ],
+  "solution_explanation": "Linking the static executable explicitly against `lib/libapi.a` guarantees the archive is used even though `libapi.so` also exists, while the shared executable uses `-L`/`-l` and records NEEDED libapi.so.1. Compiling the library twice with and without `-fPIC` shows the object-level distinction between static and shared builds. Checking readelf verifies that the static binary carries no runtime dependency and the shared one resolves through the soname."
+}

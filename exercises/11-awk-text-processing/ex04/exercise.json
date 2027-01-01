@@ -1,0 +1,21 @@
+{
+  "id": "11-awk-text-processing/ex04",
+  "num": 4,
+  "title": "Top three products by revenue",
+  "difficulty": "Hard",
+  "minutes": 12,
+  "prompt": "The purchasing office wants the **three best-selling products by revenue** from `sales.csv` (columns `order_id,date,region,product,units,unit_price`; revenue per order is `units * unit_price`; the product name is field 4 and can contain a space, such as `Water Bottle` or `Pen Set`).\n\nWrite a script that prints exactly:\n\n```text\n1. Backpack 75720\n2. Water Bottle 19800\n3. Planner 17820\n```\n\nEach line is the rank (1, 2, 3 followed by a dot), the product name, and its total revenue as a whole number. Highest revenue comes first. Do not hard-code product names or figures; compute them from the CSV.",
+  "requirements": [
+    "Aggregate revenue per product from `sales.csv` with awk (skip the header).",
+    "Rank products by total revenue in descending order and print only the top three as `<rank>. <product> <revenue>`.",
+    "Product names may contain spaces, so any sort or cut stage must use a delimiter that cannot appear in a name (for example a tab).",
+    "Print exactly three lines, exit 0 and write nothing to standard error."
+  ],
+  "fixtures": ["sales.csv"],
+  "hints": [
+    "`$4` is the product and revenue is `$5 * $6`. Sum into `rev[$4]`. To sort by revenue reliably, print product and revenue separated by a tab: `printf \"%s\\t%.0f\\n\", p, rev[p]`.",
+    "Pipe the tab-separated totals through `sort -t $'\\t' -k2,2nr | head -n 3` to put the highest revenue first. Do not use plain `sort -k2,2nr` — the product names contain spaces.",
+    "Add a final awk stage that numbers the surviving lines: `| awk -F'\\t' 'NR <= 3 { printf \"%d. %s %.0f\\n\", NR, $1, $2 }'`."
+  ],
+  "solution_explanation": "The first awk program groups revenue by product and emits `product<TAB>revenue`. `sort -t $'\\t' -k2,2nr` sorts numerically on the second tab-separated field, which is safe for names containing spaces, and `head -n 3` keeps the three largest. The last awk reads tab-separated fields, numbers them with NR and prints the required format. The checker compares stdout with expected/11-awk-text-processing/ex04.out."
+}

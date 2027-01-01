@@ -1,0 +1,20 @@
+{
+  "id": "34-c-vi-and-gcc/ex02",
+  "num": 2,
+  "title": "Compile and return status",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `compile-status.sh N` that compiles a C program whose `main` returns N and then runs it. N must be a decimal integer from 0 to 255; leading zeros are allowed and the canonical decimal value is printed. If the compiled program runs, print `exit=<N>` on stdout and make the script exit with status N itself. Wrong argument count, a non-decimal N, or N outside 0–255 prints `usage: compile-status.sh N` on stderr and exits 2 with no stdout. Clean up temporary files.",
+  "requirements": [
+    "Values 0, 42, 7 and 255 print `exit=<N>` and exit with that same status; leading zeros are accepted and removed in the output.",
+    "256, negative numbers and non-numeric values are rejected with the usage message and exit 2.",
+    "Missing arguments print usage with exit 2 and produce no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and match `^0*([0-9]{1,3})$`; extract the captured digits with `BASH_REMATCH[1]`, convert with `n=$((10#$digits))`, and reject if `n > 255`.",
+    "Create a temporary directory with `mktemp -d` and trap cleanup. Write a C source whose `main` has `return $n;` in an unquoted heredoc so the number expands.",
+    "Compile with `gcc -std=c11 -Wall -Wextra -Werror`, then run `\"$tmp/status\"` with `rc=0; \"$tmp/status\" || rc=$?` so a non-zero program status does not abort `set -e`. Print `exit=$rc` and finish with `exit \"$rc\"`."
+  ],
+  "solution_explanation": "`BASH_REMATCH` lets one regex both enforce the allowed shape and discard arbitrary leading zeros, while `$((10#$digits))` forces base-10 arithmetic. Capturing the program's status with `|| rc=$?` keeps `set -e` from exiting before the summary line is printed; exiting with `$rc` propagates the C program's status to the caller."
+}

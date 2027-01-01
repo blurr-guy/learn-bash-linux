@@ -1,0 +1,20 @@
+{
+  "id": "09-regular-expressions/ex04",
+  "num": 4,
+  "title": "Error codes from log lines",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script that reads log lines from stdin of the form `<YYYY-MM-DD> <LEVEL> code=<digits> <message>` and prints `<date> code=<digits>` for lines whose LEVEL is exactly `ERROR`, in input order. Other lines are ignored. Take no arguments and exit 0.",
+  "requirements": [
+    "Each ERROR line produces one line `<date> code=<digits>` in input order.",
+    "WARN/INFO lines and lines with a malformed date, level or missing `code=` are ignored.",
+    "Empty input prints nothing and exits 0; no stderr."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Select and capture with `grep -Eo '^[0-9]{4}-[0-9]{2}-[0-9]{2} ERROR code=[0-9]+'`.",
+    "Turn `DATE ERROR code=N` into `DATE code=N` with `awk '{ print $1, $3 }'`.",
+    "Use `|| true` so no matches still exit 0."
+  ],
+  "solution_explanation": "grep with `-o` keeps only matching prefixes and enforces the date, exact ERROR level and code field. awk then picks fields 1 and 3, dropping ERROR; missing matches are tolerated."
+}

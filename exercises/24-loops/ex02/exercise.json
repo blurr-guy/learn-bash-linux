@@ -1,0 +1,20 @@
+{
+  "id": "24-loops/ex02",
+  "num": 2,
+  "title": "Sum integers",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `sum-ints.sh N...` that sums all integer arguments (optional leading minus, digits, leading zeros allowed) and prints `sum=<total>`. With no arguments print `sum=0`. If any argument is not an integer, print `sum-ints.sh: bad integer: <ARG>` on stderr and exit 2 with no stdout; validation must happen before printing the sum.",
+  "requirements": [
+    "All integers are summed including negatives and leading-zero decimals.",
+    "No arguments prints `sum=0`.",
+    "A bad argument anywhere prints the bad integer message and exits 2 with no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Loop over `\"$@\"` to validate and accumulate; no arguments naturally gives 0.",
+    "Match `^-?[0-9]+$`; handle the minus sign separately before `10#`.",
+    "Print only after the full validation loop succeeds."
+  ],
+  "solution_explanation": "Accumulating only after validating each argument and printing at the end guarantees no partial stdout on errors. Stripping the sign before `10#` prevents Bash from rejecting values like -08 as invalid octal."
+}

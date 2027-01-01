@@ -1,0 +1,20 @@
+{
+  "id": "07-pipes-and-filters/ex01",
+  "num": 1,
+  "title": "Stream counts summary",
+  "difficulty": "Easy",
+  "minutes": 5,
+  "prompt": "Write a Bash script that reads all of stdin and prints one summary line:\n\n```text\nlines=<L> words=<W> bytes=<B>\n```\n\nwhere the numbers are the line, word and byte counts reported by `wc` for the input. Take no arguments and exit 0.",
+  "requirements": [
+    "The single output line has the form `lines=L words=W bytes=B`.",
+    "Empty input prints `lines=0 words=0 bytes=0`.",
+    "Counts match `wc` for lines, whitespace-separated words and bytes."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Run `wc` with no arguments so it reads stdin and prints the three numbers.",
+    "The three fields of `wc` output are lines, words and bytes in that order.",
+    "Format with `awk '{ printf \"lines=%d words=%d bytes=%d\\n\", $1, $2, $3 }'`."
+  ],
+  "solution_explanation": "With no file arguments, `wc` reads stdin and emits three padded numeric fields. Piping that into awk and formatting the fields with printf avoids `wc`'s padding and produces exactly the required line."
+}

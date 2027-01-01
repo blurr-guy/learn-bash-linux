@@ -1,0 +1,138 @@
+{
+  "module": "18-networking-tools",
+  "title": "Networking Tools and Config Files — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "Ports",
+      "prompt": "Which pair of defaults is correct?",
+      "options": [
+        "HTTP 80/tcp, HTTPS 443/tcp",
+        "HTTP 443/tcp, HTTPS 80/tcp",
+        "SSH 25/tcp, SMTP 22/tcp",
+        "DNS 80/udp, HTTP 53/tcp"
+      ],
+      "answer": 0,
+      "explanation": "HTTP is 80/tcp and HTTPS is 443/tcp; SSH is 22/tcp, SMTP 25/tcp and DNS 53 (mostly UDP)."
+    },
+    {
+      "id": "q02",
+      "type": "mcq",
+      "topic": "Hosts file",
+      "prompt": "What does the line `192.0.2.10 web1.example.com web1` in a hosts file mean?",
+      "options": [
+        "web1 resolves to 192.0.2.10 and web1.example.com resolves to 192.0.2.10",
+        "192.0.2.10 resolves to web1",
+        "web1 is the DNS server for the 192.0.2.0/24 network",
+        "Only web1.example.com is a valid name; web1 is ignored"
+      ],
+      "answer": 0,
+      "explanation": "The first field is the IP address; all remaining fields are names (aliases) for that address."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "Resolution order",
+      "prompt": "With `hosts: files dns` in `/etc/nsswitch.conf`, the system consults `/etc/hosts` before DNS.",
+      "answer": true,
+      "explanation": "NSS tries the listed sources in order. `files dns` means hosts first, DNS second; reversing to `dns files` makes DNS win."
+    },
+    {
+      "id": "q04",
+      "type": "fill",
+      "topic": "Services",
+      "prompt": "Which port number does HTTPS use by default?",
+      "accept": [
+        "443",
+        "port 443"
+      ],
+      "explanation": "HTTPS is TCP port 443; HTTP is 80."
+    },
+    {
+      "id": "q05",
+      "type": "mcq",
+      "topic": "ss flags",
+      "prompt": "Which command lists listening TCP and UDP sockets with process names (when permitted)?",
+      "options": [
+        "ss -tulpn",
+        "ss -aep",
+        "ss -t -r",
+        "ss -s"
+      ],
+      "answer": 0,
+      "explanation": "`-t` TCP, `-u` UDP, `-l` listening, `-p` processes, `-n` numeric ports. `ss -s` only prints a summary."
+    },
+    {
+      "id": "q06",
+      "type": "mcq",
+      "topic": "nc",
+      "prompt": "What does `nc -zv -w 2 192.0.2.10 22` do?",
+      "options": [
+        "Sends a UDP packet to port 22",
+        "Tries to connect to TCP port 22 with zero I/O, verbose output and a 2 second timeout",
+        "Listens on local port 22 for two seconds",
+        "Downloads a file over SSH"
+      ],
+      "answer": 1,
+      "explanation": "`-z` scans without sending data, `-v` reports the result, `-w 2` bounds the wait. It is a TCP connect test."
+    },
+    {
+      "id": "q07",
+      "type": "output",
+      "topic": "curl",
+      "prompt": "Which curl option prints only the response headers by issuing a HEAD request: `-i` or `-I`?",
+      "accept": [
+        "-I",
+        "--head",
+        "curl -I"
+      ],
+      "explanation": "`-i` includes headers together with the body of a normal request; `-I` asks for headers only (HEAD method)."
+    },
+    {
+      "id": "q08",
+      "type": "multi",
+      "topic": "curl in scripts",
+      "prompt": "Which statements about curl options are correct? Select all that apply.",
+      "options": [
+        "`-s` hides the progress meter",
+        "`-S` shows errors even when `-s` is used",
+        "`-f` makes curl exit non-zero on HTTP 4xx/5xx responses",
+        "`-k` verifies TLS certificates strictly and should be used in production"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "`-k` is the opposite: it disables certificate verification and is insecure outside labs."
+    },
+    {
+      "id": "q09",
+      "type": "order",
+      "topic": "Resolution order",
+      "prompt": "Put the steps a typical Linux host performs when asked to resolve `web1.example.com` with `hosts: files dns`.",
+      "items": [
+        "Check whether the name is already a numeric IP address",
+        "Look for the name in /etc/hosts (the files source)",
+        "Send a DNS query to the nameserver(s) in /etc/resolv.conf",
+        "Return the address to the application or report that resolution failed"
+      ],
+      "explanation": "Numeric literals skip files/DNS; otherwise NSS asks sources in nsswitch order, files then DNS."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Routing",
+      "prompt": "In the route `default via 192.0.2.1 dev eth0`, what does `default` mean?",
+      "options": [
+        "The route works only for 192.0.2.1",
+        "It is the fallback route used when no more specific route matches",
+        "It is a directly connected subnet",
+        "It blocks all other routes"
+      ],
+      "answer": 1,
+      "explanation": "`default` is 0.0.0.0/0. The kernel uses the longest matching prefix, so every more specific route wins over default."
+    }
+  ]
+}

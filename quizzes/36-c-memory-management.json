@@ -1,0 +1,113 @@
+{
+  "module": "36-c-memory-management",
+  "title": "C Memory Management — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "calloc",
+      "prompt": "What is the key difference between `malloc(n * sizeof *p)` and `calloc(n, sizeof *p)`?",
+      "options": [
+        "`calloc` returns zero-initialized memory and checks multiplication overflow",
+        "`malloc` always returns `NULL` for zero bytes",
+        "`calloc` memory is freed automatically",
+        "There is no difference"
+      ],
+      "answer": 0,
+      "explanation": "`calloc` zeroes the allocated bytes and guards the count×size multiplication; `malloc` leaves memory uninitialized."
+    },
+    {
+      "id": "q02",
+      "type": "fill",
+      "topic": "release function",
+      "prompt": "Which C standard library function releases memory obtained from `malloc`, `calloc` or `realloc`?",
+      "accept": [
+        "free"
+      ],
+      "explanation": "Each successful allocation must be released exactly once with `free`."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "realloc failure",
+      "prompt": "Assigning `p = realloc(p, new_size)` directly can leak the original block when `realloc` fails.",
+      "answer": true,
+      "explanation": "If `realloc` returns `NULL`, the old block still exists but its address is lost unless stored in a temporary first."
+    },
+    {
+      "id": "q04",
+      "type": "output",
+      "topic": "calloc zero",
+      "prompt": "What does this program print? `int *p = calloc(4, sizeof *p); printf(\"%d\", p[3]);`",
+      "accept": [
+        "0"
+      ],
+      "explanation": "`calloc` initializes every byte to zero, so `p[3]` is 0."
+    },
+    {
+      "id": "q05",
+      "type": "multi",
+      "topic": "safe heap practices",
+      "prompt": "Which practices help prevent memory bugs? Select all that apply.",
+      "options": [
+        "Check every allocation result for `NULL`",
+        "Store `realloc`'s result in a temporary pointer before assigning back",
+        "Set a pointer to `NULL` after freeing it",
+        "Use `strcpy` into a fixed-size buffer without checking length"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "NULL checks, safe `realloc` handling and nulling freed pointers are safe; unbounded `strcpy` risks overflow."
+    },
+    {
+      "id": "q06",
+      "type": "mcq",
+      "topic": "string allocation",
+      "prompt": "How many bytes must be allocated to hold a copy of a string with `strlen(s) == 12`?",
+      "options": [
+        "12",
+        "13",
+        "16",
+        "It depends on the pointer size"
+      ],
+      "answer": 1,
+      "explanation": "You need 12 data bytes plus one byte for the terminating `'\\0'`."
+    },
+    {
+      "id": "q07",
+      "type": "fill",
+      "topic": "allocation idiom",
+      "prompt": "Complete the allocation expression: `int *p = malloc(n * ____);`",
+      "accept": [
+        "sizeof *p",
+        "sizeof(*p)"
+      ],
+      "explanation": "`sizeof *p` uses the element type of the pointer being allocated."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "heap lifecycle",
+      "prompt": "Put the steps for using a heap array in order.",
+      "items": [
+        "Allocate with malloc or calloc and check for NULL",
+        "Initialise or fill the allocated elements",
+        "Grow with realloc using a temporary pointer if more space is needed",
+        "Process the data",
+        "Free the allocation and set the owning pointer to NULL"
+      ],
+      "explanation": "Allocate and validate first, initialize before reading, preserve the pointer across realloc, then release exactly once."
+    },
+    {
+      "id": "q09",
+      "type": "truefalse",
+      "topic": "return local pointer",
+      "prompt": "Returning a pointer to a local stack array from a function is safe because C copies the array into the caller's stack frame.",
+      "answer": false,
+      "explanation": "The local array's lifetime ends when the function returns, leaving a dangling pointer; allocate on the heap or use a caller-provided buffer."
+    }
+  ]
+}

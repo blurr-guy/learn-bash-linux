@@ -1,0 +1,483 @@
+{
+  "id": "B",
+  "slug": "final-exam-b",
+  "title": "Final Exam B — Bash Scripting",
+  "summary": "A 75-minute paper over Bash scripting: quoting, expansion, arguments, conditionals, loops, arrays, functions, traps, debugging, real data, networking and security scripts.",
+  "minutes": 75,
+  "passPercent": 60,
+  "coverage": [
+    "19-first-script",
+    "20-variables-and-expansion",
+    "21-parameter-expansion",
+    "22-input-and-arguments",
+    "23-conditionals",
+    "24-loops",
+    "25-arrays",
+    "26-functions",
+    "27-exit-codes-and-traps",
+    "28-advanced-io",
+    "29-debugging",
+    "30-script-safety-and-style",
+    "31-real-data-csv-logs-json",
+    "32-networking-from-scripts",
+    "33-security-and-sysadmin-scripts"
+  ],
+  "instructions": "**How to answer.** Sections A, B and C are auto-graded: choose one option, select every correct option, or type the exact output or command. Section D is written: answer on paper first, then compare with the model answer and award yourself marks using the marking points.\n\n**Marks.** 29 questions, 100 marks. Sections A–C are worth 60 marks and are marked automatically; Section D is worth 40 marks and is self-marked. The pass mark is **60%**. Allow about 45 minutes for Sections A–C and 30 minutes for Section D.\n\n**Conventions.** Assume GNU/Linux with Bash 4 or newer unless the question says otherwise; note where Bash 3.2 or GNU/BSD differences matter. Type commands and outputs exactly as the shell would see them, without a prompt.",
+  "sections": [
+    {
+      "id": "a",
+      "title": "Section A — Objective questions",
+      "kind": "objective",
+      "instructions": "Choose the best answer. Each question is worth 2 marks.",
+      "questions": [
+        {
+          "id": "a01",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Script files and execution",
+          "prompt": "A script `hello.sh` starts with `#!/usr/bin/env bash` and has mode `-rw-r--r--`. You run `./hello.sh`. What happens?",
+          "options": [
+            "Bash runs it because the shebang names the interpreter.",
+            "The shell reports `Permission denied` because the file is not executable.",
+            "The script runs in the current shell and can change its working directory.",
+            "The shebang is ignored and `/bin/sh` runs it."
+          ],
+          "answer": 1,
+          "explanation": "The kernel checks the execute permission before it ever reads the shebang. Without an execute bit, `./hello.sh` fails with `Permission denied`. `bash hello.sh` works because bash is explicitly asked to read the file, and `chmod +x hello.sh` makes `./hello.sh` run through its shebang, which locates `bash` on `PATH`."
+        },
+        {
+          "id": "a02",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Positional parameters",
+          "prompt": "`./report.sh alpha beta` runs a script that uses `$#` and `\"$@\"`. What are their values?",
+          "options": [
+            "`$#` is 2 and `\"$@\"` is two separate arguments, `alpha` and `beta`.",
+            "`$#` is 3 because `$0` is counted, and `\"$@\"` includes the script name.",
+            "`$#` is 1 and `\"$@\"` is the single string `alpha beta`.",
+            "`$#` is 0 until `shift` is called."
+          ],
+          "answer": 0,
+          "explanation": "`$#` is the number of positional arguments, excluding the script name `$0`, so it is 2. `\"$@\"` expands to each positional argument as its own word, `alpha` and `beta`, which is why it is the right form to forward arguments. `$*` merges them into a single string when quoted, and `$0` is `./report.sh`."
+        },
+        {
+          "id": "a03",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Parameter expansion defaults",
+          "prompt": "Which expansion substitutes `fallback` when `NAME` is unset **or empty**, without assigning anything to `NAME`?",
+          "options": [
+            "`${NAME-fallback}`",
+            "`${NAME:-fallback}`",
+            "`${NAME:=fallback}`",
+            "`${NAME:+fallback}`"
+          ],
+          "answer": 1,
+          "explanation": "`${NAME:-fallback}` tests for unset or empty and only produces the replacement text. `${NAME-fallback}` substitutes only when `NAME` is unset, so an empty variable stays empty. `${NAME:=fallback}` also substitutes but assigns the result to `NAME`, and `${NAME:+fallback}` does the opposite: it substitutes only when `NAME` is set and non-empty."
+        },
+        {
+          "id": "a04",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Substrings",
+          "prompt": "Given `s=abcdef`, what does `echo \"${s:1:3}\"` print?",
+          "options": [
+            "`bcd`",
+            "`abc`",
+            "`bc`",
+            "`def`"
+          ],
+          "answer": 0,
+          "explanation": "Substring expansion starts at offset 1 (the second character, `b`) and takes a length of 3, so the result is `bcd`. `${s:0:3}` would be `abc`, `${s:1}` would be the rest of the string, and `${s:3}` would start at `d`."
+        },
+        {
+          "id": "a05",
+          "type": "multi",
+          "marks": 2,
+          "topic": "Arrays",
+          "prompt": "Which statements about Bash arrays are correct? (Select all that apply.)",
+          "options": [
+            "`\"${arr[@]}\"` expands each element as a separate word, preserving spaces.",
+            "`${#arr[@]}` gives the number of elements in the array.",
+            "`\"${!arr[@]}\"` expands to the list of valid indices.",
+            "Unquoted `${arr[@]}` is just as safe as the quoted form for elements containing spaces.",
+            "`declare -A map` creates an indexed array."
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "`\"${arr[@]}\"` expands to one word per element, so elements containing spaces stay intact. `${#arr[@]}` is the number of elements and `\"${!arr[@]}\"` expands to the list of indices. Unquoted `${arr[@]}` is word-split and globbed exactly like unquoted scalars, so it is not safe for elements containing spaces. `declare -A` creates an associative (string-keyed) array; indexed arrays are the default."
+        },
+        {
+          "id": "a06",
+          "type": "truefalse",
+          "marks": 2,
+          "topic": "Functions and local",
+          "prompt": "A variable declared with `local` inside a function does not overwrite a global variable of the same name outside the function.",
+          "answer": true,
+          "explanation": "`local x` creates a new variable whose scope is the function (and functions it calls); when the function returns, the outer variable is visible again with its old value. Without `local`, assignment inside a function changes the global variable. `local` is only valid inside a function."
+        },
+        {
+          "id": "a07",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Conditionals",
+          "prompt": "Which condition correctly tests whether `id` consists of two uppercase letters followed by four digits in Bash?",
+          "options": [
+            "`[ \"$id\" =~ ^[A-Z]{2}[0-9]{4}$ ]`",
+            "`[[ $id =~ ^[A-Z]{2}[0-9]{4}$ ]]`",
+            "`[[ \"$id\" == ^[A-Z]{2}[0-9]{4}$ ]]`",
+            "`[ \"$id\" == \"??[0-9][0-9][0-9][0-9]\" ]`"
+          ],
+          "answer": 1,
+          "explanation": "The regex match operator `=~` exists only in `[[ ... ]]`, and the pattern must be unquoted so it is treated as a regular expression. `[ \"$id\" =~ ... ]` is a syntax error because `[` has no `=~` operator. `[[ \"$id\" == ... ]]` does pattern matching, where `[A-Z]{2}` is not the regex quantifier. Option D uses `?` globs, which match any single character rather than uppercase letters."
+        },
+        {
+          "id": "a08",
+          "type": "output",
+          "marks": 2,
+          "topic": "Arithmetic expansion",
+          "prompt": "What does this command print?",
+          "code": "x=7; echo \"$((x / 2)) $((x % 2))\"",
+          "codeLang": "bash",
+          "accept": [
+            "3 1"
+          ],
+          "placeholder": "two numbers",
+          "explanation": "`$(( ... ))` performs integer arithmetic. `7 / 2` truncates to 3 because both operands are integers, and `7 % 2` is the remainder 1. Both values are printed on one line separated by the single space in the echo arguments."
+        },
+        {
+          "id": "a09",
+          "type": "multi",
+          "marks": 2,
+          "topic": "Strict mode",
+          "prompt": "Which statements describe `set -euo pipefail` correctly? (Select all that apply.)",
+          "options": [
+            "`-e` exits on an unhandled failing command, but not when the failure is tested by `if`, `while`, `&&` or `||`.",
+            "`-u` makes expansion of an unset variable an error.",
+            "`-o pipefail` makes a pipeline return the status of its last non-zero stage.",
+            "`-e` always catches a failing command inside a command substitution, in every Bash version.",
+            "`-o pipefail` is on by default in Bash."
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "`set -e` exits when a command fails, unless the failure is being tested in an `if`, `while`, `until`, `&&` or `||` context. `set -u` treats expansion of an unset variable as an error (use `${var:-}` when unset is legitimate). `-o pipefail` makes a pipeline's status the last non-zero stage, so `grep ... | sort` fails when `grep` fails. `-e` does not reliably catch failures inside command substitution on older Bash versions, and pipefail is not the default."
+        },
+        {
+          "id": "a10",
+          "type": "truefalse",
+          "marks": 2,
+          "topic": "PIPESTATUS",
+          "prompt": "After `grep x file | sort`, `${PIPESTATUS[0]}` holds the exit status of `grep`, provided no other command has run in between.",
+          "answer": true,
+          "explanation": "`PIPESTATUS` is an array holding the exit status of each stage of the last foreground pipeline, so element 0 is `grep` and element 1 is `sort`. It is overwritten by the next command, including a simple assignment in some contexts, so save it first: `status=${PIPESTATUS[0]}`. With `pipefail`, `$?` would already reflect the failure."
+        },
+        {
+          "id": "a11",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Reading lines",
+          "prompt": "In `while IFS= read -r line; do ...; done < file`, why are `IFS=` and `-r` used?",
+          "options": [
+            "`IFS=` preserves leading and trailing whitespace, and `-r` keeps backslashes literal.",
+            "`IFS=` makes reading faster, and `-r` reverses the order of the lines.",
+            "`IFS=` splits the line into fields, and `-r` deletes carriage returns.",
+            "Both options are needed only to read a final line that has no newline."
+          ],
+          "answer": 0,
+          "explanation": "`IFS=` clears the internal field separator for the `read` command only, so leading and trailing whitespace is kept and no field splitting occurs. `-r` stops `read` from treating backslashes as escape characters, so a line ending in `\\` is not mangled. `read` already splits on `IFS` by default; neither option has anything to do with speed or sorting."
+        },
+        {
+          "id": "a12",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "getopts",
+          "prompt": "With `while getopts \":f:v\" opt; do ...; done`, what does the leading colon in the option string do?",
+          "options": [
+            "It makes `getopts` silent about errors and report them through `:` or `?` in `opt`, with details in `OPTARG`.",
+            "It makes every option require an argument.",
+            "It enables long options such as `--file`.",
+            "It stops parsing at the first non-option argument."
+          ],
+          "answer": 0,
+          "explanation": "A leading colon puts `getopts` in silent mode: instead of printing its own error messages, it sets `opt` to `:` when an option is missing its argument (with `OPTARG` holding the option letter) and to `?` for an unknown option (with `OPTARG` holding the bad letter), so the script can print its own usage and exit. In `\":f:v\"`, `f` and `v` are the accepted options and the colon after `f` means `f` takes an argument. `getopts` handles short options only; long options need a manual loop or `getopt`."
+        },
+        {
+          "id": "a13",
+          "type": "fill",
+          "marks": 2,
+          "topic": "Parameter expansion",
+          "prompt": "Given `path=/var/log/app.log`, write only the parameter expansion (not a whole command) that removes the shortest suffix matching `.*` from `path`, producing `/var/log/app`.",
+          "accept": [
+            "${path%.*}"
+          ],
+          "placeholder": "expansion",
+          "explanation": "`${path%.*}` removes the shortest suffix from the end that matches the glob `.*`, which is `.log`. In contrast `%%.*` removes the longest suffix and would strip `.log` as well only if there were more dots; `#*.` removes a prefix, and `${path%.log}` hard-codes the extension instead of using the pattern."
+        },
+        {
+          "id": "a14",
+          "type": "output",
+          "marks": 2,
+          "topic": "printf",
+          "prompt": "What does this command print?",
+          "code": "printf '%s-%02d\\n' item 7",
+          "codeLang": "bash",
+          "accept": [
+            "item-07"
+          ],
+          "placeholder": "output",
+          "explanation": "The format `'%s-%02d\\n'` is applied to the two arguments as many times as needed. `%s` prints `item`, `%02d` prints the integer 7 padded with a leading zero to width 2 (`07`), the literal hyphen is printed between them, and `\\n` ends the line."
+        },
+        {
+          "id": "a15",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Traps",
+          "prompt": "Which statement about `trap cleanup EXIT` in a Bash script is correct?",
+          "options": [
+            "`cleanup` runs when the script exits normally, after `exit`, or because of `set -e`, but not if the shell is killed with SIGKILL.",
+            "`cleanup` runs only when a command fails.",
+            "`cleanup` runs before every command in the script.",
+            "It replaces the default Ctrl+C handler automatically."
+          ],
+          "answer": 0,
+          "explanation": "An EXIT trap runs when the shell exits: at the end of the script, after an explicit `exit`, or when `set -e` terminates it. It also runs for exit statuses produced by traps that call `exit`. It does not run if the shell is terminated by SIGKILL, which cannot be caught. A separate `trap ... INT` or `trap ... TERM` is needed for those signals."
+        },
+        {
+          "id": "a16",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "JSON and jq",
+          "prompt": "`servers.json` contains `{\"servers\":[{\"host\":\"web1.example.com\",\"port\":80},{\"host\":\"db1.example.com\",\"port\":5432}]}`. Which command prints `db1.example.com`?",
+          "options": [
+            "`jq -r '.servers[1].host' servers.json`",
+            "`jq -r '.servers.1.host' servers.json`",
+            "`jq -r '.servers[0].host' servers.json`",
+            "`jq -r '.servers[1].port' servers.json`"
+          ],
+          "answer": 0,
+          "explanation": "The top-level object has a `servers` array; index 1 is the second element (`db1.example.com`), and `.host` selects that field. `-r` prints the raw string without JSON quotes. The other options either use invalid `.1` syntax, select the first server `web1.example.com`, or print the port 5432."
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "title": "Section B — Command output and syntax",
+      "kind": "objective",
+      "instructions": "Type the exact output or command. Each question is worth 3 marks.",
+      "questions": [
+        {
+          "id": "b01",
+          "type": "output",
+          "marks": 3,
+          "topic": "Suffix removal",
+          "prompt": "What does this command print?",
+          "code": "f=report.tar.gz; echo \"${f%.*}\"",
+          "codeLang": "bash",
+          "accept": [
+            "report.tar"
+          ],
+          "placeholder": "output",
+          "explanation": "`${f%.*}` removes the shortest suffix matching `.*` from the end of `report.tar.gz`. The shortest match is `.gz`, so the result is `report.tar`. Using `%%.*` would remove the longest match, `.tar.gz`, leaving `report`."
+        },
+        {
+          "id": "b02",
+          "type": "output",
+          "marks": 3,
+          "topic": "read into an array",
+          "prompt": "What does this command print?",
+          "code": "s='a:b:c'; IFS=: read -ra p <<< \"$s\"; echo \"${#p[@]} ${p[1]}\"",
+          "codeLang": "bash",
+          "accept": [
+            "3 b"
+          ],
+          "placeholder": "output",
+          "explanation": "`IFS=:` for `read` splits the input on colons. `-a p` stores the fields in the indexed array `p` as `a`, `b`, `c`, and `-r` keeps backslashes literal. `${#p[@]}` is the element count 3 and `p[1]` is the second element `b`, so the line is `3 b`. Without `IFS=:`, the whole string would be the single element `a:b:c` and the count would be 1."
+        },
+        {
+          "id": "b03",
+          "type": "fill",
+          "marks": 3,
+          "topic": "Port checks with nc",
+          "prompt": "Write a command that checks whether TCP port 443 on `example.com` accepts connections, without sending any application data. Use `nc`.",
+          "accept": [
+            "nc -z example.com 443",
+            "nc -zv example.com 443",
+            "nc -z -w 5 example.com 443",
+            "nc -z -w5 example.com 443",
+            "nc -zv -w 5 example.com 443",
+            "nc -z -v example.com 443"
+          ],
+          "placeholder": "command",
+          "explanation": "`nc -z host port` runs in zero-I/O mode: it attempts a TCP connection and exits immediately with status 0 if the port is open and non-zero otherwise. `-w 5` adds a five-second timeout so a filtered port does not hang, and `-v` adds diagnostic output on stderr. The exit status is what scripts test in `if nc -z ...; then`."
+        },
+        {
+          "id": "b04",
+          "type": "output",
+          "marks": 3,
+          "topic": "Global replacement",
+          "prompt": "What does this command print?",
+          "code": "row='CSE,85,IT,92'; echo \"${row//,/ }\"",
+          "codeLang": "bash",
+          "accept": [
+            "CSE 85 IT 92"
+          ],
+          "placeholder": "output",
+          "explanation": "`${row//,/ }` is global pattern replacement: every `,` in the value of `row` is replaced by a space, not just the first. So `CSE,85,IT,92` becomes `CSE 85 IT 92`. A single slash `${row/,/ }` would replace only the first comma, leaving `CSE 85,IT,92`."
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "title": "Section C — Applied objective questions",
+      "kind": "objective",
+      "instructions": "Read the scenario and choose or type the best answer. Each question is worth 4 marks.",
+      "questions": [
+        {
+          "id": "c01",
+          "type": "mcq",
+          "marks": 4,
+          "topic": "&& and failure handling",
+          "prompt": "A script contains the line `cd /srv/app && rm -rf build`, and `/srv/app` does not exist. The script does not use `set -e`. What happens?",
+          "options": [
+            "`rm -rf build` still runs in the original directory.",
+            "`cd` fails, `&&` short-circuits so `rm` does not run, and the compound command returns non-zero; the script continues because `set -e` is off.",
+            "The shell exits immediately because `&&` always aborts the script.",
+            "`rm` runs only after creating `/srv/app`."
+          ],
+          "answer": 1,
+          "explanation": "`cd /srv/app` fails, so `&&` short-circuits: `rm -rf build` is **not** executed, which prevents deleting a `build` directory in the wrong place. The compound command returns the non-zero status of `cd`. Without `set -e` the script continues with the next line, still in the old directory, so a later relative path could be dangerous; with `set -euo pipefail` it would exit right there."
+        },
+        {
+          "id": "c02",
+          "type": "output",
+          "marks": 4,
+          "topic": "CSV fields and awk",
+          "prompt": "The CSV row `a,\"b,c\",d` (one quoted field containing a comma) is piped into `awk -F ','`. What number does this command print?",
+          "code": "printf 'a,\"b,c\",d\\n' | awk -F ',' '{print NF}'",
+          "codeLang": "bash",
+          "accept": [
+            "4"
+          ],
+          "placeholder": "number",
+          "explanation": "`awk -F ','` splits on every comma and does not understand CSV quoting. The row `a,\"b,c\",d` has three commas, so it becomes four fields: `a`, `\"b`, `c\"`, `d`, and `NF` prints 4. A CSV parser that respects quotes would see three fields; scripts handling real CSV should use a proper parser or carefully validated input rather than raw `-F ','`."
+        },
+        {
+          "id": "c03",
+          "type": "mcq",
+          "marks": 4,
+          "topic": "curl for scripts",
+          "prompt": "Which command requests `https://example.com/health`, fails with a non-zero exit status on an HTTP 500, retries up to three times, and gives up on a request after 10 seconds?",
+          "options": [
+            "`curl -fsS --retry 3 --max-time 10 https://example.com/health`",
+            "`curl -s --retry 3 --max-time 10 https://example.com/health`",
+            "`curl -f --retry 3 https://example.com/health -o /dev/null`",
+            "`wget --retry 3 https://example.com/health`"
+          ],
+          "answer": 0,
+          "explanation": "`-f` (fail) makes curl exit non-zero on HTTP 4xx/5xx instead of treating the error page as success. `-sS` hides the progress meter but still prints error messages. `--retry 3` retries transient failures and `--max-time 10` caps each attempt. Omitting `-f` lets an HTTP 500 pass as success; omitting `--max-time` can hang a cron job; `wget` does not have the same flags and was not asked for."
+        },
+        {
+          "id": "c04",
+          "type": "mcq",
+          "marks": 4,
+          "topic": "Log parsing",
+          "prompt": "A failed-login line looks like `Dec 19 03:07:11 lab-server sshd[2351]: Failed password for invalid user admin from 203.0.113.9 port 55123 ssh2`. Which `awk` expression extracts the client IP from every `Failed password` line, whether or not the words `invalid user` are present?",
+          "code": "Dec 19 03:07:11 lab-server sshd[2351]: Failed password for invalid user admin from 203.0.113.9 port 55123 ssh2",
+          "codeLang": "text",
+          "options": [
+            "`$NF`",
+            "`$(NF-3)`",
+            "`$11`",
+            "`$3`"
+          ],
+          "answer": 1,
+          "explanation": "Count from the end: `ssh2`, port number, `port`, IP address. So the IP is the fourth field from the end, `$(NF-3)`, which adapts to extra words such as `invalid user`. `$NF` is `ssh2`, `$(NF-2)` is the word `port`, `$(NF-1)` is the port number, and `$11` is `admin` only when `invalid user` appears; `$3` is the timestamp."
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "title": "Section D — Written answers",
+      "kind": "written",
+      "instructions": "Answer on paper first. Model answers and marking points are revealed after you submit.",
+      "questions": [
+        {
+          "id": "d01",
+          "type": "written",
+          "marks": 8,
+          "topic": "Script arguments and getopts",
+          "prompt": "Write a complete Bash script `backup.sh` that accepts `-s SOURCE` and `-d DEST`, plus an optional `-v` flag. Requirements:\n- start with `#!/usr/bin/env bash` and strict mode;\n- print a usage line to standard error and exit with status 2 when an option is missing, unknown, or when SOURCE is missing or not a directory;\n- when valid, create DEST if needed, create `DEST/backup-<YYYY-MM-DD>.tar.gz` from SOURCE using `tar`, and print the archive path;\n- when `-v` is given, print a progress line to standard error.\n\nExplain what each exit status means and why every expansion is quoted.",
+          "modelAnswer": "```bash\n#!/usr/bin/env bash\nset -euo pipefail\n\nusage() {\n    printf 'usage: %s -s SOURCE -d DEST [-v]\\n' \"${0##*/}\" >&2\n}\n\nsrc=''\ndest=''\nverbose=0\n\nwhile getopts ':s:d:v' opt; do\n    case \"$opt\" in\n        s) src=$OPTARG ;;\n        d) dest=$OPTARG ;;\n        v) verbose=1 ;;\n        :) usage; exit 2 ;;\n        \\?) usage; exit 2 ;;\n    esac\ndone\nshift $((OPTIND - 1))\n\nif [[ -z $src || -z $dest ]]; then\n    usage\n    exit 2\nfi\nif [[ ! -d $src ]]; then\n    printf 'error: source is not a directory: %s\\n' \"$src\" >&2\n    exit 2\nfi\n\nmkdir -p -- \"$dest\"\nstamp=$(date +%F)\narchive=\"$dest/backup-$stamp.tar.gz\"\n\nif (( verbose )); then\n    printf 'archiving %s -> %s\\n' \"$src\" \"$archive\" >&2\nfi\n\ntar -czf \"$archive\" -C \"$src\" .\nprintf '%s\\n' \"$archive\"\n```\n\n- **Exit 0**: the archive was created.\n- **Exit 2**: usage or validation error (bad option, missing arguments, SOURCE not a directory). This is the conventional status for command-line misuse.\n- A non-zero status from `tar` propagates because of `set -e`.\n\n**Quoting.** `\"$src\"`, `\"$dest\"`, `\"$archive\"` and `\"$OPTARG\"` are double-quoted so spaces and glob characters in paths are not split or expanded. `--` ends option parsing for `mkdir` and `tar` options, so a path beginning with `-` is safe. The leading `:` in the `getopts` string makes it report errors silently so the script can call `usage` itself. `${0##*/}` strips the directory from `$0` to show just the script name. `$((OPTIND - 1))` shifts past the parsed options so remaining positional arguments are available in `\"$@\"`.\n",
+          "markingPoints": [
+            "Award 2 marks for the shebang `#!/usr/bin/env bash`, `set -euo pipefail`, and a `getopts` loop with the leading colon.",
+            "Award 2 marks for validating missing/unknown options, missing `-s`/`-d`, and SOURCE not a directory, with usage to stderr and exit 2.",
+            "Award 2 marks for creating DEST and the correctly named `tar -czf` archive with `-C` and `date +%F`.",
+            "Award 2 marks for verbose output to stderr and correct quoting/`--`, with exit statuses explained."
+          ]
+        },
+        {
+          "id": "d02",
+          "type": "written",
+          "marks": 8,
+          "topic": "Loops and safe file iteration",
+          "prompt": "**(a)** Write a script that reads `servers.txt` (one host name per line, with blank lines and `#` comments) into an indexed array, then prints each host preceded by its index.\n**(b)** Write a loop that prints `processing <path>` for every regular `*.log` file under `/var/tmp/lab`, including file names that contain spaces, and explain why `for f in $(find /var/tmp/lab -name '*.log'); do ...; done` is unsafe.",
+          "modelAnswer": "**(a) Reading into an array and printing with indices**\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\n\nmapfile -t hosts < <(grep -vE '^[[:space:]]*(#|$)' servers.txt)\n\nfor i in \"${!hosts[@]}\"; do\n    printf '%d %s\\n' \"$i\" \"${hosts[$i]}\"\ndone\n```\n\n`mapfile -t` reads one line per element and removes the trailing newline. `grep -vE` drops blank lines and comment lines first, using process substitution so the filtered input is read directly. `\"${!hosts[@]}\"` lists the valid indices and `\"${hosts[$i]}\"` keeps the host as one word.\n\nOn a system with Bash 3.2 (macOS), `mapfile` is unavailable; the portable equivalent is:\n\n```bash\nhosts=()\nwhile IFS= read -r line; do\n    [[ -n $line && $line != \\#* ]] && hosts+=(\"$line\")\ndone < servers.txt\n```\n\n**(b) Safe iteration with find**\n\n```bash\nwhile IFS= read -r -d '' file; do\n    printf 'processing %s\\n' \"$file\"\ndone < <(find /var/tmp/lab -type f -name '*.log' -print0)\n```\n\n`-print0` ends each name with a NUL byte, and `read -d ''` uses NUL as the delimiter, so spaces and newlines in names stay inside `$file`. `IFS=` prevents trimming. The process substitution feeds the loop, so the loop runs in the current shell.\n\n`for f in $(find ...)` is unsafe because command substitution splits the output on whitespace (and then expands glob characters). A file `my report.log` becomes two iterations, `my` and `report.log`, and a file name containing `*.log` can be expanded again. It also breaks on newlines in names. Never iterate over command output with `for`; use `-print0` with `while read`, or `find ... -exec ... {} +`.\n",
+          "markingPoints": [
+            "Award 2 marks for reading `servers.txt` into an array correctly (mapfile or while read loop).",
+            "Award 2 marks for filtering blank and comment lines and printing indices with quoted `\"${hosts[$i]}\"`.",
+            "Award 2 marks for the `find -print0` plus `while IFS= read -r -d ''` loop.",
+            "Award 2 marks for explaining word splitting, globbing and newline problems with `for f in $(find ...)`."
+          ]
+        },
+        {
+          "id": "d03",
+          "type": "written",
+          "marks": 8,
+          "topic": "Functions, return status and libraries",
+          "prompt": "**(a)** Write a function `to_upper` that prints its argument converted to uppercase, and a function `is_number` that succeeds if its argument is a non-empty string of digits and fails otherwise, without printing anything. Explain the difference between `return` and printing to standard output.\n**(b)** Write a recursive function `factorial` that uses `local` and prints the factorial of its argument. Show how a caller captures the result and how it tests failure.\n**(c)** Put the functions in a library `lib/text.sh` and show how another script loads and uses them.",
+          "modelAnswer": "**(a) Printing versus returning a status**\n\n```bash\nto_upper() {\n    printf '%s\\n' \"${1^^}\"\n}\n\nis_number() {\n    [[ $1 =~ ^[0-9]+$ ]]\n}\n```\n\n`return N` sets the function's **exit status** (`0` success, non-zero failure); it cannot return a string. Data is sent to the caller through standard output, captured with `$(...)`. `is_number` is used directly in an `if`:\n\n```bash\nif is_number \"$count\"; then\n    printf '%s is a number\\n' \"$count\"\nfi\n```\n\n`${1^^}` needs Bash 4. On Bash 3.2 use `printf '%s\\n' \"$1\" | tr '[:lower:]' '[:upper:]'`.\n\n**(b) Recursion with `local`**\n\n```bash\nfactorial() {\n    local n=$1\n    if (( n < 0 )); then\n        return 1\n    fi\n    if (( n <= 1 )); then\n        printf '1\\n'\n        return 0\n    fi\n    local sub\n    sub=$(factorial $((n - 1))) || return 1\n    printf '%d\\n' $((n * sub))\n}\n\nif result=$(factorial 5); then\n    printf '5! = %s\\n' \"$result\"   # 5! = 120\nelse\n    printf 'factorial failed\\n' >&2\nfi\n```\n\n`local n` and `local sub` keep each recursive call's values separate. The argument is validated as a number by the caller or inside the function. `$((n * sub))` uses the captured text as an integer. If the function returns non-zero, the `|| return 1` propagates the failure.\n\n**(c) A sourced library**\n\n`lib/text.sh` contains only function definitions (and `set`-independent code), no top-level action. The consumer script uses:\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\nsource \"$(dirname \"$0\")/lib/text.sh\"\n\nname=$(to_upper \"amit\")\nprintf 'Hello, %s\\n' \"$name\"\n```\n\n`source` (or `.`) reads the file in the current shell, so the functions become available. Locate the library relative to the script with `\"$(dirname \"$0\")\"`, not the current directory, so the script works from anywhere.\n",
+          "markingPoints": [
+            "Award 2 marks for `to_upper` printing via stdout and `is_number` returning a status without output.",
+            "Award 2 marks for explaining `return` status versus `$(...)` capture of stdout.",
+            "Award 2 marks for the recursive `factorial` with `local` and correct arithmetic.",
+            "Award 2 marks for a sourced library loaded relative to the script and a caller capturing and testing the result."
+          ]
+        },
+        {
+          "id": "d04",
+          "type": "written",
+          "marks": 8,
+          "topic": "Traps, cleanup and strict mode",
+          "prompt": "Write a script that:\n- creates a private temporary directory with `mktemp -d`;\n- installs an `EXIT` trap that removes the directory, and traps that exit with status 130 on `INT` and 143 on `TERM`;\n- copies `input.txt` into the temporary directory and runs a placeholder command that may fail;\n- on an error, prints the failing line number and command to standard error and exits non-zero.\n\nThen explain what `set -E` and `trap ... ERR` add, why `mktemp -d` is safer than a fixed name such as `/tmp/backup-work`, and why `\"$tmp\"` must be quoted in `rm -rf`.",
+          "modelAnswer": "```bash\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\ntmp=''\n\ncleanup() {\n    local status=$?\n    if [[ -n $tmp && -d $tmp ]]; then\n        rm -rf -- \"$tmp\"\n    fi\n    return \"$status\"\n}\n\non_err() {\n    printf 'error: line %s failed: %s\\n' \"$1\" \"$2\" >&2\n}\n\ntrap cleanup EXIT\ntrap 'exit 130' INT\ntrap 'exit 143' TERM\ntrap 'on_err \"$LINENO\" \"$BASH_COMMAND\"' ERR\n\ntmp=$(mktemp -d)\nprintf 'temporary directory: %s\\n' \"$tmp\" >&2\n\ncp -- input.txt \"$tmp/input.txt\"\n\n# ... work that may fail ...\n```\n\n**How it works**\n\n- `mktemp -d` creates a new directory with a random suffix and mode `700`. A fixed name can already exist (possibly as a symlink planted by another user), can collide when two runs start together, and is world-readable. Check the exit status: `tmp=$(mktemp -d)` under `set -e` aborts if creation fails.\n- `cleanup` captures `$?` first, removes the directory only if it was created, and returns the original status. The trap runs on normal exit, on `exit`, and when `set -e` aborts the script.\n- `trap 'exit 130' INT` and `trap 'exit 143' TERM` convert Ctrl+C and `kill` into explicit exit statuses, which is the shell convention 128+signal (SIGINT=2, SIGTERM=15). The EXIT trap then runs and still cleans up.\n- `set -E` makes the `ERR` trap (and `set -e` behaviour) inherited by shell functions, command substitutions and subshells; without it, a failure deep inside a function may not fire the trap.\n- With `set -e`, if `cp` fails, the shell exits, the `ERR` trap prints the line and command, and the `EXIT` trap removes the directory. Note that the `ERR` trap does not fire for commands whose failure is tested by `if`, `while`, `&&` or `||`, just like `set -e`.\n\n**Quoting `\"$tmp\"`**\n\nIf the path ever contained spaces or glob characters, unquoted `$tmp` would be split into several arguments or expanded as a pattern, and `rm -rf` could target the wrong path. Quoting keeps it a single argument; `--` ensures a path beginning with `-` is not parsed as an option. `rm -rf \"\"` would be harmless, but with a variable that is unexpectedly empty or contains `/` the consequences are severe, so validate it came from `mktemp`.\n",
+          "markingPoints": [
+            "Award 2 marks for `mktemp -d` and an EXIT trap that removes the directory only when it exists.",
+            "Award 2 marks for INT and TERM traps exiting with 130 and 143, and the ERR trap printing `LINENO` and `BASH_COMMAND`.",
+            "Award 2 marks for explaining `set -E` inheritance of ERR into functions/subshells and the `$?`-preserving cleanup.",
+            "Award 2 marks for explaining mktemp uniqueness/mode 700/symlink safety and the need to quote the path and use `--`."
+          ]
+        },
+        {
+          "id": "d05",
+          "type": "written",
+          "marks": 8,
+          "topic": "Log analysis, integrity and health checks",
+          "prompt": "Write a defensive Bash script that does three things:\n**(a)** reads `auth.log` (passed as `$1`, defaulting to `auth.log`) and prints the three IP addresses with the most `Failed password` lines, each as a count followed by the address;\n**(b)** verifies `backup.tar.gz` against `backup.tar.gz.sha256` and exits non-zero if verification fails;\n**(c)** requests `https://example.com/health` with `curl`, prints the HTTP status code, and exits non-zero on any non-2xx response or network failure.\n\nExplain how you made the script defensive and why each validation matters.",
+          "modelAnswer": "```bash\n#!/usr/bin/env bash\nset -euo pipefail\n\nlog=${1:-auth.log}\nif [[ ! -r $log ]]; then\n    printf 'error: cannot read log file: %s\\n' \"$log\" >&2\n    exit 1\nfi\n\n# (a) top three failed-login source addresses\nawk '\n    /Failed password/ {\n        for (i = 1; i <= NF; i++) {\n            if ($i == \"from\") {\n                print $(i + 1)\n                break\n            }\n        }\n    }\n' \"$log\" | sort | uniq -c | sort -k1,1nr -k2,2 | head -n 3\n\n# (b) integrity check\nif [[ ! -r backup.tar.gz.sha256 ]]; then\n    printf 'error: checksum file is missing\\n' >&2\n    exit 1\nfi\nif ! sha256sum -c --status backup.tar.gz.sha256; then\n    printf 'error: checksum verification failed for backup.tar.gz\\n' >&2\n    exit 1\nfi\nprintf 'checksum OK\\n'\n\n# (c) health endpoint\nurl='https://example.com/health'\nstatus=''\nif ! status=$(curl -fsS --retry 2 --max-time 5 -o /dev/null -w '%{http_code}' \"$url\"); then\n    printf 'error: health check failed for %s (HTTP %s)\\n' \"$url\" \"${status:-000}\" >&2\n    exit 1\nfi\nprintf 'HTTP %s\\n' \"$status\"\n```\n\n**(a) Log analysis**\n\nOn a line such as `Dec 19 03:07:11 lab-server sshd[2351]: Failed password for invalid user admin from 203.0.113.9 port 55123 ssh2`, `awk` first requires `Failed password`, then prints the field after `from`. Searching for `from` instead of a fixed field number handles lines with and without the extra `invalid user` words. `sort` groups equal addresses, `uniq -c` counts each, `sort -k1,1nr -k2,2` orders by descending count with an address tie-break, and `head -n 3` keeps three. The input is data only; it is never evaluated or passed to `eval`.\n\n**(b) Integrity**\n\nA SHA-256 checksum file has lines of the form `<64 hex digits>  backup.tar.gz`. `sha256sum -c` recomputes the hash and compares it; `--status` suppresses per-file output and the exit status carries the result. The script checks that the checksum file itself is readable first, and reports to stderr before exiting 1.\n\n**(c) Health check**\n\n`curl -fsS` makes HTTP 4xx/5xx responses and transport errors fail with a non-zero status, while `-sS` keeps errors on stderr and hides the progress meter; `-o /dev/null` discards the body; `-w '%{http_code}'` writes the response code, captured by `$(...)`. `--retry 2` retries transient failures and `--max-time 5` prevents a hanging cron job. If `curl` fails, the `if !` branch reports the failure and exits 1.\n\n**Defensive habits**\n\n- Quote every expansion (`\"$log\"`, `\"$url\"`) and use `${var:-default}` so a missing argument cannot turn into an empty filename.\n- Validate inputs (`-r`, `-d`) before acting; fail with a clear message on stderr and a non-zero status.\n- Use `set -euo pipefail` so failures are not silently ignored, and never write `eval` or pipe downloaded content into `sh`.\n- Keep the script local and read-only where possible; it does not download and execute code or delete files based on log contents.\n- Prefer tools that emit machine-readable output (`sha256sum -c`, `curl -w`, `jq`) and test their exit status rather than scraping messages.\n",
+          "markingPoints": [
+            "Award 2 marks for extracting the field after `from` only on `Failed password` lines and producing count + IP sorted descending, limited to 3.",
+            "Award 2 marks for `sha256sum -c` (or `-c --status`) with exit-status handling and a readable checksum file check.",
+            "Award 2 marks for `curl -fsS --retry --max-time -w '%{http_code}'` and non-zero handling on failure, printing the status on success.",
+            "Award 2 marks for defensive details: `set -euo pipefail`, quoted expansions, input validation, error messages to stderr, no `eval` on log data."
+          ]
+        }
+      ]
+    }
+  ]
+}

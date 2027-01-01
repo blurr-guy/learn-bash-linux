@@ -1,0 +1,45 @@
+{
+  "id": "36-c-memory-management",
+  "num": 36,
+  "part": "C",
+  "title": "C Memory Management",
+  "tagline": "Use stack and heap storage correctly with malloc, calloc, realloc and free; build dynamic arrays and strings and catch memory bugs with sanitizers.",
+  "level": "Intermediate",
+  "minutes": 65,
+  "prerequisites": [
+    "34-c-vi-and-gcc"
+  ],
+  "objectives": [
+    "Distinguish automatic, static and heap storage durations and pointer lifetimes.",
+    "Allocate, resize and free memory safely with malloc, calloc, realloc and free.",
+    "Allocate and manipulate NUL-terminated strings without buffer overflows.",
+    "Build dynamic arrays of structs with count and capacity and sort them with qsort.",
+    "Recognise common memory errors and use AddressSanitizer and UBSan during testing."
+  ],
+  "sections": [
+    {
+      "file": "01-stack-and-heap.md",
+      "title": "Stack, Static Storage and the Heap"
+    },
+    {
+      "file": "02-malloc-calloc-realloc.md",
+      "title": "malloc, calloc, realloc and free"
+    },
+    {
+      "file": "03-strings-and-buffers.md",
+      "title": "C Strings and Safe Heap Buffers"
+    },
+    {
+      "file": "04-structs-and-dynamic-arrays.md",
+      "title": "Structs and Dynamically Growing Arrays"
+    },
+    {
+      "file": "05-memory-errors-and-sanitizers.md",
+      "title": "Memory Errors and Sanitizers"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

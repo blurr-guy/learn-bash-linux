@@ -1,0 +1,135 @@
+{
+  "module": "06-streams-and-redirection",
+  "title": "Streams and Redirection — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "Streams",
+      "prompt": "Which file descriptor pair is correct?",
+      "options": [
+        "0 = stdout, 1 = stdin, 2 = stderr",
+        "0 = stdin, 1 = stdout, 2 = stderr",
+        "0 = stderr, 1 = stdout, 2 = stdin",
+        "1 = stdin, 2 = stdout, 3 = stderr"
+      ],
+      "answer": 1,
+      "explanation": "Every process starts with fd 0 for standard input, fd 1 for standard output and fd 2 for standard error."
+    },
+    {
+      "id": "q02",
+      "type": "mcq",
+      "topic": "Redirection",
+      "prompt": "`cmd > out.txt` is run when `out.txt` already contains 10 lines. What does the file contain afterwards?",
+      "options": [
+        "The old 10 lines plus the new output",
+        "Only the new output",
+        "Nothing; the command refuses to run",
+        "The new output followed by the old lines"
+      ],
+      "answer": 1,
+      "explanation": "`>` creates the file or truncates it to zero length before the command starts. `>>` is the append operator."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "Ordering",
+      "prompt": "`cmd 2>&1 > out.txt` sends both stdout and stderr to `out.txt`.",
+      "answer": false,
+      "explanation": "Redirections apply left to right. `2>&1` first makes fd 2 point where fd 1 currently points (the terminal); then fd 1 is sent to `out.txt`. Errors still reach the terminal. Use `cmd > out.txt 2>&1`."
+    },
+    {
+      "id": "q04",
+      "type": "mcq",
+      "topic": "Stderr",
+      "prompt": "What does `grep -r pattern /etc 2>/dev/null` accomplish?",
+      "options": [
+        "It discards matches",
+        "It hides permission error messages while keeping matches",
+        "It sends matches to /dev/null",
+        "It causes grep to exit 0 when nothing matches"
+      ],
+      "answer": 1,
+      "explanation": "Only fd 2 is redirected to /dev/null. Matches on stdout are unaffected and the exit status still reflects whether matches were found."
+    },
+    {
+      "id": "q05",
+      "type": "fill",
+      "topic": "Here-documents",
+      "prompt": "Which delimiter form stops the shell expanding `$USER` inside a here-document: `<<EOF` or `<<'EOF'`?",
+      "accept": [
+        "<<'EOF'",
+        "quoted",
+        "'EOF'"
+      ],
+      "explanation": "Quoting any part of the delimiter disables parameter expansion, command substitution and backslash escapes in the body."
+    },
+    {
+      "id": "q06",
+      "type": "truefalse",
+      "topic": "Appending",
+      "prompt": "`>>` creates the file if it does not exist.",
+      "answer": true,
+      "explanation": "Both `>` and `>>` create a missing file; they differ only in what they do to an existing one."
+    },
+    {
+      "id": "q07",
+      "type": "mcq",
+      "topic": "Here-strings",
+      "prompt": "What does `cat <<< \"hello\"` print?",
+      "options": [
+        "hello with no newline",
+        "hello followed by a newline",
+        "a literal `<<<` line",
+        "nothing"
+      ],
+      "answer": 1,
+      "explanation": "A here-string feeds the word plus a terminating newline to stdin of the command."
+    },
+    {
+      "id": "q08",
+      "type": "multi",
+      "topic": "tee",
+      "prompt": "Which statements about `cmd | tee log.txt` are true? Select all that apply.",
+      "options": [
+        "stdout still appears on the terminal",
+        "`log.txt` receives a copy of stdout",
+        "stderr is also copied into `log.txt`",
+        "`tee -a log.txt` appends instead of overwriting"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "`tee` duplicates stdin to stdout and to each named file. It does not merge stderr; redirect `2>&1` before the pipe if both are wanted. `-a` appends."
+    },
+    {
+      "id": "q09",
+      "type": "order",
+      "topic": "Redirection order",
+      "prompt": "Put the steps of `cmd > out.txt 2>&1` in the order the shell performs them.",
+      "items": [
+        "Open out.txt for writing (create or truncate) and attach it to fd 1",
+        "Duplicate fd 1 onto fd 2, so both descriptors point at out.txt",
+        "Start cmd with fd 0 inherited, fd 1 and fd 2 pointing at out.txt",
+        "When cmd exits, close the descriptors and return its exit status"
+      ],
+      "explanation": "Left-to-right processing is the whole rule: the `2>&1` duplication sees fd 1 already pointing at `out.txt`."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "printf",
+      "prompt": "Why is `printf '%s\\n' \"$name\"` preferred over `echo \"$name\"` for arbitrary data?",
+      "options": [
+        "printf is always faster",
+        "printf does not interpret a leading -n or backslash escapes in the data",
+        "echo cannot print empty lines",
+        "printf writes to stderr by default"
+      ],
+      "answer": 1,
+      "explanation": "echo implementations differ on flags and escapes; printf uses a fixed format where `%s` prints the argument literally."
+    }
+  ]
+}

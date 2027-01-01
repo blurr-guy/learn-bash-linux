@@ -1,0 +1,20 @@
+{
+  "id": "25-arrays/ex03",
+  "num": 3,
+  "title": "Split a comma field line",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `csv-fields.sh LINE` that splits LINE on commas and prints `count=<N>` followed by `i=<field>` for each field with 1-based i, preserving empty fields and spaces exactly. A trailing comma creates a final empty field. With no arguments print `usage: csv-fields.sh LINE` on stderr and exit 2. An empty LINE prints `count=0`.",
+  "requirements": [
+    "Consecutive commas produce empty fields; spaces in fields are preserved.",
+    "A trailing comma adds an empty final field.",
+    "Empty LINE reports count=0; missing argument exits 2 with usage."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1`; if `[ -z \"$1\" ]`, print count=0 and exit.",
+    "Use `IFS=, read -r -a fields <<< \"$1\"`.",
+    "Print each with `printf '%d=%s\\n' \"$((i + 1))\" \"${fields[$i]}\"`."
+  ],
+  "solution_explanation": "`IFS=, read -r -a` splits on each comma and keeps internal empty fields; appending one sentinel comma preserves a trailing empty field because read discards a final empty field at end of input. The explicit empty input check gives the documented zero-field result."
+}

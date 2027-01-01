@@ -1,0 +1,20 @@
+{
+  "id": "13-processes-and-jobs/ex05",
+  "num": 5,
+  "title": "Parallel exit-code queue",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `job-queue.sh QUEUE` that reads lines `name code` from QUEUE (code 0–255), starts all jobs in the background at once, each running `bash -c \"exit code\"`, then waits for all of them and reports results **in input order**: `name=<name> checked=<yes>` followed by final line `total=<N> failed=<F>` where F counts non-zero exit codes. Blank lines and lines starting with `#` are ignored. Exit 0. Wrong usage prints `usage: job-queue.sh QUEUE` on stderr and exit 2; unreadable file prints `job-queue.sh: cannot read: <FILE>` on stderr and exit 1. A malformed non-comment line prints `job-queue.sh: bad line <N>: <line>` on stderr and exits 1 before launching anything.",
+  "requirements": [
+    "Every valid job runs in the background and is waited for; output lines follow input order, not finish order.",
+    "The final `total` and `failed` counts include all data lines; exit code is 0 even when some jobs fail.",
+    "Blank/comment lines are skipped; bad line exits 1 with line number and no jobs launched; usage 2; unreadable 1."
+  ],
+  "fixtures": [],
+  "hints": [
+    "First pass: validate every line and load names/codes into arrays; abort before launching if bad.",
+    "Second pass: start each `bash -c \"exit ${codes[i]}\" &` and store PIDs in an array.",
+    "Third pass: `wait \"${pids[i]}\"` capturing each status, print result, count failures; print totals."
+  ],
+  "solution_explanation": "Validating in a separate first loop guarantees no job starts on bad input. Arrays keep names, codes and PIDs aligned by input index. Waiting each PID in input order makes output deterministic regardless of which child finishes first."
+}

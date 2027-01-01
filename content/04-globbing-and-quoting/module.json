@@ -1,0 +1,47 @@
+{
+  "id": "04-globbing-and-quoting",
+  "num": 4,
+  "part": "A",
+  "title": "Globbing and Quoting",
+  "tagline": "Let the shell expand patterns and protect your words: *, ?, [ ], { }, and the three quoting styles.",
+  "level": "Beginner",
+  "minutes": 40,
+  "prerequisites": [
+    "02-filesystem-and-paths",
+    "03-files-inodes-and-links"
+  ],
+  "objectives": [
+    "Expand * , ? and bracket expressions to match filenames and predict the sorted results.",
+    "Use brace expansion and extglobs to generate names and richer patterns.",
+    "Choose single quotes, double quotes or backslash escaping to control expansion.",
+    "Explain Bash expansion order, word splitting and the special behaviour of \"$@\" and \"$*\".",
+    "Handle spaces, leading dashes, newlines and glob characters in filenames safely.",
+    "Avoid the classic quoting and globbing mistakes in scripts."
+  ],
+  "sections": [
+    {
+      "file": "01-wildcards-and-globs.md",
+      "title": "Wildcards: *, ?, and Character Classes"
+    },
+    {
+      "file": "02-brace-expansion-and-extglobs.md",
+      "title": "Brace Expansion and Extended Globs"
+    },
+    {
+      "file": "03-quoting-and-escaping.md",
+      "title": "Single Quotes, Double Quotes, and Backslash"
+    },
+    {
+      "file": "04-word-splitting-and-glob-expansion-order.md",
+      "title": "Expansion Order and Word Splitting"
+    },
+    {
+      "file": "05-special-filenames.md",
+      "title": "Handling Spaces, Dashes, Newlines, and Other Hostile Names"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

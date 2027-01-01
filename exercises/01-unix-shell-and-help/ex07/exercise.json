@@ -1,0 +1,21 @@
+{
+  "id": "01-unix-shell-and-help/ex07",
+  "num": 7,
+  "title": "One-line introduction",
+  "difficulty": "Challenge",
+  "minutes": 10,
+  "prompt": "Combine identity, machine information and quoting into a single line — the kind of status line you might print in a welcome banner or a log header.\n\nYour script must print **exactly one line** in this format:\n\n```text\n<username>@<hostname> (<kernel>)\n```\n\nOn the machine where the lab was written that is `student@unix-lab (Linux)`; on your machine the three values will be your own. Everything must be filled in at run time with **command substitution** inside **one `echo` command** — no helper variables, no hard-coded names.",
+  "requirements": [
+    "Print exactly one line and nothing else, with no leading or trailing spaces.",
+    "The line has the shape `username@hostname (kernel)` — for example `student@unix-lab (Linux)`.",
+    "Build the line with command substitution `$(...)` for the username (`whoami`), the host name (`hostname`) and the kernel name (`uname -s`).",
+    "Use a single `echo` command; do not hard-code your username, host or kernel."
+  ],
+  "fixtures": [],
+  "hints": [
+    "You need three command outputs: your username (`whoami`), the machine's network name (`hostname`) and the kernel name (`uname -s`). Look at how they are joined: an `@` between the first two, and a space with parentheses before the third.",
+    "`$(command)` runs a command and puts its output straight into the line. Start by testing `echo \"$(whoami)@$(hostname)\"` in your terminal, then add the parenthesised kernel.",
+    "The complete pattern is `echo \"$(whoami)@$(hostname) ($(uname -s))\"` — one pair of double quotes, three command substitutions, and the literal `@`, space, `(` and `)` in between."
+  ],
+  "solution_explanation": "The shell runs the three command substitutions before `echo` runs, turning the single quoted argument into `user@host (Kernel)`. Because all three values come from commands at run time, the script produces the right line on any machine and for any user. The checker compares the line with the values reported by `whoami`, `hostname` and `uname -s` in the scratch environment and confirms the script uses command substitution."
+}

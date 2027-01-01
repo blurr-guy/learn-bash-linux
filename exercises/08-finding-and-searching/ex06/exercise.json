@@ -1,0 +1,23 @@
+{
+  "id": "08-finding-and-searching/ex06",
+  "num": 6,
+  "title": "Recursive search tool",
+  "difficulty": "Challenge",
+  "minutes": 15,
+  "prompt": "Build a small, safe replacement for `grep -r` that searches only text-like files, skips `tmp` directories, handles awkward file names, and reports how many lines matched.\n\nUsage:\n\n```text\n./answer.sh PATTERN [DIR]\n```\n\n- `PATTERN` is a basic regular expression passed to `grep` (it may contain spaces or start with a dash).\n- `DIR` is the directory to search; if omitted, use `.`.\n- Search recursively for **regular files** whose names end in exactly `.txt`, `.md`, `.log` or `.sh` (case-sensitive), skipping any directory named `tmp`.\n- Print every matching line as `path:line:text`, then print one final line `matches=<n>` where `<n>` is the number of matching lines. Sort the matching lines in byte order before printing them (the checker runs in the C locale).\n- Exit `0` if at least one line matched, `1` if there were no matches (still printing `matches=0`), and `2` for a usage error or when `DIR` is not a directory (printing a short message to standard error and nothing to standard output).\n\nExample of the expected format for `./answer.sh report names`:\n\n```text\nnames/old reports/2025/q1.txt:1:q1 report\nnames/old reports/2025/q2.txt:1:q2 report\nnames/report final v2.txt:1:final report, version 2\nnames/report final.txt:1:final report\nmatches=4\n```",
+  "requirements": [
+    "Accept one or two arguments: PATTERN and an optional DIR (default `.`). Exit 2 with a message on stderr and no stdout for zero arguments, more than two arguments, or a DIR that is not a directory.",
+    "Find only regular files ending in `.txt`, `.md`, `.log` or `.sh` (case-sensitive) and prune any directory named `tmp` so it is not descended into.",
+    "Use a NUL-safe pipeline (`find ... -print0` with `xargs -0 -r`, or an equivalent NUL-safe mechanism) so file names with spaces work correctly.",
+    "Pass PATTERN to `grep -Hn -e` so it is treated as a basic regular expression and names starting with a dash are safe; do not let grep print errors to stderr.",
+    "Print sorted `path:line:text` matches followed by `matches=<n>`. With no matches print only `matches=0` and exit 1.",
+    "Exit 0 when at least one line matched, write nothing to standard error on valid runs."
+  ],
+  "fixtures": ["names", "fakefs"],
+  "hints": [
+    "Validate arguments first. For the search itself, build a `find \"$dir\"` expression that prunes `tmp`: `find \"$dir\" -name tmp -type d -prune -o -type f \\( -name '*.txt' -o -name '*.md' -o -name '*.log' -o -name '*.sh' \\) -print0`. Remember to quote \"$dir\" and the name patterns.",
+    "Pipe the NUL stream through `sort -z` and into `xargs -0 -r grep -Hn -e \"$pattern\" --`, then sort the output again with `LC_ALL=C sort` so the mixed file order becomes byte order. Capture the output in a variable (with `|| true`) so you can both print it and count its lines.",
+    "Count with `if [ -n \"$output\" ]; then printf '%s\\n' \"$output\"; count=$(printf '%s\\n' \"$output\" | wc -l); else count=0; fi`. Print `matches=$count`; exit 0 when `count` is greater than 0 and exit 1 otherwise. For a missing directory, `[ -d \"$dir\" ]` lets you exit 2 before searching."
+  ],
+  "solution_explanation": "The script validates its arguments, builds a pruned `find` expression restricted to the four extensions, emits NUL-separated paths, sorts them NUL-safely, and feeds them to `grep -Hn -e` through `xargs -0 -r`. The captured output is sorted in the C locale and printed, then counted to produce `matches=<n>` and the grep-like exit status. The checker runs it on `names` with `report` (space-containing paths), on `fakefs` with `ERROR`, on a non-matching pattern (expecting exit 1 and `matches=0`), and with no arguments (expecting exit 2), and it inspects the answer for the NUL-safe pipeline."
+}

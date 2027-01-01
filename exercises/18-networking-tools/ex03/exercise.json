@@ -1,0 +1,20 @@
+{
+  "id": "18-networking-tools/ex03",
+  "num": 3,
+  "title": "Listening sockets from an ss listing",
+  "difficulty": "Medium",
+  "minutes": 9,
+  "prompt": "Write a script that reads an `ss`-style table from stdin and prints one line per listening socket.\n\nThe header is the first line; data rows look like:\n\n```text\nNetid State  Local Address:Port  Peer Address:Port Process\ntcp   LISTEN 0.0.0.0:22          0.0.0.0:*\ntcp   ESTAB  192.0.2.10:22       198.51.100.20:5555\nudp   UNCONN 0.0.0.0:68          0.0.0.0:*\ntcp   LISTEN [::]:443            [::]:*\n```\n\nFor each row whose State is `LISTEN`, print `<Netid> <port> <State>`, where `<port>` is the part after the last colon of the local address. Keep input order. Ignore all non-LISTEN rows. Empty input or header-only input prints nothing and exits 0.",
+  "requirements": [
+    "Each LISTEN row produces one line `Netid port LISTEN` in input order.",
+    "The port is extracted from the local address even for bracketed IPv6 like `[::]:443`.",
+    "Non-LISTEN rows are skipped; header-only input prints nothing."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Skip the header with `NR > 1` and test `$2 == \"LISTEN\"`.",
+    "In the local address column ($3), use `split($3, a, \":\")` and take `a[n]` where `n` is the returned count.",
+    "Print with awk `printf \"%s %s %s\\n\", $1, a[n], $2`."
+  ],
+  "solution_explanation": "Column 3 holds the local address; splitting it on `:` and taking the final piece works for IPv4 (`127.0.0.1:631`), IPv6 (`[::]:443`) and wildcard addresses. Filtering on column 2 (`LISTEN`) removes established sessions and UDP UNCONN rows."
+}

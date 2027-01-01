@@ -1,0 +1,20 @@
+{
+  "id": "30-script-safety-and-style/ex05",
+  "num": 5,
+  "title": "Safe config validator",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `validate-config.sh FILE` that validates a simple `key=value` configuration file without ever evaluating its contents. Read lines preserving content; skip empty lines and lines whose first character is `#`. Every other line must contain `=`, have a key matching `^[A-Za-z_][A-Za-z0-9_]*$`, and a value matching `^[A-Za-z0-9_./:-]*$` (empty value allowed). On the first invalid line print `validate-config.sh: bad line <line-number>: <raw line>` on stderr and exit 2 with no stdout. If FILE is missing, not a regular file or unreadable print `validate-config.sh: cannot read: <FILE>` on stderr and exit 1 with no stdout; wrong argument count prints `usage: validate-config.sh FILE` on stderr and exits 2. On success store entries in an associative array (later duplicate keys overwrite earlier values), print the final `KEY=VALUE` lines sorted by key in C byte order, then `count=<number of distinct keys>`. A file with no entries prints only `count=0` and exits 0. Output temporary files must be created with `mktemp` and removed by a trap.",
+  "requirements": [
+    "Valid lines are reported sorted by key with duplicate keys collapsed to the last value; blank and comment lines are ignored.",
+    "Injecting shell syntax such as `$(...)`, backticks, spaces or semicolons in a value reports the exact bad line number and raw text.",
+    "CRLF endings produce a bad line because the carriage return is not a legal value character; empty files print count=0; missing file exits 1."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and readability, then create `tmp=$(mktemp)` with `trap 'rm -f -- \"$tmp\"' EXIT`.",
+    "Loop with `while IFS= read -r line || [ -n \"$line\" ]`, increment a line counter, skip `[ -z \"$line\" ] || [[ $line == \\#* ]]`, then check `[[ $line == *=* ]]` before splitting `key=${line%%=*}` and `val=${line#*=}`.",
+    "Validate key with the identifier regex and value with `^[A-Za-z0-9_./:-]*$`; assign `seen[\"$key\"]=$val`. At the end print `${!seen[@]}` entries through `LC_ALL=C sort > \"$tmp\"`, `cat \"$tmp\"`, and count lines."
+  ],
+  "solution_explanation": "Reading with `IFS=` and `-r` preserves every character for exact validation, and the allow-list regexes reject metacharacters outright, so the file is only ever parsed as data. Skipping comments explicitly matches the specification (only `#` in column one), and an associative array gives last-value-wins deduplication whose keys are sorted deterministically through a temporary file."
+}

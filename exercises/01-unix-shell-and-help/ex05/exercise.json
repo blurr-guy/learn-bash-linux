@@ -1,0 +1,21 @@
+{
+  "id": "01-unix-shell-and-help/ex05",
+  "num": 5,
+  "title": "Date translator",
+  "difficulty": "Hard",
+  "minutes": 12,
+  "prompt": "The same moment in time can be written in many ways. Scripts that compare timestamps or name log files need to convert between them reliably, so this exercise asks your script to describe one fixed moment — **19 December 2026, 00:00:00 UTC** — in four forms:\n\n```text\nweekday: Saturday\nday-of-year: 353\nepoch: 1797638400\niso-week: 2026-W51\n```\n\nAll four values must be computed by `date` from the fixed timestamp, not typed in by hand, and the answer must not change if the computer's time zone or clock changes.",
+  "requirements": [
+    "Print exactly four lines with the labels `weekday:`, `day-of-year:`, `epoch:` and `iso-week:`, in that order.",
+    "Use GNU `date -u -d` with the format codes `%A`, `%j`, `%s` and `%G-W%V`.",
+    "The epoch line is the number of seconds for `2026-12-19 00:00:00 UTC`; the ISO week line looks like `2026-W51`.",
+    "Use GNU `date` as installed on Linux/WSL; do not require `cal` or any optional tool."
+  ],
+  "fixtures": [],
+  "hints": [
+    "`-u` keeps the calculation in UTC and `-d 'TEXT'` describes a fixed moment. The four format codes are `%A` (weekday name), `%j` (day of the year), `%s` (seconds since 1970-01-01 00:00:00 UTC) and `%G-W%V` (ISO week-numbering year and week).",
+    "Test each piece in your terminal: `date -u -d '2026-12-19' '+%A'` gives `Saturday`, and `date -u -d '2026-12-19' '+%G-W%V'` gives `2026-W51`. For the epoch value include the time and zone in the description: `date -u -d '2026-12-19 00:00:00 UTC' '+%s'`.",
+    "Wrap each substitution in a labelled echo: `echo \"weekday: $(date -u -d '2026-12-19' '+%A')\"`. Do the same for `day-of-year:`, `epoch:` and `iso-week:` with the codes from hint 1."
+  ],
+  "solution_explanation": "`-u` forces UTC, `-d` pins the date so the output never depends on today's clock, and each format code extracts one representation of the same instant: the weekday name (`%A`), the ordinal day (`%j`), the epoch seconds (`%s`) and the ISO year-week pair (`%G-W%V`)."
+}

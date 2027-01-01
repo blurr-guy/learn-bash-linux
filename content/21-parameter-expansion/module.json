@@ -1,0 +1,45 @@
+{
+  "id": "21-parameter-expansion",
+  "num": 21,
+  "part": "B",
+  "title": "Parameter Expansion",
+  "tagline": "Transform variables inline: defaults, required values, length, substrings, prefix/suffix trimming, replacement, case conversion and indirection.",
+  "level": "Intermediate",
+  "minutes": 50,
+  "prerequisites": [
+    "20-variables-and-expansion"
+  ],
+  "objectives": [
+    "Use default, assign, error and alternate expansions with and without the colon.",
+    "Measure string length and extract substrings including negative offsets.",
+    "Strip prefixes and suffixes using shortest and longest glob patterns.",
+    "Replace substrings and convert letter case directly in expansions.",
+    "Use indirect expansion carefully and avoid common expansion pitfalls."
+  ],
+  "sections": [
+    {
+      "file": "01-defaults-and-assignments.md",
+      "title": "Defaults, Assignments and Required Variables"
+    },
+    {
+      "file": "02-length-and-substring.md",
+      "title": "Length and Substring Expansion"
+    },
+    {
+      "file": "03-trim-and-strip.md",
+      "title": "Trim Prefixes and Suffixes with # and %"
+    },
+    {
+      "file": "04-replace-and-case.md",
+      "title": "Substitution and Case Conversion"
+    },
+    {
+      "file": "05-indirect-and-variable-lists.md",
+      "title": "Indirect Expansion and Variable Name Prefixes"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "02-filesystem-and-paths/ex02",
+  "num": 2,
+  "title": "A listing you can trust",
+  "difficulty": "Medium",
+  "minutes": 8,
+  "prompt": "The fixture `fakefs/` is a small directory tree. Write a script that produces a three-part report about it, in exactly this format:\n\n```text\n== top ==\n<one-per-line listing of fakefs, sorted>\n== dirs ==\n<only the directory entries of fakefs, each with a trailing slash, sorted>\n== docs ==\n<recursive listing of fakefs/docs>\n```\n\nFor example, the middle section looks like a list of names ending in `/`, and the last section repeats each directory's name followed by a colon before its entries, exactly as `ls -1R` prints it.",
+  "requirements": [
+    "Start the script with `export LC_ALL=C` so sorting is reproducible byte order.",
+    "Change into `fakefs` and print `== top ==`, then `ls -1`, then `== dirs ==`, then `ls -d */`.",
+    "Print `== docs ==`, then the output of `ls -1R docs` from inside `fakefs`.",
+    "Do not print any labels other than the three `== ... ==` headings."
+  ],
+  "fixtures": ["fakefs"],
+  "hints": [
+    "`ls -1` prints one entry per line; `ls -d */` lists directories rather than their contents; `ls -1R docs` prints the recursive listing headed by directory names.",
+    "Use `cd fakefs` once, then run `ls -1`, `ls -d */` and `ls -1R docs` from there. The `==` headings are ordinary `echo` lines.",
+    "The body of the script is: `cd fakefs`, `echo '== top =='`, `ls -1`, `echo '== dirs =='`, `ls -d */`, `echo '== docs =='`, `ls -1R docs`."
+  ],
+  "solution_explanation": "`export LC_ALL=C` makes sort order independent of the user's locale. Inside `fakefs`, `ls -1` prints one entry per line including `README.md`; `ls -d */` lists only directories because the glob `*/` matches directories and `-d` prevents `ls` from descending into them; `ls -1R docs` produces the recursive report with `docs:`, a blank line, and `docs/archive:`. The checker compares stdout with the expected file."
+}

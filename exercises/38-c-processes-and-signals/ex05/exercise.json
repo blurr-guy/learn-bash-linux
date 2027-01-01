@@ -1,0 +1,20 @@
+{
+  "id": "38-c-processes-and-signals/ex05",
+  "num": 5,
+  "title": "Graceful child stop",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `graceful-stop.sh` that takes no arguments and compiles a C supervisor program. The program creates a pipe, forks a child, and in the child installs a `sigaction` handler for `SIGTERM` that sets a `volatile sig_atomic_t` stop flag and increments a handled counter. Before signalling readiness, the child writes a single byte `R` to the pipe. The child then waits until the stop flag is set (for example with `while (!stop) pause();`), writes exactly `handled=<count>\\n` to the pipe, closes the write end, and exits 0 only if the count is 1 (otherwise exits 3). The parent closes its copy of the write end, reads the single readiness byte, prints `ready=1` (not the raw byte), sends `SIGTERM` to the child with `kill`, reads the remaining pipe data until EOF and writes it to stdout unchanged, then calls `waitpid` and prints `child-status=<code>` using the decoded exit status. On any failure exit 1 with no partial stdout. Passing any argument prints `usage: graceful-stop.sh` on stderr and exits 2 with no stdout. Compile with `gcc -std=c11 -Wall -Wextra -Werror` in a temporary directory cleaned on exit.",
+  "requirements": [
+    "The default run prints exactly three lines: `ready=1`, `handled=1`, `child-status=0`.",
+    "Passing any argument prints the usage line on stderr, exits 2 and produces no stdout.",
+    "The child reaps cleanly and prints nothing extra; repeated runs are deterministic because the parent waits for the readiness byte before sending SIGTERM."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 0`, create a temp dir with an EXIT trap, and write the C program with a quoted here-document.",
+    "In the child install the `SIGTERM` handler, close `fds[0]`, `write(fds[1], \"R\", 1)`, then loop `while (!stop) { pause(); }`. Format and write `handled=%d\\n` into the pipe, close `fds[1]`, and `_exit(handled == 1 ? 0 : 3)`.",
+    "In the parent close `fds[1]`, `read(fds[0], &ch, 1)` (must be `'R'`), `printf(\"ready=1\\n\")`, `kill(pid, SIGTERM)`, then read from `fds[0]` until 0 and `fwrite` the bytes, `close(fds[0])`, `waitpid`, and print `child-status=%d\\n` using `WEXITSTATUS` when `WIFEXITED`."
+  ],
+  "solution_explanation": "The readiness byte creates a simple handshake: the child cannot miss the signal because the handler is installed before the byte is written, and the parent knows the child is ready before sending `SIGTERM`. Inside the handler only a flag and counter are updated, which is async-signal-safe; the child formats and writes its report in normal code after the loop exits. Closing unused pipe ends in both processes lets the parent read to EOF, and `waitpid` reaps the child so no zombie remains."
+}

@@ -1,0 +1,1911 @@
+{
+  "categories": [
+    "Identity & sessions",
+    "System information",
+    "Date & calendar",
+    "Shell builtins",
+    "Scripting & control flow",
+    "Getting help",
+    "Files & paths",
+    "Links & permissions",
+    "Text & pipelines",
+    "Search & text processing",
+    "Processes & jobs",
+    "Boot & scheduling",
+    "Networking",
+    "Archives & checksums",
+    "Data & security",
+    "C toolchain",
+    "C APIs & syscalls"
+  ],
+  "commands": [
+    {
+      "name": "whoami",
+      "synopsis": "whoami",
+      "category": "Identity & sessions",
+      "summary": "Print the effective username of the current user — nothing else, which makes it handy inside scripts.",
+      "example": "whoami",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "id",
+      "synopsis": "id [OPTION]... [USER]",
+      "category": "Identity & sessions",
+      "summary": "Show user and group identity: UID, GID and supplementary groups. `-u` prints only the numeric UID, `-un` the name, `-Gn` the group names.",
+      "example": "id -u",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "who",
+      "synopsis": "who [OPTION]",
+      "category": "Identity & sessions",
+      "summary": "List the users currently logged in, one line per session, with terminal and login time.",
+      "example": "who",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "w",
+      "synopsis": "w [OPTION] [USER]",
+      "category": "Identity & sessions",
+      "summary": "Show who is logged in and what each user is currently doing, plus uptime and load averages.",
+      "example": "w",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "tty",
+      "synopsis": "tty [OPTION]",
+      "category": "Identity & sessions",
+      "summary": "Print the file name of the terminal connected to standard input, or `not a tty` when input is redirected.",
+      "example": "tty",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "passwd",
+      "synopsis": "passwd [OPTION]",
+      "category": "Identity & sessions",
+      "summary": "Change a user's login password. This is manual section 1; `man 5 passwd` describes the `/etc/passwd` file format instead.",
+      "example": "passwd",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "su",
+      "synopsis": "su [OPTION] [USER]",
+      "category": "Identity & sessions",
+      "summary": "Start a shell as another user (root by default), prompting for that user's password when required. `su -` starts a login shell with a clean environment.",
+      "example": "su - student",
+      "module": "05-permissions-and-users"
+    },
+    {
+      "name": "sudo",
+      "synopsis": "sudo [OPTION] COMMAND",
+      "category": "Identity & sessions",
+      "summary": "Run a single command with elevated privileges according to `/etc/sudoers`. `sudo -l` lists what you may run and `sudo -u user` runs as another user.",
+      "example": "sudo -l",
+      "module": "05-permissions-and-users"
+    },
+    {
+      "name": "groups",
+      "synopsis": "groups [USER]",
+      "category": "Identity & sessions",
+      "summary": "Print the groups a user belongs to, or your own groups when no user is given.",
+      "example": "groups",
+      "module": "05-permissions-and-users"
+    },
+    {
+      "name": "last",
+      "synopsis": "last [OPTION] [USER]",
+      "category": "Identity & sessions",
+      "summary": "Show recent login sessions from the wtmp log, with user, terminal, source and duration.",
+      "example": "last -n 5",
+      "module": "05-permissions-and-users"
+    },
+    {
+      "name": "hostname",
+      "synopsis": "hostname [OPTION]",
+      "category": "System information",
+      "summary": "Print the system's network host name — the part after `@` in your prompt.",
+      "example": "hostname",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "uname",
+      "synopsis": "uname [OPTION]...",
+      "category": "System information",
+      "summary": "Print kernel and machine information: `-s` kernel name, `-r` release, `-m` hardware architecture, `-n` host name, `-a` everything.",
+      "example": "uname -a",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "uptime",
+      "synopsis": "uptime [OPTION]",
+      "category": "System information",
+      "summary": "Show the current time, how long the system has been running, logged-in users and the 1, 5 and 15 minute load averages.",
+      "example": "uptime",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "lscpu",
+      "synopsis": "lscpu [OPTION]",
+      "category": "System information",
+      "summary": "Display CPU architecture, model, core counts and cache sizes as a readable table. `lscpu -p` prints parseable per-CPU rows.",
+      "example": "lscpu",
+      "module": "15-system-info-and-disks"
+    },
+    {
+      "name": "free",
+      "synopsis": "free [-h] [-m]",
+      "category": "System information",
+      "summary": "Report total, used, free, shared, buffer/cache and available memory. Look at the `available` column, not bare `free`, when judging pressure.",
+      "example": "free -h",
+      "module": "15-system-info-and-disks"
+    },
+    {
+      "name": "df",
+      "synopsis": "df [-h] [-T] [PATH]",
+      "category": "System information",
+      "summary": "Show filesystem usage by mounted filesystem; `-h` uses powers of 1024, `-T` adds the filesystem type and `-i` reports inodes instead of blocks.",
+      "example": "df -hT",
+      "module": "15-system-info-and-disks"
+    },
+    {
+      "name": "du",
+      "synopsis": "du [-h] [-s] [PATH]...",
+      "category": "System information",
+      "summary": "Estimate disk usage of files and directories recursively; `-s` prints one total per argument and `--max-depth=1` limits the depth.",
+      "example": "du -sh /var/log",
+      "module": "15-system-info-and-disks"
+    },
+    {
+      "name": "lsblk",
+      "synopsis": "lsblk [OPTION]",
+      "category": "System information",
+      "summary": "List block devices in a tree showing disks, partitions, sizes, mount points and device names. `-f` also shows filesystem types and labels.",
+      "example": "lsblk -f",
+      "module": "15-system-info-and-disks"
+    },
+    {
+      "name": "blkid",
+      "synopsis": "blkid [DEVICE]",
+      "category": "System information",
+      "summary": "Print UUID, label, type and other low-level attributes of block devices from the blkid cache and device probes.",
+      "example": "sudo blkid",
+      "module": "15-system-info-and-disks"
+    },
+    {
+      "name": "mount",
+      "synopsis": "mount [OPTION] [DEVICE] [DIR]",
+      "category": "System information",
+      "summary": "List mounted filesystems or attach one at a mount point. `mount -o remount,ro DIR` remounts read-only; ordinary users normally need root.",
+      "example": "mount | head -n 5",
+      "module": "15-system-info-and-disks"
+    },
+    {
+      "name": "umount",
+      "synopsis": "umount [OPTION] TARGET",
+      "category": "System information",
+      "summary": "Detach a mounted filesystem. It fails with `target is busy` while a process still has files open there; `lsof +D DIR` finds them.",
+      "example": "sudo umount /mnt/usb",
+      "module": "15-system-info-and-disks"
+    },
+    {
+      "name": "dmesg",
+      "synopsis": "dmesg [OPTION]",
+      "category": "System information",
+      "summary": "Read kernel ring-buffer messages about boot, drivers, disks and hardware errors. `dmesg -w` follows new messages and `-T` shows human timestamps.",
+      "example": "dmesg | tail -n 20",
+      "module": "15-system-info-and-disks"
+    },
+    {
+      "name": "date",
+      "synopsis": "date [OPTION]... [+FORMAT]",
+      "category": "Date & calendar",
+      "summary": "Print the date and time, optionally in a `+FORMAT` layout. `-u` works in UTC; GNU `-d 'TEXT'` describes a fixed date or an expression.",
+      "example": "date -u -d '2026-12-19' '+%A, %d %B %Y'",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "cal",
+      "synopsis": "cal [MONTH] [YEAR]",
+      "category": "Date & calendar",
+      "summary": "Print a calendar for the current month, a given month and year, or a whole year. Optional on some minimal Linux installs.",
+      "example": "cal 9 2026",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "sleep",
+      "synopsis": "sleep NUMBER[SUFFIX]",
+      "category": "Date & calendar",
+      "summary": "Pause for a number of seconds (or `s`, `m`, `h`, `d`). Useful for retry loops and tests; fractional values are accepted on GNU systems.",
+      "example": "sleep 1",
+      "module": "24-loops"
+    },
+    {
+      "name": "watch",
+      "synopsis": "watch [OPTION] COMMAND",
+      "category": "Date & calendar",
+      "summary": "Run a command repeatedly (every 2 seconds by default) and show full-screen updates. `-n 1` changes the interval and `-d` highlights changes.",
+      "example": "watch -n 2 date",
+      "module": "15-system-info-and-disks"
+    },
+    {
+      "name": "cd",
+      "synopsis": "cd [DIR]",
+      "category": "Shell builtins",
+      "summary": "Change the shell's working directory. With no argument it goes to your home directory; `cd -` returns to the previous directory.",
+      "example": "cd /tmp",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "pwd",
+      "synopsis": "pwd",
+      "category": "Shell builtins",
+      "summary": "Print the absolute path of the current working directory. `pwd -P` resolves symbolic links to the physical path.",
+      "example": "pwd",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "echo",
+      "synopsis": "echo [ARG]...",
+      "category": "Shell builtins",
+      "summary": "Print its arguments separated by single spaces, followed by a newline. Quote text that contains spaces or variables.",
+      "example": "echo \"Today is $(date -u -d '2026-12-19' '+%A')\"",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "printf",
+      "synopsis": "printf FORMAT [ARG]...",
+      "category": "Shell builtins",
+      "summary": "Print formatted text with explicit escapes such as `\\n`; more predictable than `echo` for exact output.",
+      "example": "printf '%s\\n' \"Hello, World!\"",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "type",
+      "synopsis": "type [-t] NAME...",
+      "category": "Shell builtins",
+      "summary": "Describe how the shell would interpret a name: builtin, keyword, alias, function or file on `PATH`. `-t` prints just the type word.",
+      "example": "type -t cd",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "help",
+      "synopsis": "help [-d] [BUILTIN]",
+      "category": "Shell builtins",
+      "summary": "Show Bash's built-in help for shell builtins. `-d` prints only the one-line description.",
+      "example": "help -d cd",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "command",
+      "synopsis": "command [-v] NAME",
+      "category": "Shell builtins",
+      "summary": "Portably report how the shell would resolve NAME (`-v`), or run a command bypassing functions and aliases.",
+      "example": "command -v cd",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "history",
+      "synopsis": "history [N]",
+      "category": "Shell builtins",
+      "summary": "Show previously typed commands for the current shell session; `Ctrl+R` searches them interactively.",
+      "example": "history 10",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "exit",
+      "synopsis": "exit [STATUS]",
+      "category": "Shell builtins",
+      "summary": "Leave the current shell session with an optional exit status. It ends only your session, never the machine.",
+      "example": "exit",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "logout",
+      "synopsis": "logout",
+      "category": "Shell builtins",
+      "summary": "Leave a login shell; it refuses to run in a terminal that is not a login shell.",
+      "example": "logout",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "read",
+      "synopsis": "read [-r] [-p PROMPT] [-a ARRAY] [NAME...]",
+      "category": "Shell builtins",
+      "summary": "Read one line from standard input, split it into fields according to `IFS` and assign them to names or an array. `-r` stops backslash processing, `-p` prints a prompt, `-t` sets a timeout.",
+      "example": "IFS=, read -r name age <<< \"Asha,21\"; printf '%s is %s\\n' \"$name\" \"$age\"",
+      "module": "22-input-and-arguments"
+    },
+    {
+      "name": "mapfile",
+      "synopsis": "mapfile [-t] [-d DELIM] ARRAY",
+      "category": "Shell builtins",
+      "summary": "Read lines from standard input into an indexed array, one element per line. `-t` removes the trailing delimiter; `readarray` is a synonym.",
+      "example": "mapfile -t rows < <(printf 'a\\nb\\n'); printf '%s\\n' \"${rows[1]}\"",
+      "module": "25-arrays"
+    },
+    {
+      "name": "readarray",
+      "synopsis": "readarray [-t] ARRAY",
+      "category": "Shell builtins",
+      "summary": "Synonym for `mapfile`: read lines from standard input into an array. `-t` strips the trailing newline from each element.",
+      "example": "readarray -t lines < /etc/hosts",
+      "module": "25-arrays"
+    },
+    {
+      "name": "eval",
+      "synopsis": "eval [ARG]...",
+      "category": "Shell builtins",
+      "summary": "Join arguments with spaces and execute the result as shell code. Powerful but dangerous with untrusted data; prefer arrays and direct calls.",
+      "example": "cmd='printf \"%s\\\\n\" evaluated'; eval \"$cmd\"",
+      "module": "20-variables-and-expansion"
+    },
+    {
+      "name": "exec",
+      "synopsis": "exec [-c] [-a NAME] [COMMAND [ARG]...]",
+      "category": "Shell builtins",
+      "summary": "Replace the current shell with a command, or with no command apply redirections permanently to the current shell. A failed `exec COMMAND` ends a non-interactive shell.",
+      "example": "exec 3>&1; echo hello >&3; exec 3>&-",
+      "module": "06-streams-and-redirection"
+    },
+    {
+      "name": "test",
+      "synopsis": "test EXPRESSION",
+      "category": "Shell builtins",
+      "summary": "Evaluate a conditional expression and exit 0 for true or 1 for false. `[` is the same builtin with a closing `]`; prefer `[[ ... ]]` in Bash for pattern matching.",
+      "example": "test -f /etc/passwd && echo exists",
+      "module": "23-conditionals"
+    },
+    {
+      "name": "true",
+      "synopsis": "true",
+      "category": "Shell builtins",
+      "summary": "Do nothing and exit with status 0. Handy as a placeholder command or for an intentional infinite loop `while true; do ...; done`.",
+      "example": "true && echo ok",
+      "module": "27-exit-codes-and-traps"
+    },
+    {
+      "name": "false",
+      "synopsis": "false",
+      "category": "Shell builtins",
+      "summary": "Do nothing and exit with status 1. Useful to test error paths and `if` branches.",
+      "example": "if false; then echo no; else echo yes; fi",
+      "module": "27-exit-codes-and-traps"
+    },
+    {
+      "name": "set",
+      "synopsis": "set [-e] [-u] [-o pipefail] [-x]",
+      "category": "Scripting & control flow",
+      "summary": "Configure shell options and positional parameters. `set -euo pipefail` is the common script safety header; `set -x` traces commands; `set -- a b` resets positional parameters.",
+      "example": "set -euo pipefail; echo safe",
+      "module": "30-script-safety-and-style"
+    },
+    {
+      "name": "shopt",
+      "synopsis": "shopt [-s|-u] OPTION",
+      "category": "Scripting & control flow",
+      "summary": "Enable or disable Bash-specific shell options. Common script switches include `nullglob`, `globstar`, `dotglob`, `extglob` and `lastpipe`.",
+      "example": "shopt -s nullglob; printf '%s\\n' nomatch-*",
+      "module": "04-globbing-and-quoting"
+    },
+    {
+      "name": "source",
+      "synopsis": "source FILE [ARG...]",
+      "category": "Scripting & control flow",
+      "summary": "Execute a file in the current shell environment so its variables, functions and options persist. The dot command `. FILE` is the POSIX equivalent.",
+      "example": "source ./lib.sh",
+      "module": "26-functions"
+    },
+    {
+      "name": "alias",
+      "synopsis": "alias [NAME='VALUE']",
+      "category": "Scripting & control flow",
+      "summary": "Define or list shell aliases. Aliases are convenient interactively but are not expanded in scripts unless `shopt -s expand_aliases` is active; prefer functions in scripts.",
+      "example": "alias ll='ls -l'",
+      "module": "16-path-environment-and-packages"
+    },
+    {
+      "name": "unalias",
+      "synopsis": "unalias NAME...",
+      "category": "Scripting & control flow",
+      "summary": "Remove one or more alias definitions; `unalias -a` removes them all.",
+      "example": "unalias ll",
+      "module": "16-path-environment-and-packages"
+    },
+    {
+      "name": "export",
+      "synopsis": "export NAME[=VALUE]...",
+      "category": "Scripting & control flow",
+      "summary": "Mark variables for inheritance by child processes and optionally assign them. Without arguments it lists exported variables.",
+      "example": "export LAB_HOME=/home/student/lab",
+      "module": "16-path-environment-and-packages"
+    },
+    {
+      "name": "unset",
+      "synopsis": "unset NAME...",
+      "category": "Scripting & control flow",
+      "summary": "Remove variables, functions or array elements. Use `unset 'arr[2]'` with quotes so the shell does not treat the index as a glob.",
+      "example": "unset LAB_HOME",
+      "module": "20-variables-and-expansion"
+    },
+    {
+      "name": "readonly",
+      "synopsis": "readonly NAME[=VALUE]...",
+      "category": "Scripting & control flow",
+      "summary": "Mark variables as read-only so later assignments fail. Without arguments it lists current read-only names.",
+      "example": "readonly VERSION=1",
+      "module": "20-variables-and-expansion"
+    },
+    {
+      "name": "declare",
+      "synopsis": "declare [-a|-A|-i|-r|-x] NAME[=VALUE]",
+      "category": "Scripting & control flow",
+      "summary": "Declare variables with attributes inside functions or scripts: `-a` indexed array, `-A` associative array, `-i` integer, `-r` read-only, `-x` exported, `-p` print definitions.",
+      "example": "declare -A counts=([ok]=3 [fail]=1)",
+      "module": "20-variables-and-expansion"
+    },
+    {
+      "name": "local",
+      "synopsis": "local NAME[=VALUE]...",
+      "category": "Scripting & control flow",
+      "summary": "Declare variables scoped to the current function; they are restored when the function returns. `local` is only valid inside a function.",
+      "example": "f() { local x=inside; echo \"$x\"; }; f",
+      "module": "26-functions"
+    },
+    {
+      "name": "return",
+      "synopsis": "return [N]",
+      "category": "Scripting & control flow",
+      "summary": "End the current function or sourced script with exit status N (0 by default). Returning from top-level script code behaves like `exit`.",
+      "example": "f() { return 3; }; f; echo $?",
+      "module": "26-functions"
+    },
+    {
+      "name": "break",
+      "synopsis": "break [N]",
+      "category": "Scripting & control flow",
+      "summary": "Leave the innermost `for`, `while`, `until` or `select` loop (or N enclosing loops).",
+      "example": "for i in 1 2 3; do [ \"$i\" = 2 ] && break; done",
+      "module": "24-loops"
+    },
+    {
+      "name": "continue",
+      "synopsis": "continue [N]",
+      "category": "Scripting & control flow",
+      "summary": "Skip to the next iteration of the innermost loop (or N loops up).",
+      "example": "for i in 1 2 3; do [ \"$i\" = 2 ] && continue; echo \"$i\"; done",
+      "module": "24-loops"
+    },
+    {
+      "name": "shift",
+      "synopsis": "shift [N]",
+      "category": "Scripting & control flow",
+      "summary": "Move positional parameters left by N (1 by default), discarding the first ones. The option `--` stops option parsing.",
+      "example": "set -- a b c; shift; printf '%s\\n' \"$@\"",
+      "module": "22-input-and-arguments"
+    },
+    {
+      "name": "getopts",
+      "synopsis": "getopts OPTSTRING NAME [ARG...]",
+      "category": "Scripting & control flow",
+      "summary": "Parse short options in a loop, storing each option in NAME and its argument in `OPTARG`; `OPTIND` tracks the current position. Leading `:` in OPTSTRING enables silent error reporting.",
+      "example": "while getopts ':n:v' opt; do echo \"$opt ${OPTARG:-}\"; done",
+      "module": "22-input-and-arguments"
+    },
+    {
+      "name": "trap",
+      "synopsis": "trap [ACTION] SIGNAL...",
+      "category": "Scripting & control flow",
+      "summary": "Run ACTION when the shell receives a signal or exits. `trap 'rm -rf -- \"$tmp\"' EXIT` cleans up temporary files; `trap - SIGINT` restores the default.",
+      "example": "tmp=$(mktemp -d); trap 'rm -rf -- \"$tmp\"' EXIT",
+      "module": "27-exit-codes-and-traps"
+    },
+    {
+      "name": "let",
+      "synopsis": "let EXPR...",
+      "category": "Scripting & control flow",
+      "summary": "Evaluate integer arithmetic expressions as a builtin command. `(( ... ))` is the modern Bash equivalent and returns status based on the result.",
+      "example": "let 'n = 2 + 3'; echo \"$n\"",
+      "module": "20-variables-and-expansion"
+    },
+    {
+      "name": "mktemp",
+      "synopsis": "mktemp [-d] [TEMPLATE]",
+      "category": "Scripting & control flow",
+      "summary": "Create a uniquely named temporary file (`-d` for a directory) safely and print its path. Put it under `${TMPDIR:-/tmp}` and remove it with a trap.",
+      "example": "tmp=$(mktemp); echo data > \"$tmp\"; rm -f -- \"$tmp\"",
+      "module": "30-script-safety-and-style"
+    },
+    {
+      "name": "seq",
+      "synopsis": "seq [FIRST [STEP]] LAST",
+      "category": "Scripting & control flow",
+      "summary": "Print a sequence of numbers from FIRST to LAST with an optional STEP. Prefer brace expansion `{1..5}` or C-style `for ((i=1; i<=5; i++))` for plain integer loops.",
+      "example": "seq 1 2 7",
+      "module": "24-loops"
+    },
+    {
+      "name": "expr",
+      "synopsis": "expr EXPRESSION",
+      "category": "Scripting & control flow",
+      "summary": "Evaluate an integer or string expression and print the result. Bash arithmetic `$(( ))` and `[[ =~ ]]` are faster and less error-prone inside scripts.",
+      "example": "expr 6 \\* 7",
+      "module": "20-variables-and-expansion"
+    },
+    {
+      "name": "bc",
+      "synopsis": "bc [-l]",
+      "category": "Scripting & control flow",
+      "summary": "Arbitrary-precision calculator; reads expressions from standard input. `scale=2` controls decimal places and `-l` loads the math library.",
+      "example": "printf 'scale=2; 7/3\\n' | bc",
+      "module": "20-variables-and-expansion"
+    },
+    {
+      "name": "yes",
+      "synopsis": "yes [STRING]",
+      "category": "Scripting & control flow",
+      "summary": "Print STRING (or `y`) repeatedly until killed. Often used to answer interactive prompts, but prefer non-interactive flags.",
+      "example": "yes n | head -n 3",
+      "module": "24-loops"
+    },
+    {
+      "name": "shellcheck",
+      "synopsis": "shellcheck [OPTION] SCRIPT...",
+      "category": "Scripting & control flow",
+      "summary": "Statically analyse shell scripts for quoting bugs, portability problems and common pitfalls. `-x` follows sourced files; `-s bash` sets the dialect.",
+      "example": "shellcheck -x script.sh",
+      "module": "29-debugging"
+    },
+    {
+      "name": "bash",
+      "synopsis": "bash [OPTION] [SCRIPT [ARG...]]",
+      "category": "Scripting & control flow",
+      "summary": "Run the Bash interpreter. `-n` syntax-checks without executing, `-x` traces commands, `-c` runs a string, `--` ends options before a script name.",
+      "example": "bash -n script.sh",
+      "module": "19-first-script"
+    },
+    {
+      "name": "env",
+      "synopsis": "env [OPTION] [NAME=VALUE] [COMMAND]",
+      "category": "Scripting & control flow",
+      "summary": "Print the environment or run a command with modified variables. `env -i` starts with an empty environment and `env -u NAME` unsets one variable.",
+      "example": "env LC_ALL=C sort file.txt",
+      "module": "16-path-environment-and-packages"
+    },
+    {
+      "name": "printenv",
+      "synopsis": "printenv [NAME]",
+      "category": "Scripting & control flow",
+      "summary": "Print all environment variables or the value of one named variable; exits 1 if the name is unset.",
+      "example": "printenv PATH",
+      "module": "16-path-environment-and-packages"
+    },
+    {
+      "name": "which",
+      "synopsis": "which [-a] NAME...",
+      "category": "Scripting & control flow",
+      "summary": "Show the path of the executable that would run for NAME by searching `PATH`. It is an external tool; `type -a` and `command -v` are shell builtins with more information.",
+      "example": "which gcc",
+      "module": "16-path-environment-and-packages"
+    },
+    {
+      "name": "hash",
+      "synopsis": "hash [-r] [NAME]",
+      "category": "Scripting & control flow",
+      "summary": "Show or clear the shell's lookup table of command paths. `hash -r` forces a fresh `PATH` search after installing a new tool.",
+      "example": "hash -r",
+      "module": "16-path-environment-and-packages"
+    },
+    {
+      "name": "mkfifo",
+      "synopsis": "mkfifo [-m MODE] NAME...",
+      "category": "Scripting & control flow",
+      "summary": "Create a named pipe (FIFO) that processes can open like a file to exchange a byte stream in a fixed direction. Unlink it with `rm` when finished; clean up in a trap.",
+      "example": "mkfifo \"$tmp/feed\"; printf 'one\\ntwo\\n' > \"$tmp/feed\" &",
+      "module": "28-advanced-io"
+    },
+    {
+      "name": "flock",
+      "synopsis": "flock [-x] [-n] [-w SEC] LOCKFILE COMMAND",
+      "category": "Scripting & control flow",
+      "summary": "Take an advisory whole-file lock around a command so two instances of a cron job cannot run at once. `-n` fails immediately if the lock is held; `-w` waits up to a timeout.",
+      "example": "flock -n /tmp/lab-backup.lock ./backup.sh",
+      "module": "28-advanced-io"
+    },
+    {
+      "name": "man",
+      "synopsis": "man [SECTION] PAGE",
+      "category": "Getting help",
+      "summary": "Read the system manual page for a command, file format or system call. Inside, `/word` searches and `q` quits.",
+      "example": "man 5 passwd",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "whatis",
+      "synopsis": "whatis NAME...",
+      "category": "Getting help",
+      "summary": "Show the one-line NAME summary from the manual page (equivalent to `man -f`).",
+      "example": "whatis ls",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "apropos",
+      "synopsis": "apropos KEYWORD",
+      "category": "Getting help",
+      "summary": "Search the summaries of all manual pages for a keyword (equivalent to `man -k`). Quote multi-word phrases.",
+      "example": "apropos copy",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "info",
+      "synopsis": "info [TOPIC]",
+      "category": "Getting help",
+      "summary": "Read GNU's hyperlinked documentation for tools that ship an info manual, where the info reader is installed.",
+      "example": "info ls",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "ls",
+      "synopsis": "ls [OPTION]... [FILE]...",
+      "category": "Files & paths",
+      "summary": "List directory contents: `-l` long format, `-a` include hidden dotfiles, `-h` human-readable sizes with `-l`.",
+      "example": "ls -lah",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "cat",
+      "synopsis": "cat [OPTION]... [FILE]...",
+      "category": "Files & paths",
+      "summary": "Write the contents of text files to standard output, one after another. Avoid it for binary files — use `file` and `less`.",
+      "example": "cat hello.txt",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "wc",
+      "synopsis": "wc [OPTION]... [FILE]...",
+      "category": "Files & paths",
+      "summary": "Count lines (`-l`), words (`-w`) and bytes (`-c`) in text files. `-l` counts newline characters.",
+      "example": "wc -l hello.txt",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "file",
+      "synopsis": "file [OPTION]... FILE...",
+      "category": "Files & paths",
+      "summary": "Identify the type of data a file holds by inspecting its contents rather than trusting its name.",
+      "example": "file /bin/ls",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "cp",
+      "synopsis": "cp [-r] [-p] [-i] SOURCE... DEST",
+      "category": "Files & paths",
+      "summary": "Copy files or directories (`-r` recursively). `-p` preserves mode, ownership and timestamps, `-i` prompts before overwrite and `-a` is archive mode.",
+      "example": "cp -r src backup",
+      "module": "02-filesystem-and-paths"
+    },
+    {
+      "name": "mv",
+      "synopsis": "mv [-i] SOURCE... DEST",
+      "category": "Files & paths",
+      "summary": "Move or rename files and directories. On the same filesystem it is a rename; across filesystems it copies and removes. `-i` asks before overwriting.",
+      "example": "mv old.txt new.txt",
+      "module": "02-filesystem-and-paths"
+    },
+    {
+      "name": "rm",
+      "synopsis": "rm [-i] [-r] [-f] FILE...",
+      "category": "Files & paths",
+      "summary": "Remove files (`-r` directories recursively, `-f` ignore missing files). There is no trash bin, so check expansions with `printf` before destructive commands.",
+      "example": "rm -- ./draft.txt",
+      "module": "02-filesystem-and-paths"
+    },
+    {
+      "name": "mkdir",
+      "synopsis": "mkdir [-p] DIR...",
+      "category": "Files & paths",
+      "summary": "Create directories. `-p` creates missing parents and does not fail if the directory already exists.",
+      "example": "mkdir -p build/logs",
+      "module": "02-filesystem-and-paths"
+    },
+    {
+      "name": "rmdir",
+      "synopsis": "rmdir [-p] DIR...",
+      "category": "Files & paths",
+      "summary": "Remove empty directories only; it refuses when a directory contains entries. `rm -r` removes non-empty directories.",
+      "example": "rmdir empty-dir",
+      "module": "02-filesystem-and-paths"
+    },
+    {
+      "name": "touch",
+      "synopsis": "touch [OPTION] FILE...",
+      "category": "Files & paths",
+      "summary": "Create empty files or update access and modification timestamps. `-d '2026-12-19 10:00'` sets a specific time.",
+      "example": "touch -d '2026-12-19 10:00' notes.txt",
+      "module": "02-filesystem-and-paths"
+    },
+    {
+      "name": "basename",
+      "synopsis": "basename PATH [SUFFIX]",
+      "category": "Files & paths",
+      "summary": "Strip the directory part of a path and optionally a trailing suffix. `basename /a/b/file.txt` prints `file.txt`.",
+      "example": "basename /home/student/notes/todo.txt .txt",
+      "module": "21-parameter-expansion"
+    },
+    {
+      "name": "dirname",
+      "synopsis": "dirname PATH...",
+      "category": "Files & paths",
+      "summary": "Strip the last path component and print the parent directory. Combine with `basename` or use `${path##*/}` and `${path%/*}` inside scripts.",
+      "example": "dirname /home/student/notes/todo.txt",
+      "module": "21-parameter-expansion"
+    },
+    {
+      "name": "realpath",
+      "synopsis": "realpath PATH...",
+      "category": "Files & paths",
+      "summary": "Print the canonical absolute path, resolving `..`, `.` and symbolic links. `realpath -m` also canonicalises paths that do not exist.",
+      "example": "realpath ./notes/../notes/todo.txt",
+      "module": "02-filesystem-and-paths"
+    },
+    {
+      "name": "stat",
+      "synopsis": "stat [OPTION] FILE...",
+      "category": "Files & paths",
+      "summary": "Display detailed file metadata: size, inode, link count, permissions, owner and timestamps. `-c FORMAT` prints a custom format such as `%i %h %a`.",
+      "example": "stat -c '%i %h %a %n' notes.txt",
+      "module": "03-files-inodes-and-links"
+    },
+    {
+      "name": "tree",
+      "synopsis": "tree [-L LEVEL] [-a] [-d] [DIR]",
+      "category": "Files & paths",
+      "summary": "Display a directory hierarchy as an indented tree. `-L 2` limits depth, `-a` includes hidden files and `-d` lists directories only.",
+      "example": "tree -L 2 app",
+      "module": "02-filesystem-and-paths"
+    },
+    {
+      "name": "find",
+      "synopsis": "find [PATH...] [EXPRESSION]",
+      "category": "Files & paths",
+      "summary": "Walk directory trees and evaluate tests and actions: `-name`, `-type`, `-size`, `-mtime`, `-inum`, `-print0` and `-exec ... {} +` or `-delete`. Quote patterns so the shell does not expand them.",
+      "example": "find . -type f -name '*.log' -print0 | xargs -0 wc -l",
+      "module": "08-finding-and-searching"
+    },
+    {
+      "name": "xargs",
+      "synopsis": "xargs [-0] [-n N] [-I REPL] COMMAND",
+      "category": "Files & paths",
+      "summary": "Build command lines from standard input. `-0` expects NUL-separated items from `find -print0`, `-n` limits arguments per invocation and `-I` substitutes a placeholder.",
+      "example": "printf '%s\\0' a.txt b.txt | xargs -0 wc -l",
+      "module": "08-finding-and-searching"
+    },
+    {
+      "name": "ln",
+      "synopsis": "ln [-s] [-f] TARGET [LINK_NAME]",
+      "category": "Links & permissions",
+      "summary": "Create a hard link (default) or a symbolic link with `-s`. A symlink stores a path and can dangle; a hard link is another name for the same inode.",
+      "example": "ln -s target.txt link.txt",
+      "module": "03-files-inodes-and-links"
+    },
+    {
+      "name": "readlink",
+      "synopsis": "readlink [-f] PATH",
+      "category": "Links & permissions",
+      "summary": "Print the target stored in a symbolic link; `-f` follows chains and canonicalises to an absolute path. `-e` fails if the final target does not exist.",
+      "example": "readlink -f link.txt",
+      "module": "03-files-inodes-and-links"
+    },
+    {
+      "name": "chmod",
+      "synopsis": "chmod [-R] MODE FILE...",
+      "category": "Links & permissions",
+      "summary": "Change permission bits using octal modes (`644`, `755`, `600`) or symbolic modes (`u+x`, `go-w`). `-R` applies recursively; directories need `x` to be entered.",
+      "example": "chmod 750 run.sh",
+      "module": "05-permissions-and-users"
+    },
+    {
+      "name": "chown",
+      "synopsis": "chown [-R] OWNER[:GROUP] FILE...",
+      "category": "Links & permissions",
+      "summary": "Change file owner and optionally group. Only root can give files to another user; regular users may change group to one they belong to.",
+      "example": "sudo chown student:students notes.txt",
+      "module": "05-permissions-and-users"
+    },
+    {
+      "name": "chgrp",
+      "synopsis": "chgrp [-R] GROUP FILE...",
+      "category": "Links & permissions",
+      "summary": "Change a file's group to GROUP. It is equivalent to `chown :GROUP FILE`.",
+      "example": "chgrp students notes.txt",
+      "module": "05-permissions-and-users"
+    },
+    {
+      "name": "umask",
+      "synopsis": "umask [-S] [MASK]",
+      "category": "Links & permissions",
+      "summary": "Show or set the process file-creation mask. New files start at `0666 & ~mask` and directories at `0777 & ~mask`; `umask 027` is a common restrictive setting.",
+      "example": "umask 027",
+      "module": "05-permissions-and-users"
+    },
+    {
+      "name": "getfacl",
+      "synopsis": "getfacl [OPTION] FILE...",
+      "category": "Links & permissions",
+      "summary": "Display POSIX access control lists, including named users and groups beyond the classic owner/group/other bits.",
+      "example": "getfacl notes.txt",
+      "module": "05-permissions-and-users"
+    },
+    {
+      "name": "setfacl",
+      "synopsis": "setfacl -m ENTRY FILE...",
+      "category": "Links & permissions",
+      "summary": "Modify POSIX access control lists, for example `-m u:asha:rw` or `-m g:students:r`. ACLs require a filesystem mounted with ACL support.",
+      "example": "setfacl -m u:asha:rw shared.txt",
+      "module": "05-permissions-and-users"
+    },
+    {
+      "name": "chattr",
+      "synopsis": "chattr [+|-|=ATTR] FILE...",
+      "category": "Links & permissions",
+      "summary": "Set ext-family filesystem attributes such as immutable (`+i`) or append-only (`+a`). Changing them usually requires root.",
+      "example": "sudo chattr +i important.conf",
+      "module": "05-permissions-and-users"
+    },
+    {
+      "name": "lsattr",
+      "synopsis": "lsattr [OPTION] FILE...",
+      "category": "Links & permissions",
+      "summary": "List ext-family filesystem attributes set with `chattr`.",
+      "example": "lsattr important.conf",
+      "module": "05-permissions-and-users"
+    },
+    {
+      "name": "less",
+      "synopsis": "less [OPTION]... [FILE]",
+      "category": "Text & pipelines",
+      "summary": "Page through a text file one screen at a time: `Space` advances, `/word` searches, `q` quits.",
+      "example": "less /etc/passwd",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "more",
+      "synopsis": "more [OPTION]... [FILE]",
+      "category": "Text & pipelines",
+      "summary": "An older pager that displays text one screen at a time; `Space` advances and `q` quits.",
+      "example": "more /etc/passwd",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "clear",
+      "synopsis": "clear",
+      "category": "Text & pipelines",
+      "summary": "Clear the terminal screen; `Ctrl+L` usually does the same. It does not erase your shell history.",
+      "example": "clear",
+      "module": "01-unix-shell-and-help"
+    },
+    {
+      "name": "head",
+      "synopsis": "head [-n N] [FILE]...",
+      "category": "Text & pipelines",
+      "summary": "Print the first N lines (10 by default) of each file or of standard input. `-c N` prints bytes instead.",
+      "example": "head -n 3 /etc/passwd",
+      "module": "07-pipes-and-filters"
+    },
+    {
+      "name": "tail",
+      "synopsis": "tail [-n N] [-f] [FILE]...",
+      "category": "Text & pipelines",
+      "summary": "Print the last N lines (10 by default). `-f` follows a growing file such as a log; `-n +N` starts at line N.",
+      "example": "tail -n 5 /var/log/syslog",
+      "module": "07-pipes-and-filters"
+    },
+    {
+      "name": "sort",
+      "synopsis": "sort [-n] [-r] [-k KEY] [-t SEP] [FILE]...",
+      "category": "Text & pipelines",
+      "summary": "Sort lines lexicographically by default; `-n` compares numerically, `-k` chooses fields, `-t` sets the delimiter, `-u` removes duplicates and `-h` understands sizes.",
+      "example": "LC_ALL=C sort -t, -k2,2n data.csv",
+      "module": "07-pipes-and-filters"
+    },
+    {
+      "name": "uniq",
+      "synopsis": "uniq [-c] [-d] [-u] [INPUT]",
+      "category": "Text & pipelines",
+      "summary": "Collapse adjacent identical lines; `-c` prefixes counts, `-d` prints only duplicates and `-u` only uniques. Sort first when equal lines are not adjacent.",
+      "example": "sort names.txt | uniq -c",
+      "module": "07-pipes-and-filters"
+    },
+    {
+      "name": "cut",
+      "synopsis": "cut -d DELIM -f LIST [FILE]...",
+      "category": "Text & pipelines",
+      "summary": "Extract selected fields (`-f 1,3`) or character columns (`-c 1-5`) from each line. `-d` sets the field delimiter; output always keeps lines in order.",
+      "example": "cut -d, -f1,3 students.csv",
+      "module": "07-pipes-and-filters"
+    },
+    {
+      "name": "tr",
+      "synopsis": "tr [-d] [-s] SET1 [SET2]",
+      "category": "Text & pipelines",
+      "summary": "Translate or delete characters from standard input: `tr a-z A-Z` uppercases, `-d` deletes and `-s` squeezes repeats. For multi-character strings use `sed` or parameter expansion.",
+      "example": "printf 'a  b\\n' | tr -s ' '",
+      "module": "07-pipes-and-filters"
+    },
+    {
+      "name": "paste",
+      "synopsis": "paste [-d DELIM] FILE...",
+      "category": "Text & pipelines",
+      "summary": "Merge corresponding lines of input files side by side, separated by a tab or the `-d` delimiter.",
+      "example": "paste -d, names.txt marks.txt",
+      "module": "07-pipes-and-filters"
+    },
+    {
+      "name": "join",
+      "synopsis": "join [-t SEP] FIELD FILE1 FILE2",
+      "category": "Text & pipelines",
+      "summary": "Join lines from two sorted files on a common field, like a relational join. Sort both inputs in the same locale first.",
+      "example": "join -t, -1 1 -2 1 ids.csv names.csv",
+      "module": "07-pipes-and-filters"
+    },
+    {
+      "name": "column",
+      "synopsis": "column -t [-s SEP] [FILE]",
+      "category": "Text & pipelines",
+      "summary": "Format input into aligned columns; `-t` builds a table and `-s` sets the input field delimiter. Useful for readable CLI reports.",
+      "example": "column -t -s, students.csv",
+      "module": "07-pipes-and-filters"
+    },
+    {
+      "name": "fold",
+      "synopsis": "fold [-w WIDTH] [FILE]",
+      "category": "Text & pipelines",
+      "summary": "Wrap long lines to a fixed width (80 columns default) without trying to break at word boundaries.",
+      "example": "fold -w 40 notes.txt",
+      "module": "07-pipes-and-filters"
+    },
+    {
+      "name": "fmt",
+      "synopsis": "fmt [-w WIDTH] [FILE]",
+      "category": "Text & pipelines",
+      "summary": "Reflow paragraphs of plain text to a target width, joining short lines and wrapping long ones at word boundaries.",
+      "example": "fmt -w 72 draft.txt",
+      "module": "07-pipes-and-filters"
+    },
+    {
+      "name": "nl",
+      "synopsis": "nl [OPTION] [FILE]",
+      "category": "Text & pipelines",
+      "summary": "Number non-blank lines of a file or standard input with configurable numbering style and separator.",
+      "example": "nl -ba notes.txt",
+      "module": "07-pipes-and-filters"
+    },
+    {
+      "name": "rev",
+      "synopsis": "rev [FILE]",
+      "category": "Text & pipelines",
+      "summary": "Reverse the characters of each input line, keeping line order.",
+      "example": "printf 'abc\\n' | rev",
+      "module": "07-pipes-and-filters"
+    },
+    {
+      "name": "tac",
+      "synopsis": "tac [FILE]...",
+      "category": "Text & pipelines",
+      "summary": "Print lines in reverse order (the last line first).",
+      "example": "tac notes.txt",
+      "module": "07-pipes-and-filters"
+    },
+    {
+      "name": "tee",
+      "synopsis": "tee [-a] [FILE]...",
+      "category": "Text & pipelines",
+      "summary": "Copy standard input to standard output and also to one or more files; `-a` appends. Useful to inspect a stream while saving it, though it breaks pipelines on SIGPIPE unless handled.",
+      "example": "printf 'one\\ntwo\\n' | tee copy.txt | wc -l",
+      "module": "06-streams-and-redirection"
+    },
+    {
+      "name": "comm",
+      "synopsis": "comm [-1] [-2] [-3] FILE1 FILE2",
+      "category": "Text & pipelines",
+      "summary": "Compare two sorted files line by line and print three columns: only in FILE1, only in FILE2 and in both. Suppress columns with `-1`, `-2`, `-3`.",
+      "example": "comm -12 sorted-a.txt sorted-b.txt",
+      "module": "07-pipes-and-filters"
+    },
+    {
+      "name": "od",
+      "synopsis": "od [-c] [-x] [FILE]",
+      "category": "Text & pipelines",
+      "summary": "Dump a file in octal (or other bases with `-x`, `-t`) to inspect bytes, line endings and non-printable characters.",
+      "example": "printf 'a\\r\\n' | od -c",
+      "module": "06-streams-and-redirection"
+    },
+    {
+      "name": "hexdump",
+      "synopsis": "hexdump [-C] [FILE]",
+      "category": "Text & pipelines",
+      "summary": "Display a file in hexadecimal and ASCII with `-C`, useful for checking binary formats and carriage returns.",
+      "example": "printf 'Hi\\n' | hexdump -C",
+      "module": "06-streams-and-redirection"
+    },
+    {
+      "name": "diff",
+      "synopsis": "diff [-u] [-r] FILE1 FILE2",
+      "category": "Text & pipelines",
+      "summary": "Compare files or directories and show how to change the first into the second. `-u` produces unified diff format that `patch` understands.",
+      "example": "diff -u old.conf new.conf",
+      "module": "10-sed-stream-editor"
+    },
+    {
+      "name": "patch",
+      "synopsis": "patch [-pN] < PATCHFILE",
+      "category": "Text & pipelines",
+      "summary": "Apply a unified diff to files in place. `-p0` or `-p1` controls how many leading path components to strip from diff headers.",
+      "example": "patch -p1 < fix.patch",
+      "module": "10-sed-stream-editor"
+    },
+    {
+      "name": "grep",
+      "synopsis": "grep [OPTION]... PATTERN [FILE]...",
+      "category": "Search & text processing",
+      "summary": "Print lines matching a basic or extended regular expression. Common flags: `-i` ignore case, `-v` invert, `-n` line numbers, `-r` recursive, `-E` ERE, `-F` fixed strings, `-q` quiet, `-o` only match.",
+      "example": "grep -RniE 'error|warn' logs/",
+      "module": "08-finding-and-searching"
+    },
+    {
+      "name": "egrep",
+      "synopsis": "egrep [OPTION]... PATTERN [FILE]...",
+      "category": "Search & text processing",
+      "summary": "Older alias for `grep -E` using extended regular expressions, where `+`, `?`, `|` and `()` are special without backslashes. Prefer `grep -E` in scripts.",
+      "example": "egrep -n '^[A-Z]{2}[0-9]{3}' codes.txt",
+      "module": "09-regular-expressions"
+    },
+    {
+      "name": "fgrep",
+      "synopsis": "fgrep [OPTION]... STRING [FILE]...",
+      "category": "Search & text processing",
+      "summary": "Older alias for `grep -F`: treat the pattern as a fixed string so regex metacharacters such as `.` and `*` match literally. Prefer `grep -F`.",
+      "example": "fgrep -n 'a.b' notes.txt",
+      "module": "09-regular-expressions"
+    },
+    {
+      "name": "sed",
+      "synopsis": "sed [-n] [-E] [-i] 'SCRIPT' [FILE]...",
+      "category": "Search & text processing",
+      "summary": "Edit a stream of lines with addresses and commands: `s/re/repl/flags` substitutes, `d` deletes, `p` prints, `-n` suppresses default output, `-i` edits files in place. `-E` enables extended regex.",
+      "example": "sed -E 's/[0-9]+/#/g' report.txt",
+      "module": "10-sed-stream-editor"
+    },
+    {
+      "name": "awk",
+      "synopsis": "awk [-F SEP] 'PROGRAM' [FILE]...",
+      "category": "Search & text processing",
+      "summary": "A field-oriented language for records: `$1`, `$NF`, `NR`, `NF`, patterns and `BEGIN`/`END` blocks. `-F` sets the field separator and `-v` passes variables.",
+      "example": "awk -F, 'NR > 1 { sum += $2 } END { print sum }' marks.csv",
+      "module": "11-awk-text-processing"
+    },
+    {
+      "name": "perl",
+      "synopsis": "perl [-ne] 'CODE' [FILE]...",
+      "category": "Search & text processing",
+      "summary": "Run Perl, a general-purpose language with powerful regular expressions. `-n` loops over input lines, `-e` supplies code and `-pi -e` edits files in place.",
+      "example": "perl -ne 'print if /^ERROR/' app.log",
+      "module": "12-perl-for-text"
+    },
+    {
+      "name": "locate",
+      "synopsis": "locate [OPTION] PATTERN",
+      "category": "Search & text processing",
+      "summary": "Look up file names in the prebuilt `mlocate`/`plocate` database; much faster than `find` but only as current as the last database update.",
+      "example": "locate -i notes | head",
+      "module": "08-finding-and-searching"
+    },
+    {
+      "name": "updatedb",
+      "synopsis": "updatedb [OPTION]",
+      "category": "Search & text processing",
+      "summary": "Rebuild the filename database used by `locate`. Usually run by a systemd timer or cron job and requires appropriate privileges.",
+      "example": "sudo updatedb",
+      "module": "08-finding-and-searching"
+    },
+    {
+      "name": "ps",
+      "synopsis": "ps [OPTION]",
+      "category": "Processes & jobs",
+      "summary": "List processes with PID, parent PID, terminal, CPU/memory and command. `ps aux` shows every user's processes; `ps -ef` uses full-format system style.",
+      "example": "ps -eo pid,ppid,stat,comm",
+      "module": "13-processes-and-jobs"
+    },
+    {
+      "name": "top",
+      "synopsis": "top [OPTION]",
+      "category": "Processes & jobs",
+      "summary": "Interactive process viewer sorted by CPU use by default; `P` sorts by CPU, `M` by memory and `q` quits. Batch mode `top -b -n 1` is script-friendly.",
+      "example": "top -b -n 1 | head -n 12",
+      "module": "13-processes-and-jobs"
+    },
+    {
+      "name": "pstree",
+      "synopsis": "pstree [-p] [-a] [PID]",
+      "category": "Processes & jobs",
+      "summary": "Show running processes as a tree of parent-child relationships; `-p` includes PIDs.",
+      "example": "pstree -p",
+      "module": "13-processes-and-jobs"
+    },
+    {
+      "name": "pgrep",
+      "synopsis": "pgrep [-f] [-u USER] PATTERN",
+      "category": "Processes & jobs",
+      "summary": "Find process IDs whose name or full command line (`-f`) matches a pattern. Pair with `pkill` or `kill` to act on them.",
+      "example": "pgrep -a sleep",
+      "module": "13-processes-and-jobs"
+    },
+    {
+      "name": "pkill",
+      "synopsis": "pkill [-SIGNAL] PATTERN",
+      "category": "Processes & jobs",
+      "summary": "Send a signal (SIGTERM by default) to processes matching a pattern. Test the pattern with `pgrep` first to avoid killing too much.",
+      "example": "pkill -TERM -f 'worker.py'",
+      "module": "13-processes-and-jobs"
+    },
+    {
+      "name": "kill",
+      "synopsis": "kill [-SIGNAL] PID...",
+      "category": "Processes & jobs",
+      "summary": "Send a signal to processes by PID or job spec. Default is SIGTERM (15), which asks politely; `kill -9` sends SIGKILL and cannot be caught; `kill -l` lists signal names.",
+      "example": "kill -TERM 4242",
+      "module": "13-processes-and-jobs"
+    },
+    {
+      "name": "killall",
+      "synopsis": "killall [-SIGNAL] NAME...",
+      "category": "Processes & jobs",
+      "summary": "Send a signal to every process with the given command name. Less precise than PID-based signalling; check with `pgrep` first.",
+      "example": "killall -TERM sleep",
+      "module": "13-processes-and-jobs"
+    },
+    {
+      "name": "jobs",
+      "synopsis": "jobs [-l] [-p]",
+      "category": "Processes & jobs",
+      "summary": "List background and stopped jobs in the current shell with their job numbers and states. `%1` refers to job 1.",
+      "example": "sleep 30 & jobs -l",
+      "module": "13-processes-and-jobs"
+    },
+    {
+      "name": "bg",
+      "synopsis": "bg [%JOB]",
+      "category": "Processes & jobs",
+      "summary": "Resume a stopped job in the background; with no argument it resumes the current job. Its PID is shown when the job starts or resumes.",
+      "example": "bg %1",
+      "module": "13-processes-and-jobs"
+    },
+    {
+      "name": "fg",
+      "synopsis": "fg [%JOB]",
+      "category": "Processes & jobs",
+      "summary": "Bring a background or stopped job to the foreground so it can read the terminal and receive Ctrl-C.",
+      "example": "fg %1",
+      "module": "13-processes-and-jobs"
+    },
+    {
+      "name": "wait",
+      "synopsis": "wait [PID or %JOB...]",
+      "category": "Processes & jobs",
+      "summary": "Wait for background children to finish and return the status of the last one; with no arguments waits for all current children.",
+      "example": "sleep 1 & pid=$!; wait \"$pid\"; echo done",
+      "module": "13-processes-and-jobs"
+    },
+    {
+      "name": "nohup",
+      "synopsis": "nohup COMMAND [ARG]...",
+      "category": "Processes & jobs",
+      "summary": "Run a command immune to hangup (SIGHUP) and redirect its output to `nohup.out` when stdout is a terminal. Combine with `&` or `setsid` for long jobs.",
+      "example": "nohup ./backup.sh > backup.log 2>&1 &",
+      "module": "13-processes-and-jobs"
+    },
+    {
+      "name": "nice",
+      "synopsis": "nice [-n N] COMMAND",
+      "category": "Processes & jobs",
+      "summary": "Start a command with a scheduling niceness from -20 (highest priority) to 19 (lowest). Regular users may only increase niceness.",
+      "example": "nice -n 10 ./report.sh",
+      "module": "13-processes-and-jobs"
+    },
+    {
+      "name": "renice",
+      "synopsis": "renice -n N -p PID",
+      "category": "Processes & jobs",
+      "summary": "Change the niceness of running processes. Lowering niceness requires root.",
+      "example": "renice -n 5 -p 4242",
+      "module": "13-processes-and-jobs"
+    },
+    {
+      "name": "time",
+      "synopsis": "time COMMAND [ARG]...",
+      "category": "Processes & jobs",
+      "summary": "Measure elapsed real time, user CPU time and system CPU time for a command. Bash's keyword reports to stderr; `/usr/bin/time -v` adds detailed statistics.",
+      "example": "time sleep 1",
+      "module": "13-processes-and-jobs"
+    },
+    {
+      "name": "timeout",
+      "synopsis": "timeout [OPTION] DURATION COMMAND [ARG]...",
+      "category": "Processes & jobs",
+      "summary": "Run a command with a time limit; if it is still running after DURATION, send SIGTERM (or the signal given with `-s`). Exits 124 when it times out.",
+      "example": "timeout 5s curl -fsS http://example.com/",
+      "module": "32-networking-from-scripts"
+    },
+    {
+      "name": "lsof",
+      "synopsis": "lsof [-i] [-p PID] [PATH]",
+      "category": "Processes & jobs",
+      "summary": "List open files and the processes holding them, including sockets (`-i`), a process's files (`-p`) or a mount point/directory. Useful before `umount` or when diagnosing deleted-but-open files.",
+      "example": "lsof +D /mnt/usb",
+      "module": "33-security-and-sysadmin-scripts"
+    },
+    {
+      "name": "systemctl",
+      "synopsis": "systemctl [OPTION] COMMAND [UNIT]",
+      "category": "Boot & scheduling",
+      "summary": "Control and inspect systemd services, sockets, timers and targets: `status`, `start`, `stop`, `restart`, `enable`, `disable`, `is-active`, `list-timers`. `--user` operates on user units.",
+      "example": "systemctl status cron",
+      "module": "17-scheduling-and-boot"
+    },
+    {
+      "name": "service",
+      "synopsis": "service NAME COMMAND",
+      "category": "Boot & scheduling",
+      "summary": "Compatibility wrapper for SysV init scripts and some systemd services, e.g. `service ssh status`. Prefer `systemctl` on systemd systems.",
+      "example": "service ssh status",
+      "module": "17-scheduling-and-boot"
+    },
+    {
+      "name": "journalctl",
+      "synopsis": "journalctl [OPTION] [MATCH]",
+      "category": "Boot & scheduling",
+      "summary": "Query the systemd journal: `-u UNIT` filters by unit, `-b` shows the current boot, `-f` follows and `-p err` filters priority. `--since` and `--until` limit time.",
+      "example": "journalctl -u cron --since today",
+      "module": "17-scheduling-and-boot"
+    },
+    {
+      "name": "systemd-analyze",
+      "synopsis": "systemd-analyze [COMMAND]",
+      "category": "Boot & scheduling",
+      "summary": "Inspect boot timing and unit configuration: `time` shows how long boot took, `blame` ranks slow services and `verify UNIT` checks a unit file.",
+      "example": "systemd-analyze time",
+      "module": "17-scheduling-and-boot"
+    },
+    {
+      "name": "runlevel",
+      "synopsis": "runlevel",
+      "category": "Boot & scheduling",
+      "summary": "Print the previous and current SysV runlevels. On systemd systems it is a compatibility command; `systemctl get-default` shows the default target.",
+      "example": "runlevel",
+      "module": "17-scheduling-and-boot"
+    },
+    {
+      "name": "chkconfig",
+      "synopsis": "chkconfig [--list] [NAME] [on|off]",
+      "category": "Boot & scheduling",
+      "summary": "Manage SysV init service links on older distributions. On modern systemd systems use `systemctl enable` and `systemctl disable`.",
+      "example": "chkconfig --list",
+      "module": "17-scheduling-and-boot"
+    },
+    {
+      "name": "crontab",
+      "synopsis": "crontab [-l] [-e] [-r] [FILE]",
+      "category": "Boot & scheduling",
+      "summary": "Install, list or edit a user's cron table. Each job line has five time fields (minute, hour, day, month, weekday) followed by the command; `-r` removes the entire table.",
+      "example": "crontab -l | grep backup",
+      "module": "17-scheduling-and-boot"
+    },
+    {
+      "name": "at",
+      "synopsis": "at TIME",
+      "category": "Boot & scheduling",
+      "summary": "Schedule a one-off command to run later, read from standard input or a file; list with `atq` and remove with `atrm`. The atd daemon must be running.",
+      "example": "echo './backup.sh' | at 02:00",
+      "module": "17-scheduling-and-boot"
+    },
+    {
+      "name": "atq",
+      "synopsis": "atq",
+      "category": "Boot & scheduling",
+      "summary": "List pending one-off `at` jobs with their job numbers and scheduled times. Remove one with `atrm JOB`.",
+      "example": "atq",
+      "module": "17-scheduling-and-boot"
+    },
+    {
+      "name": "ip",
+      "synopsis": "ip [OPTION] OBJECT [COMMAND]",
+      "category": "Networking",
+      "summary": "Modern tool for network configuration and inspection: `ip addr show` (addresses), `ip link` (interfaces), `ip route` (routing table) and `ip neigh` (ARP cache).",
+      "example": "ip -brief addr",
+      "module": "18-networking-tools"
+    },
+    {
+      "name": "ifconfig",
+      "synopsis": "ifconfig [INTERFACE]",
+      "category": "Networking",
+      "summary": "Legacy interface configuration and status tool. Show addresses and counters; modern systems prefer `ip addr` and `ip link`.",
+      "example": "ifconfig -a",
+      "module": "18-networking-tools"
+    },
+    {
+      "name": "ss",
+      "synopsis": "ss [OPTION]",
+      "category": "Networking",
+      "summary": "Show socket statistics from the kernel: `-t` TCP, `-u` UDP, `-l` listening, `-n` numeric ports, `-p` processes. The modern replacement for `netstat`.",
+      "example": "ss -tulpn",
+      "module": "18-networking-tools"
+    },
+    {
+      "name": "netstat",
+      "synopsis": "netstat [OPTION]",
+      "category": "Networking",
+      "summary": "Legacy socket, routing and interface statistics tool; `-tulpn` mirrors common `ss` usage. May need the net-tools package.",
+      "example": "netstat -tulpn",
+      "module": "18-networking-tools"
+    },
+    {
+      "name": "ping",
+      "synopsis": "ping [-c COUNT] HOST",
+      "category": "Networking",
+      "summary": "Send ICMP echo requests and report round-trip times and packet loss. `-c` limits the count for scripts; ICMP is often blocked by firewalls.",
+      "example": "ping -c 3 192.0.2.10",
+      "module": "18-networking-tools"
+    },
+    {
+      "name": "dig",
+      "synopsis": "dig [@SERVER] NAME [TYPE]",
+      "category": "Networking",
+      "summary": "Query DNS records and display the full answer, authority and additional sections. `+short` trims output, `MX`/`TXT`/`A` choose the record type.",
+      "example": "dig +short example.com A",
+      "module": "18-networking-tools"
+    },
+    {
+      "name": "host",
+      "synopsis": "host [-t TYPE] NAME [SERVER]",
+      "category": "Networking",
+      "summary": "Compact DNS lookup tool that translates names to addresses and addresses to names; `-t MX` selects a record type.",
+      "example": "host example.com",
+      "module": "18-networking-tools"
+    },
+    {
+      "name": "nslookup",
+      "synopsis": "nslookup [NAME] [SERVER]",
+      "category": "Networking",
+      "summary": "Classic interactive or one-shot DNS query tool. `dig` gives more detail for troubleshooting, while `nslookup` is familiar on many platforms.",
+      "example": "nslookup example.com",
+      "module": "18-networking-tools"
+    },
+    {
+      "name": "traceroute",
+      "synopsis": "traceroute [OPTION] HOST",
+      "category": "Networking",
+      "summary": "Map the router path to a host and show per-hop latency. `-n` skips reverse DNS, `-T` uses TCP probes (often needs root).",
+      "example": "traceroute -n example.com",
+      "module": "18-networking-tools"
+    },
+    {
+      "name": "nc",
+      "synopsis": "nc [OPTION] [HOST] [PORT]",
+      "category": "Networking",
+      "summary": "Netcat: connect to or listen on TCP/UDP ports, transfer raw bytes and probe services. `-l` listens, `-p` sets a port in some variants, `-w` sets a timeout and `-z` scans without sending data.",
+      "example": "printf 'GET / HTTP/1.0\\r\\n\\r\\n' | nc -w 3 example.com 80",
+      "module": "32-networking-from-scripts"
+    },
+    {
+      "name": "ssh",
+      "synopsis": "ssh [OPTION] [USER@]HOST [COMMAND]",
+      "category": "Networking",
+      "summary": "Open an encrypted remote shell or run a single remote command. Uses `~/.ssh/config`, key authentication and `-p` for a non-standard port.",
+      "example": "ssh student@192.0.2.10 'uptime'",
+      "module": "18-networking-tools"
+    },
+    {
+      "name": "scp",
+      "synopsis": "scp [OPTION] SOURCE... DEST",
+      "category": "Networking",
+      "summary": "Copy files between hosts over SSH. `-r` copies directories and `-P` selects the remote port on OpenSSH; `sftp` and `rsync -e ssh` are alternatives.",
+      "example": "scp report.txt student@192.0.2.10:/tmp/",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "sftp",
+      "synopsis": "sftp [OPTION] [USER@]HOST",
+      "category": "Networking",
+      "summary": "Interactive file transfer over SSH with `get`, `put`, `ls`, `cd`, `mkdir` and `bye` commands, or batch mode with `-b FILE`.",
+      "example": "sftp student@192.0.2.10",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "rsync",
+      "synopsis": "rsync [OPTION] SOURCE DEST",
+      "category": "Networking",
+      "summary": "Efficient file synchroniser that transfers only differences. `-a` preserves attributes, `-v` is verbose, `--delete` removes extra destination files and `--dry-run` previews. Do not confuse trailing slash semantics.",
+      "example": "rsync -av --dry-run src/ backup/",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "curl",
+      "synopsis": "curl [OPTION] URL",
+      "category": "Networking",
+      "summary": "Transfer data with HTTP, HTTPS, FTP and other protocols. `-sS` silences the progress meter but shows errors, `-f` fails on HTTP errors, `-L` follows redirects, `-o FILE` saves output and `-I` fetches headers.",
+      "example": "curl -fsS http://example.com/ -o page.html",
+      "module": "32-networking-from-scripts"
+    },
+    {
+      "name": "wget",
+      "synopsis": "wget [OPTION] URL...",
+      "category": "Networking",
+      "summary": "Download files over HTTP, HTTPS and FTP with recursive mirroring and resume support (`-c`, `-O`, `-q`, `--spider`).",
+      "example": "wget -q -O page.html http://example.com/",
+      "module": "18-networking-tools"
+    },
+    {
+      "name": "resolvectl",
+      "synopsis": "resolvectl [COMMAND] [LINK]",
+      "category": "Networking",
+      "summary": "Query and configure systemd-resolved DNS settings: `resolvectl status`, `resolvectl query NAME` and `resolvectl flush-caches`.",
+      "example": "resolvectl status",
+      "module": "18-networking-tools"
+    },
+    {
+      "name": "ssh-keygen",
+      "synopsis": "ssh-keygen [-t TYPE] [-C COMMENT] [-f FILE]",
+      "category": "Networking",
+      "summary": "Create, inspect or convert SSH keys. `-t ed25519` selects a modern key type; the public `.pub` file goes into `~/.ssh/authorized_keys` on servers.",
+      "example": "ssh-keygen -t ed25519 -C 'lab key'",
+      "module": "33-security-and-sysadmin-scripts"
+    },
+    {
+      "name": "tar",
+      "synopsis": "tar [-c|-x|-t] [-z|-j|-J] -f ARCHIVE [FILE...]",
+      "category": "Archives & checksums",
+      "summary": "Create (`-c`), extract (`-x`) or list (`-t`) tar archives, with gzip (`-z`), bzip2 (`-j`) or xz (`-J`) compression. `-C DIR` changes directory and `-p` preserves permissions.",
+      "example": "tar -czf backup.tar.gz -C src .",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "gzip",
+      "synopsis": "gzip [-d] [-k] [-9] [FILE]...",
+      "category": "Archives & checksums",
+      "summary": "Compress files to `.gz` and replace the original by default; `-k` keeps the original, `-d` is equivalent to `gunzip`, `-9` requests best compression and `-c` writes to stdout.",
+      "example": "gzip -k report.txt",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "gunzip",
+      "synopsis": "gunzip [FILE]...",
+      "category": "Archives & checksums",
+      "summary": "Decompress `.gz` files, restoring the original name and removing the compressed file unless `-k` is given.",
+      "example": "gunzip report.txt.gz",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "bzip2",
+      "synopsis": "bzip2 [-d] [-k] [-9] [FILE]...",
+      "category": "Archives & checksums",
+      "summary": "Compress files with the bzip2 algorithm (`.bz2`); usually smaller than gzip but slower. `-d` decompresses and `-k` keeps originals.",
+      "example": "bzip2 -k report.txt",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "bunzip2",
+      "synopsis": "bunzip2 [FILE]...",
+      "category": "Archives & checksums",
+      "summary": "Decompress `.bz2` files; equivalent to `bzip2 -d`.",
+      "example": "bunzip2 report.txt.bz2",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "xz",
+      "synopsis": "xz [-d] [-k] [-9] [FILE]...",
+      "category": "Archives & checksums",
+      "summary": "Compress files with the LZMA2 `.xz` format, often the best ratio of the common tools at the cost of speed and memory.",
+      "example": "xz -k report.txt",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "unxz",
+      "synopsis": "unxz [FILE]...",
+      "category": "Archives & checksums",
+      "summary": "Decompress `.xz` files; equivalent to `xz -d`.",
+      "example": "unxz report.txt.xz",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "zip",
+      "synopsis": "zip [-r] ARCHIVE.zip FILE...",
+      "category": "Archives & checksums",
+      "summary": "Create a ZIP archive; `-r` descends into directories and `-q` quiets output. ZIP stores an index, unlike a tar stream, so it supports random access and is portable to Windows.",
+      "example": "zip -r site.zip site/",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "unzip",
+      "synopsis": "unzip [-l] [-d DIR] ARCHIVE.zip",
+      "category": "Archives & checksums",
+      "summary": "List (`-l`), test (`-t`) or extract a ZIP archive, optionally into `-d DIR`. Listing first helps avoid overwriting existing files.",
+      "example": "unzip -l site.zip",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "cpio",
+      "synopsis": "cpio [-o|-i|-p] [OPTION]",
+      "category": "Archives & checksums",
+      "summary": "Copy files to and from cpio archives using lists on standard input (`find ... -print0 | cpio --null -ov`); still common for initramfs images.",
+      "example": "find src -type f | cpio -o > archive.cpio",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "sha256sum",
+      "synopsis": "sha256sum [FILE]...",
+      "category": "Archives & checksums",
+      "summary": "Print or verify SHA-256 checksums. `sha256sum -c FILE.sha256` checks listed files and reports OK or FAILED; safe for verifying downloads and manifests.",
+      "example": "sha256sum report.txt",
+      "module": "33-security-and-sysadmin-scripts"
+    },
+    {
+      "name": "sha1sum",
+      "synopsis": "sha1sum [FILE]...",
+      "category": "Archives & checksums",
+      "summary": "Print or verify SHA-1 checksums. SHA-1 is no longer collision-resistant, so use it only for legacy compatibility, not security decisions.",
+      "example": "sha1sum report.txt",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "md5sum",
+      "synopsis": "md5sum [FILE]...",
+      "category": "Archives & checksums",
+      "summary": "Print or verify MD5 checksums; useful for casual integrity checks but cryptographically broken, so prefer `sha256sum` for security.",
+      "example": "md5sum report.txt",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "cmp",
+      "synopsis": "cmp [OPTION] FILE1 FILE2",
+      "category": "Archives & checksums",
+      "summary": "Compare two files byte by byte and report the first difference; `-s` is silent and only sets the exit status, which is useful in tests and scripts.",
+      "example": "cmp -s old.bin new.bin && echo same",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "base64",
+      "synopsis": "base64 [-d] [-w COLS] [FILE]",
+      "category": "Archives & checksums",
+      "summary": "Encode binary data as base64 text or decode with `-d`. `-w 0` disables line wrapping when embedding data in scripts or JSON.",
+      "example": "printf 'lab' | base64",
+      "module": "14-archives-and-transfer"
+    },
+    {
+      "name": "jq",
+      "synopsis": "jq [OPTION] FILTER [FILE...]",
+      "category": "Data & security",
+      "summary": "Query and transform JSON from files or stdin: `.key`, `.[]`, pipes, `select()`, `map()`, `-r` raw string output, `-e` exit status from the filter and `-c` compact output.",
+      "example": "jq -r '.students[] | select(.marks >= 80) | .name' data/students.json",
+      "module": "31-real-data-csv-logs-json"
+    },
+    {
+      "name": "python3",
+      "synopsis": "python3 [OPTION] [SCRIPT [ARG...]]",
+      "category": "Data & security",
+      "summary": "Run Python 3 for quick data processing, JSON/CSV parsing and tests. `-c CODE` runs a string, `-m MODULE` runs a module such as `json.tool` and `- <<'PY'` reads a script from stdin.",
+      "example": "python3 -c 'import json,sys; print(json.load(sys.stdin)[\"status\"])' <<< '{\"status\":\"ok\"}'",
+      "module": "31-real-data-csv-logs-json"
+    },
+    {
+      "name": "iconv",
+      "synopsis": "iconv -f FROM -t TO [-o FILE] [FILE]",
+      "category": "Data & security",
+      "summary": "Convert text between character encodings, for example from `ISO-8859-1` to `UTF-8`; `-l` lists supported encodings and `-c` drops unconvertible characters.",
+      "example": "iconv -f ISO-8859-1 -t UTF-8 old.txt > new.txt",
+      "module": "31-real-data-csv-logs-json"
+    },
+    {
+      "name": "dos2unix",
+      "synopsis": "dos2unix [OPTION] FILE...",
+      "category": "Data & security",
+      "summary": "Convert CRLF line endings to LF in place. If the tool is absent, strip carriage returns with `sed -i 's/\\r$//' FILE` or `tr -d '\\r'`.",
+      "example": "dos2unix report.csv",
+      "module": "31-real-data-csv-logs-json"
+    },
+    {
+      "name": "openssl",
+      "synopsis": "openssl COMMAND [OPTION]...",
+      "category": "Data & security",
+      "summary": "Cryptography toolkit for certificates, hashes, encryption and TLS checks: `openssl dgst -sha256 FILE`, `openssl s_client -connect HOST:443`, `openssl x509 -in cert.pem -text -noout`.",
+      "example": "openssl dgst -sha256 report.txt",
+      "module": "33-security-and-sysadmin-scripts"
+    },
+    {
+      "name": "gpg",
+      "synopsis": "gpg [OPTION] [FILE]",
+      "category": "Data & security",
+      "summary": "GnuPG for signing, encrypting and verifying files and messages. `--verify`, `--encrypt --recipient`, `--decrypt` and `--armor` cover common batch operations.",
+      "example": "gpg --verify release.tar.gz.asc release.tar.gz",
+      "module": "33-security-and-sysadmin-scripts"
+    },
+    {
+      "name": "vi",
+      "synopsis": "vi [OPTION] [FILE]",
+      "category": "C toolchain",
+      "summary": "The POSIX visual editor (usually Vim). Modal editing: `i` insert, `Esc` normal mode, `:w` write, `:q` quit, `:wq` save and quit, `/word` search and `dd` delete a line. `vimtutor` teaches the basics.",
+      "example": "vi hello.c",
+      "module": "34-c-vi-and-gcc"
+    },
+    {
+      "name": "vim",
+      "synopsis": "vim [OPTION] [FILE]",
+      "category": "C toolchain",
+      "summary": "Vi IMproved with syntax highlighting, windows, visual mode and `:make` integration. `vim -u NONE FILE` starts without your vimrc for clean demonstrations.",
+      "example": "vim -u NONE hello.c",
+      "module": "34-c-vi-and-gcc"
+    },
+    {
+      "name": "nano",
+      "synopsis": "nano [OPTION] [FILE]",
+      "category": "C toolchain",
+      "summary": "A simple modeless terminal editor with on-screen shortcuts (`Ctrl+O` write, `Ctrl+X` exit). Useful for quick config edits when you do not want Vim modes.",
+      "example": "nano notes.txt",
+      "module": "34-c-vi-and-gcc"
+    },
+    {
+      "name": "gcc",
+      "synopsis": "gcc [OPTION] FILE...",
+      "category": "C toolchain",
+      "summary": "The GNU C compiler driver: preprocess, compile, assemble and link. Key flags include `-std=c11`, `-Wall -Wextra -Werror`, `-g`, `-O2`, `-c`, `-o OUT`, `-I DIR`, `-L DIR`, `-lLIB`, `-static` and sanitizers such as `-fsanitize=address,undefined`.",
+      "example": "gcc -std=c11 -Wall -Wextra -Werror -g hello.c -o hello",
+      "module": "34-c-vi-and-gcc"
+    },
+    {
+      "name": "cc",
+      "synopsis": "cc [OPTION] FILE...",
+      "category": "C toolchain",
+      "summary": "The system C compiler alias, normally pointing at gcc or clang. Use it in portable Makefiles and pass the same warning and standard flags as `gcc`.",
+      "example": "cc -std=c11 -Wall -Wextra -g hello.c -o hello",
+      "module": "34-c-vi-and-gcc"
+    },
+    {
+      "name": "cpp",
+      "synopsis": "cpp [OPTION] [FILE]",
+      "category": "C toolchain",
+      "summary": "Run only the C preprocessor and print expanded source with `#include` files pulled in and macros expanded; useful to debug tricky macro or header problems.",
+      "example": "cpp hello.c | tail -n 20",
+      "module": "34-c-vi-and-gcc"
+    },
+    {
+      "name": "as",
+      "synopsis": "as [OPTION] FILE...",
+      "category": "C toolchain",
+      "summary": "The GNU assembler: turn compiler-generated `.s` assembly into an object file `.o`. Usually invoked by `gcc`, but visible with `gcc -S` then `as`.",
+      "example": "gcc -S hello.c -o hello.s && as hello.s -o hello.o",
+      "module": "35-c-projects-and-make"
+    },
+    {
+      "name": "ld",
+      "synopsis": "ld [OPTION] FILE...",
+      "category": "C toolchain",
+      "summary": "The linker: combine object files and libraries into an executable or shared object. `gcc` drives it with the right startup files and library paths.",
+      "example": "ld --version",
+      "module": "35-c-projects-and-make"
+    },
+    {
+      "name": "make",
+      "synopsis": "make [-f FILE] [OPTION] [TARGET...]",
+      "category": "C toolchain",
+      "summary": "Build targets from dependency rules in a Makefile. Variables like `CC`, `CFLAGS`, automatic variables `$@`, `$<`, `$^`, and targets such as `all`, `clean` and `.PHONY` are the core vocabulary. `-n` previews, `-j N` builds in parallel and `-B` forces rebuild.",
+      "example": "make -n",
+      "module": "35-c-projects-and-make"
+    },
+    {
+      "name": "ar",
+      "synopsis": "ar rcs LIB.a OBJ...",
+      "category": "C toolchain",
+      "summary": "Create and inspect static library archives: `rcs` replaces/inserts objects and writes an index, `t` lists members and `x` extracts. Link with `gcc main.o lib/libfoo.a` or `-Llib -lfoo`.",
+      "example": "ar rcs lib/libcalc.a build/calc.o",
+      "module": "37-c-libraries-and-gdb"
+    },
+    {
+      "name": "nm",
+      "synopsis": "nm [OPTION] FILE...",
+      "category": "C toolchain",
+      "summary": "List symbols in object files, archives and executables; type letters show defined text/data/bss symbols (`T`, `D`, `B`, `R`) versus undefined (`U`). `-g` shows external symbols and `--defined-only` hides imports.",
+      "example": "nm -g --defined-only lib/libcalc.a",
+      "module": "37-c-libraries-and-gdb"
+    },
+    {
+      "name": "readelf",
+      "synopsis": "readelf [OPTION] ELF...",
+      "category": "C toolchain",
+      "summary": "Inspect ELF headers, sections, symbols, dynamic entries and relocations without needing the binary's architecture. `-d` shows needed libraries, SONAME and rpath; `-h` shows the ELF header.",
+      "example": "readelf -d app | grep NEEDED",
+      "module": "37-c-libraries-and-gdb"
+    },
+    {
+      "name": "objdump",
+      "synopsis": "objdump [OPTION] FILE...",
+      "category": "C toolchain",
+      "summary": "Display object file information: `-d` disassembles, `-t` lists symbols and `-p` shows ELF program headers. Use `objdump -d -M intel` for Intel syntax disassembly.",
+      "example": "objdump -d hello | head -n 30",
+      "module": "37-c-libraries-and-gdb"
+    },
+    {
+      "name": "ldd",
+      "synopsis": "ldd [OPTION] PROGRAM",
+      "category": "C toolchain",
+      "summary": "Show the shared libraries a dynamically linked executable needs and which path the dynamic loader resolves for each. Never run `ldd` on untrusted binaries; use `objdump -p` or `readelf -d` instead.",
+      "example": "ldd ./app",
+      "module": "37-c-libraries-and-gdb"
+    },
+    {
+      "name": "ldconfig",
+      "synopsis": "ldconfig [-p] [DIR]",
+      "category": "C toolchain",
+      "summary": "Rebuild the dynamic linker cache and create soname symlinks from directories listed in `/etc/ld.so.conf`; `-p` prints the cache. Requires root when updating system directories.",
+      "example": "ldconfig -p | grep libcalc",
+      "module": "37-c-libraries-and-gdb"
+    },
+    {
+      "name": "strip",
+      "synopsis": "strip [OPTION] FILE...",
+      "category": "C toolchain",
+      "summary": "Remove symbol tables and debug information from an executable or shared object to reduce its size. Keep an unstripped copy for debugging.",
+      "example": "strip app",
+      "module": "37-c-libraries-and-gdb"
+    },
+    {
+      "name": "size",
+      "synopsis": "size [-A] FILE...",
+      "category": "C toolchain",
+      "summary": "Report the text, data and bss section sizes of object files and executables.",
+      "example": "size app",
+      "module": "37-c-libraries-and-gdb"
+    },
+    {
+      "name": "strings",
+      "synopsis": "strings [-n LEN] [FILE]...",
+      "category": "C toolchain",
+      "summary": "Extract printable character sequences from a binary or data file; useful for spotting messages, paths and version strings.",
+      "example": "strings app | head -n 20",
+      "module": "37-c-libraries-and-gdb"
+    },
+    {
+      "name": "addr2line",
+      "synopsis": "addr2line [-e FILE] ADDRESS...",
+      "category": "C toolchain",
+      "summary": "Translate a code address (for example one reported by a sanitizer or crash backtrace) into a source file and line number when the binary was built with `-g`.",
+      "example": "addr2line -e app -f 0x1149",
+      "module": "37-c-libraries-and-gdb"
+    },
+    {
+      "name": "gdb",
+      "synopsis": "gdb [OPTION] [PROGRAM [CORE|PID]]",
+      "category": "C toolchain",
+      "summary": "The GNU debugger. Compile with `-g`, then use `break`, `run`, `next`, `step`, `print`, `backtrace`, `info locals`, `watch` and `quit`. `gdb -batch -ex run -ex bt --args ./app arg` runs non-interactively.",
+      "example": "gdb -batch -ex run -ex bt --args ./app 5",
+      "module": "37-c-libraries-and-gdb"
+    },
+    {
+      "name": "valgrind",
+      "synopsis": "valgrind [OPTION] PROGRAM [ARG...]",
+      "category": "C toolchain",
+      "summary": "Dynamic analysis tools for memory errors and leaks; `--leak-check=full` reports leaks and `--tool=helgrind` checks threading. Slower than sanitizers, so use it on small deterministic tests.",
+      "example": "valgrind --leak-check=full ./app 5",
+      "module": "36-c-memory-management"
+    },
+    {
+      "name": "strace",
+      "synopsis": "strace [OPTION] COMMAND [ARG...]",
+      "category": "C toolchain",
+      "summary": "Trace system calls and signals made by a process: `-f` follows children, `-e trace=openat,read,write` filters calls and `-o FILE` writes to a log. Helpful for diagnosing file, process and signal behaviour.",
+      "example": "strace -f -e trace=process ./app 2>&1 | head -n 20",
+      "module": "38-c-processes-and-signals"
+    },
+    {
+      "name": "ltrace",
+      "synopsis": "ltrace [OPTION] COMMAND [ARG...]",
+      "category": "C toolchain",
+      "summary": "Trace library function calls made by a dynamically linked program, showing arguments and return values.",
+      "example": "ltrace ./app 2>&1 | head -n 20",
+      "module": "37-c-libraries-and-gdb"
+    },
+    {
+      "name": "gprof",
+      "synopsis": "gprof [OPTION] [PROGRAM [PROFILE]]",
+      "category": "C toolchain",
+      "summary": "Read gmon.out profiling data produced by a binary compiled with `-pg` and print a flat call graph and per-function time estimates.",
+      "example": "gprof ./app gmon.out",
+      "module": "37-c-libraries-and-gdb"
+    },
+    {
+      "name": "gcov",
+      "synopsis": "gcov [OPTION] SOURCE...",
+      "category": "C toolchain",
+      "summary": "Generate line-by-line coverage reports from `.gcno`/`.gcda` files produced by compiling and running with `--coverage`.",
+      "example": "gcov hello.c",
+      "module": "35-c-projects-and-make"
+    },
+    {
+      "name": "fork",
+      "synopsis": "pid_t fork(void)",
+      "category": "C APIs & syscalls",
+      "summary": "Create a child process by duplicating the caller. Returns 0 in the child, the child's PID in the parent and -1 on failure. Branch immediately on the return value and reap children with `waitpid`.",
+      "example": "pid_t pid = fork(); if (pid == 0) { _exit(0); } waitpid(pid, NULL, 0);",
+      "module": "38-c-processes-and-signals"
+    },
+    {
+      "name": "execve",
+      "synopsis": "int execve(const char *path, char *const argv[], char *const envp[])",
+      "category": "C APIs & syscalls",
+      "summary": "Replace the current process image with an executable at an exact path, passing arguments and an explicit environment. Never returns on success; on failure returns -1.",
+      "example": "char *args[] = { \"/bin/echo\", \"hi\", NULL }; execve(args[0], args, environ);",
+      "module": "38-c-processes-and-signals"
+    },
+    {
+      "name": "execvp",
+      "synopsis": "int execvp(const char *file, char *const argv[])",
+      "category": "C APIs & syscalls",
+      "summary": "Replace the process image with a program looked up on `PATH`. `argv[0]` is conventionally the command name and the array ends with NULL. On failure print an error and call `_exit(127)`.",
+      "example": "char *args[] = { \"sort\", \"-n\", NULL }; execvp(args[0], args); _exit(127);",
+      "module": "38-c-processes-and-signals"
+    },
+    {
+      "name": "waitpid",
+      "synopsis": "pid_t waitpid(pid_t pid, int *status, int options)",
+      "category": "C APIs & syscalls",
+      "summary": "Wait for a child to change state and store its packed status. Use `WIFEXITED`/`WEXITSTATUS`, `WIFSIGNALED`/`WTERMSIG`; `pid = -1` waits for any child, `WNOHANG` polls without blocking and `EINTR` should be retried.",
+      "example": "int status; while (waitpid(pid, &status, 0) < 0 && errno == EINTR) { }",
+      "module": "38-c-processes-and-signals"
+    },
+    {
+      "name": "sigaction",
+      "synopsis": "int sigaction(int signum, const struct sigaction *act, struct sigaction *oldact)",
+      "category": "C APIs & syscalls",
+      "summary": "Install a signal handler with well-defined semantics. Zero the struct, set `sa_handler`, initialise `sa_mask` with `sigemptyset` and choose flags such as `SA_RESTART`. Handlers may only call async-signal-safe functions and set `volatile sig_atomic_t` flags.",
+      "example": "struct sigaction sa = {0}; sa.sa_handler = on_term; sigemptyset(&sa.sa_mask); sigaction(SIGTERM, &sa, NULL);",
+      "module": "38-c-processes-and-signals"
+    },
+    {
+      "name": "sigprocmask",
+      "synopsis": "int sigprocmask(int how, const sigset_t *set, sigset_t *oldset)",
+      "category": "C APIs & syscalls",
+      "summary": "Block or unblock signals using `SIG_BLOCK`, `SIG_UNBLOCK` or `SIG_SETMASK`. Blocked signals stay pending until unblocked; `SIGKILL` and `SIGSTOP` cannot be blocked.",
+      "example": "sigset_t set; sigemptyset(&set); sigaddset(&set, SIGUSR1); sigprocmask(SIG_BLOCK, &set, NULL);",
+      "module": "38-c-processes-and-signals"
+    },
+    {
+      "name": "pipe",
+      "synopsis": "int pipe(int fds[2])",
+      "category": "C APIs & syscalls",
+      "summary": "Create a one-way byte-stream channel: `fds[0]` is the read end and `fds[1]` the write end. Close unused ends in every process so readers see EOF when writers finish.",
+      "example": "int fds[2]; pipe(fds); write(fds[1], \"hi\\n\", 3); close(fds[1]);",
+      "module": "38-c-processes-and-signals"
+    },
+    {
+      "name": "dup2",
+      "synopsis": "int dup2(int oldfd, int newfd)",
+      "category": "C APIs & syscalls",
+      "summary": "Make `newfd` a copy of `oldfd`, closing `newfd` first if open. Use it in a forked child before `exec` to redirect stdin, stdout or stderr onto a file or pipe, e.g. `dup2(fds[1], STDOUT_FILENO)`.",
+      "example": "dup2(fds[1], STDOUT_FILENO); close(fds[1]); execvp(\"sort\", args);",
+      "module": "38-c-processes-and-signals"
+    },
+    {
+      "name": "raise",
+      "synopsis": "int raise(int sig)",
+      "category": "C APIs & syscalls",
+      "summary": "Send a signal to the calling thread, as if by `kill(getpid(), sig)`. Useful in tests and examples because delivery is synchronous and deterministic.",
+      "example": "raise(SIGUSR1);",
+      "module": "38-c-processes-and-signals"
+    },
+    {
+      "name": "getpid",
+      "synopsis": "pid_t getpid(void)",
+      "category": "C APIs & syscalls",
+      "summary": "Return the process ID of the calling process; `getppid()` returns the parent's PID. Useful for log prefixes, temporary file names and checking `fork` behaviour.",
+      "example": "printf(\"pid=%ld\\n\", (long)getpid());",
+      "module": "38-c-processes-and-signals"
+    }
+  ]
+}

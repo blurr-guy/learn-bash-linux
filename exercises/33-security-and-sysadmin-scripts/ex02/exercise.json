@@ -1,0 +1,20 @@
+{
+  "id": "33-security-and-sysadmin-scripts/ex02",
+  "num": 2,
+  "title": "Manifest verifier",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `verify-manifest.sh MANIFEST DIR` that verifies files under directory DIR against a checksum manifest. MANIFEST consists of lines of the form `<64 hex digits>  <relative-path>` (two spaces between digest and path); strip one trailing carriage return from each line before validating. Blank lines and lines starting with `#` are ignored. A non-ignored line is invalid if it does not match that format, the digest contains non-hex characters, the path contains characters outside `[A-Za-z0-9._/-]`, starts with `/`, ends with `/`, contains an empty path segment (`//`), or contains a `.` or `..` path segment; duplicate paths are also invalid. On the first invalid line print `verify-manifest.sh: bad manifest line <physical-line-number>: <cleaned line>` on stderr and exit 2 with no stdout. If MANIFEST is missing, not a regular file or unreadable print `verify-manifest.sh: cannot read manifest: <MANIFEST>` on stderr and exit 1; if DIR is not a directory print `verify-manifest.sh: not a directory: <DIR>` on stderr and exit 1. All validation happens before any stdout. For each path print `ok <path>` when its SHA-256 matches, `mismatch <path>` when the file exists and is readable but the digest differs, or `missing <path>` when the file does not exist or is not a readable regular file. After all entries print `ok=<n> mismatch=<m> missing=<k>` and exit 0 only if mismatch and missing are both 0 (otherwise exit 1). Wrong argument count prints `usage: verify-manifest.sh MANIFEST DIR` on stderr and exits 2. Perform digest comparison case-insensitively on the expected hex (accept upper or lower case).",
+  "requirements": [
+    "Matching files print `ok`, a modified file prints `mismatch`, and a deleted file prints `missing`, with exact summary counts and exit status.",
+    "Manifest entries in subdirectories work; comments, blank lines and CRLF are accepted.",
+    "Duplicate, traversal, absolute, bad-format and non-hex lines abort with line-number errors and exit 2 before any stdout; missing manifest or non-directory exits 1; usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$#` and both error preconditions first. Loop manifest lines with `while IFS= read -r raw || [ -n \"$raw\" ]`, strip `\\r`, increment `n`, skip matches for `^[[:space:]]*$` or `#*` (after no trimming other than CR; use `[[ $line =~ ^[[:space:]]*$ ]]` and `[[ $line == \\#* ]]`).",
+    "Check format with `[[ $line =~ ^([0-9A-Fa-f]{64})  (.+)$ ]]`; capture `digest=${BASH_REMATCH[1]}` and `path=${BASH_REMATCH[2]}`. Validate path regex `^[A-Za-z0-9._/-]+$`, not starting/ending `/`, no `//`, no `.`/`..` segment (split with `IFS=/ read -r -a segs <<< \"$path\"` and inspect each segment), and duplicate via associative array `seen[\"$path\"]`.",
+    "Store paths in an array. Then loop paths: compute `full=\"$dir/$path\"`; if `[ -f \"$full\" ] && [ -r \"$full\" ]` then `actual=$(sha256sum -- \"$full\" | cut -d' ' -f1)` and compare `${digest,,}` with actual; else missing. Count and print, then summary and final test."
+  ],
+  "solution_explanation": "Validating the entire manifest into arrays before touching files guarantees clean stdout for malformed input and lets duplicate and path-segment checks use simple Bash logic. `${digest,,}` lowercases the expected hex (Bash 4+) so case-insensitive matching is direct. Checking `[ -f ] && [ -r ]` before hashing separates missing/unreadable entries from genuine mismatches and avoids noisy sha256sum errors."
+}

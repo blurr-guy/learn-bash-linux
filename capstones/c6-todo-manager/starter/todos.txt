@@ -1,0 +1,5 @@
+id|status|priority|due|title|tags
+1|open|normal|2026-12-20|Buy groceries|-
+2|open|high|2026-12-21|Finish awk exercises|lab,exam
+3|done|low|2026-12-18|Submit lab record|-
+4|open|normal|2026-12-22|Call the bank|finance

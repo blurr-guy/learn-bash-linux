@@ -1,0 +1,20 @@
+{
+  "id": "13-processes-and-jobs/ex01",
+  "num": 1,
+  "title": "Report an arbitrary exit status",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `status-of.sh CODE` that runs `bash -c \"exit CODE\"` and prints `status=<CODE>` on stdout. Validate CODE is an integer from 0 to 255; anything else prints `usage: status-of.sh CODE` on stderr and exits 2. On success exit 0 (not CODE).",
+  "requirements": [
+    "A valid CODE prints `status=CODE` and exits 0.",
+    "CODE 0, 1 and 255 work; leading zeros are allowed if the value is numeric.",
+    "Non-numeric, negative or over-255 values and wrong argument count print the usage line and exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Check `$# -eq 1` and match digits with `case`.",
+    "Convert with `10#$1` only after validating digits; check `-le 255`.",
+    "Run `bash -c \"exit $n\"` and ignore its exit status while capturing; print status with printf."
+  ],
+  "solution_explanation": "`bash -c` starts a child that exits with CODE. Checking the value first avoids unintended syntax; the parent's final printf exits 0."
+}

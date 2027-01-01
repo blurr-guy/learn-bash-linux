@@ -1,0 +1,20 @@
+{
+  "id": "21-parameter-expansion/ex06",
+  "num": 6,
+  "title": "Greedy word wrap",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `wrap.sh WIDTH WORD...` that packs the non-empty WORD arguments greedily into lines of at most WIDTH characters, separating words on a line by single spaces, and prints each finished line. Add a word to the current line if the line is empty or if current length + 1 + word length <= WIDTH; otherwise print the current line and start a new one. Words longer than WIDTH occupy a line alone. Empty non-first arguments are skipped; if no non-empty words remain print `usage: wrap.sh WIDTH WORD...` on stderr and exit 2. WIDTH must be an integer 5–40 (leading zeros allowed); otherwise print `wrap.sh: bad width: <WIDTH>` on stderr and exit 2. Wrong argument count prints the usage line and exits 2.",
+  "requirements": [
+    "Lines contain words separated by single spaces and never exceed WIDTH unless a single word is longer than WIDTH.",
+    "Packing is greedy: each word goes on the current line whenever it fits with one space.",
+    "Bad WIDTH (non-numeric or outside 5–40) prints the bad width message; no usable words or too few arguments prints usage; all errors exit 2 with no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -ge 2`; save raw width, check `[[ $w =~ ^[0-9]+$ ]]`, convert `w=$((10#$w))`, then range-check 5..40.",
+    "Shift the width away, check that at least one argument is non-empty, and loop over `\"$@\"` skipping empty strings.",
+    "Keep `line=''`; if empty assign the word; elif `$(( ${#line} + 1 + ${#word} )) -le $w` append with a space; else printf the line and set `line=$word`; print the final line if non-empty."
+  ],
+  "solution_explanation": "The decision compares the exact candidate line length using `${#line}` and `${#word}`. Greedy wrapping only needs the current line: flush it when the next word plus a separating space would overflow. Lengths come from parameter expansion and arithmetic rather than external commands."
+}

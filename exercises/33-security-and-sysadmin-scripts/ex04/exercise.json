@@ -1,0 +1,20 @@
+{
+  "id": "33-security-and-sysadmin-scripts/ex04",
+  "num": 4,
+  "title": "Suspicious SSH activity report",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `auth-alerts.sh LOG THRESHOLD` that flags client addresses with at least THRESHOLD failed password attempts in an authentication log. THRESHOLD must be a decimal integer from 1 to 999 (leading zeros allowed); otherwise print `usage: auth-alerts.sh LOG THRESHOLD` on stderr and exit 2 with no stdout. LOG must be a readable regular file; otherwise print `auth-alerts.sh: cannot read: <LOG>` on stderr and exit 1 with no stdout. Strip one trailing carriage return per line. For each line containing `Failed password for`, scan whitespace tokens for the first `from` and count the next token as a failure for that client. For each line containing `Accepted password for`, scan for the first `from` and count the next token as an accepted login for that client. Ignore all other lines. Print one line for every client whose failed count is at least THRESHOLD, sorted by failed count descending then client string ascending in C byte order: `suspicious <client> failed=<n> accepted=<a>`. After those print `flagged=<number of printed suspicious clients>`. If none qualify print only `flagged=0`. Exit 0 on success. Wrong argument count prints the usage line on stderr and exits 2.",
+  "requirements": [
+    "Only clients meeting the threshold are printed, with their accepted counts (including zero when no accepted line exists).",
+    "Ties in failed count sort by client ascending in C byte order; leading-zero thresholds work; CRLF lines parse cleanly.",
+    "Lines with neither phrase or with no `from` token are ignored; empty logs print flagged=0; invalid threshold or usage exits 2; missing files exit 1."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 2`, regex and range for `threshold=$((10#$raw))`, then validate LOG readability before awk.",
+    "Single awk pass: for each line `sub(/\\r$/, \"\");`; if `/Failed password for/` scan for `from` (break after first), increment `fail[ip]`; else if `/Accepted password for/` scan and increment `acc[ip]` (also `if (!(ip in fail)) fail[ip] += 0` not needed).",
+    "In END collect clients with `fail[ip] >= threshold`, insertion-sort by failed descending then IP ascending, print suspicious lines and flagged count."
+  ],
+  "solution_explanation": "Using `else if` avoids counting a line in both categories, and scanning tokens makes parsing independent of `invalid user` wording. Associative arrays hold sparse counts, so only failures at or above the threshold are selected; the hand-written insertion sort guarantees deterministic order and tie-breaking in the C locale."
+}

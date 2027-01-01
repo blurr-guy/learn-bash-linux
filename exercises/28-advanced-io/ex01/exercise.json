@@ -1,0 +1,20 @@
+{
+  "id": "28-advanced-io/ex01",
+  "num": 1,
+  "title": "Count lines through a custom descriptor",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `fd-count.sh FILE` that opens FILE on file descriptor 3, counts all lines (including a final line without a newline) by reading from descriptor 3 with `read`, closes the descriptor, and prints `lines=<N>`. Missing/unreadable FILE prints `fd-count.sh: cannot read: <FILE>` on stderr and exits 1; wrong argument count prints `usage: fd-count.sh FILE` on stderr and exits 2. Empty file prints `lines=0` and exits 0.",
+  "requirements": [
+    "Every line is counted, including a last line without a trailing newline; blank lines count.",
+    "The file is opened and closed with exec on fd 3.",
+    "Missing file exits 1 with the read message; usage errors exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and readability of `$1`.",
+    "Use `exec 3< \"$1\"`, then `while IFS= read -r line || [ -n \"$line\" ]; do n=$((n + 1)); done <&3`, then `exec 3<&-`.",
+    "Print `lines=$n`."
+  ],
+  "solution_explanation": "Reading from `<&3` after `exec 3<` uses the descriptor opened for the shell; closing it prevents leaks. The OR test counts a final unterminated line, and validation precedes opening so error paths are clean."
+}

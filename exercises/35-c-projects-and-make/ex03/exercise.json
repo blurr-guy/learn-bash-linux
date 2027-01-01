@@ -1,0 +1,20 @@
+{
+  "id": "35-c-projects-and-make/ex03",
+  "num": 3,
+  "title": "Multi-file project with pattern rule",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `multi-build.sh DIR [ARG...]` for an existing project directory containing `main.c`, `util.c` and `util.h`. If DIR is not a directory or any of those three files is missing, print `multi-build.sh: missing project: <DIR>` on stderr and exit 1 with no stdout. Generate `DIR/Makefile` using `CC ?= gcc`, `CFLAGS ?= -std=c11 -Wall -Wextra -Werror`, a variable for the output `calc`, a pattern rule `%.o: %.c` that also depends on `util.h`, and recipes using automatic variables `$@`, `$<` and `$^`; include `all` and `clean` targets and `.PHONY: all clean`. Build silently with `make -s -C DIR` (suppress output); if make fails print `multi-build.sh: build failed: <DIR>` on stderr and exit 1 with no stdout. Then run `DIR/calc` with all arguments after DIR and propagate its output and exit status. Wrong argument count or empty DIR prints `usage: multi-build.sh DIR [ARG...]` on stderr and exits 2 with no stdout.",
+  "requirements": [
+    "The project builds from two objects through the pattern rule, prints the program's result for the passed arguments and leaves `app`-style artifacts named `calc` in DIR.",
+    "The generated Makefile mentions strict flags, `util.h`, `%.o: %.c`, a clean target and `.PHONY`; clean removes `calc`, `main.o` and `util.o` and preserves sources.",
+    "Arguments before and after shift are passed through unchanged (including negative numbers), missing files or directories report the missing-project message, a warning source reports build failed, and usage errors exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -ge 1` and non-empty DIR, then check `[ -d \"$dir\" ]` and all three files before writing. Save `dir=$1; shift` so the remaining arguments can be passed to the binary.",
+    "Use a quoted here-document for the Makefile with real tabs: `$(TARGET): $(OBJS)` links with `-o $@ $^`, and `%.o: %.c util.h` compiles with `-c -o $@ $<`.",
+    "Run `if ! make -s -C \"$dir\" >/dev/null 2>&1; then ...; fi`, then `\"$dir/calc\" \"$@\"`."
+  ],
+  "solution_explanation": "The pattern rule compiles both `main.o` and `util.o` with the same recipe, and listing `util.h` as its extra prerequisite makes header edits trigger rebuilds. Splitting the link rule from compile rules yields automatic-variable usage for both `$^` and `$<`. Shifting DIR away leaves the argument vector intact for the compiled program, including options-like negative numbers."
+}

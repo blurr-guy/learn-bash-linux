@@ -1,0 +1,20 @@
+{
+  "id": "06-streams-and-redirection/ex02",
+  "num": 2,
+  "title": "Number lines and keep a copy",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script that reads all of stdin, writes the original input unchanged to `copy.txt`, and prints each input line on stdout prefixed with its 1-based line number and a single space: `<number> <line>`.\n\nEvery line is numbered, including blank lines. The script takes no arguments and exits 0.",
+  "requirements": [
+    "`copy.txt` contains exactly the unmodified stdin.",
+    "stdout has one line per input line in the form `<n> <line>`, starting at 1.",
+    "The script works for empty input: stdout is empty (exit 0) and `copy.txt` is created empty."
+  ],
+  "fixtures": [],
+  "hints": [
+    "`tee copy.txt` saves stdin while sending it on down a pipe.",
+    "Pipe the output of `tee` into `awk '{ printf \"%d %s\\n\", NR, $0 }'`.",
+    "`FNR`/`NR` in awk already count input lines starting from 1."
+  ],
+  "solution_explanation": "`tee` duplicates its input to a file and stdout. The pipe sends the same data to awk, which prepends the record number with printf and passes the content through unchanged."
+}

@@ -1,0 +1,12 @@
+amit@example.com
+not-an-email
+neha.sharma@mail.example.org
+priya@example
+@example.com
+rahul@example..com
+riya+lab@example.net
+bad address@example.com
+admin@192.0.2.10
+deploy_user@sub.example.co.in
+trailing@example.com.
+UPPER@EXAMPLE.COM

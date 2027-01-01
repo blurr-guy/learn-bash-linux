@@ -1,0 +1,20 @@
+{
+  "id": "12-perl-for-text/ex04",
+  "num": 4,
+  "title": "Count log levels",
+  "difficulty": "Hard",
+  "minutes": 11,
+  "prompt": "Write a script that reads log lines from stdin. Each line has the form:\n\n```text\n<timestamp> <LEVEL> <message>\n```\n\nwhere `<LEVEL>` is a single word of letters (for example `INFO`, `WARN`, `ERROR`). Count how many lines have each level and print one line per level that appeared:\n\n```text\n<LEVEL> <count>\n```\n\nSort the output by level name in ascending ASCII order. Skip blank lines and lines that do not begin with a non-space token followed by whitespace and a word. Exit 0.",
+  "requirements": [
+    "Lines with a valid timestamp and level are counted by level.",
+    "Output is `<LEVEL> <count>`, one per distinct level, sorted ascending by level name.",
+    "Blank or malformed lines are ignored; empty input prints nothing."
+  ],
+  "fixtures": [],
+  "hints": [
+    "`perl -ne` gives you each line in `$_`; use a regex like `^\\S+\\s+(\\w+)`.",
+    "When the match succeeds, `$1` holds the level: `$c{$1}++`.",
+    "In `END`, print sorted keys: `print \"$_ $c{$_}\\n\" for sort keys %c`."
+  ],
+  "solution_explanation": "The anchored regex requires a non-whitespace timestamp, at least one whitespace character and then a word captured as `$1`, so malformed or empty lines simply fail the match. Counts accumulate in a hash keyed by level; sorting keys in `END` produces stable output."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "30-script-safety-and-style/ex01",
+  "num": 1,
+  "title": "Filename sanitizer",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `safe-name.sh NAME` that prints `safe=<result>` where result is NAME transformed as follows: every character that is not an ASCII letter, digit, dot, underscore or hyphen is replaced by `_`; if the result starts with `-`, prefix it with `_`; if the result is `.` or `..`, replace it with `_`. NAME must be non-empty; wrong argument count or an empty argument prints `usage: safe-name.sh NAME` on stderr and exits 2 with no stdout. Success exits 0.",
+  "requirements": [
+    "Ordinary names like `report-2026_final.txt` are unchanged.",
+    "Spaces, parentheses, slashes and other characters each become one underscore; an empty argument is rejected.",
+    "Leading hyphens get a prefixed underscore; `.` and `..` become `_`; arguments containing `$` or backslashes are treated literally."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and `[ -n \"$1\" ]` before transforming.",
+    "Loop over indexes `for ((i = 0; i < ${#name}; i++))` and take `${name:i:1}`; use `case $ch in [A-Za-z0-9._-]) out+=$ch ;; *) out+='_' ;; esac`.",
+    "After the loop, `case $out in -*) out=\"_$out\" ;; .|..) out='_' ;; esac` and print `safe=$out`."
+  ],
+  "solution_explanation": "Building the result character by character with a quoted `case` allow-list makes the replacement rules explicit and safe for arbitrary input. The final `case` enforces the filename rules after replacement, and validation up front guarantees no partial stdout for errors."
+}

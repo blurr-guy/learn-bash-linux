@@ -1,0 +1,20 @@
+{
+  "id": "38-c-processes-and-signals/ex06",
+  "num": 6,
+  "title": "Worker pool supervisor",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `spawn-workers.sh COUNT` that validates COUNT as a decimal integer from 1 to 50 (leading zeros allowed, canonical value used) and compiles a C supervisor. The supervisor creates a pipe and forks COUNT children numbered `i = 0..COUNT-1`. Each child closes the pipe read end, writes one line `worker=<i> value=<i*i>\\n` (for `i` up to 49 the line is tiny; write it in a single `write` call to keep it atomic), closes the write end and exits with status `i % 4`. The parent closes the write end and reads all lines from the pipe until EOF, parsing the worker index and value into an array of size 64 initialized to -1. It then calls `waitpid` for each child in index order (reaping every child, even if some exited with non-zero status), decodes each status with `WIFEXITED`/`WEXITSTATUS`, and prints one line per worker in index order: `worker <i> value=<v> exit=<status>`. The script exits 0 after printing; if a line is malformed, a worker is missing or wait fails, exit 1 with no partial stdout. Wrong argument count, empty/non-numeric input or COUNT outside 1–50 print `usage: spawn-workers.sh COUNT` on stderr and exit 2 with no stdout. Compile with `gcc -std=c11 -Wall -Wextra -Werror` in a temporary directory cleaned on exit.",
+  "requirements": [
+    "COUNT=1 prints only `worker 0 value=0 exit=0`; COUNT=3 prints `worker 0 value=0 exit=0`, `worker 1 value=1 exit=1`, `worker 2 value=4 exit=2`.",
+    "COUNT=5 prints five lines in index order ending with `worker 3 value=9 exit=3` and `worker 4 value=16 exit=0`; leading zeros such as 02 behave like 2.",
+    "COUNT=0, COUNT=51, non-numeric values, negatives and missing arguments print usage on stderr with exit 2 and no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and `^0*([0-9]{1,4})$`; convert and require `1 <= count <= 50`. Create a temp dir with an EXIT trap.",
+    "In C keep `pid_t pids[64]`; loop `i` from 0 to count-1 calling `fork()`. In each child `close(fds[0]);` format `snprintf(line, sizeof line, \"worker=%d value=%lld\\n\", i, (long long)i * i);`, `write(fds[1], line, (size_t)len)`, `close(fds[1])`, `_exit(i % 4);`. On fork failure close pipe and return 1.",
+    "In the parent `close(fds[1]); FILE *in = fdopen(fds[0], \"r\");` read lines with `fgets`, parse with `sscanf(line, \"worker=%d value=%lld\", &idx, &val)` requiring `idx` in range and `idx < count`; track a `seen[]` array and store `values[]`. After EOF close `in`, waitpid each `pids[i]` and verify `WIFEXITED`/`WEXITSTATUS` equals `i % 4`? Do not require equality if only reporting status, but reject malformed/missing. Print lines with `worker %d value=%lld exit=%d\\n`."
+  ],
+  "solution_explanation": "All workers share the pipe write end, and each writes one short line in a single `write` call so lines do not interleave. The parent reads while workers run, preventing pipe-buffer deadlock, and stores results by index because pipe arrival order is not guaranteed. Waiting for each child in index order—even when waitpid returns a non-zero exit status—reaps every worker, and printing by index after all data is collected makes the output deterministic regardless of scheduling."
+}

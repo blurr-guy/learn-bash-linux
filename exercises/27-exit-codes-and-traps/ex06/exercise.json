@@ -1,0 +1,20 @@
+{
+  "id": "27-exit-codes-and-traps/ex06",
+  "num": 6,
+  "title": "Traced script with preserved status",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `trace-run.sh SCRIPT` that executes SCRIPT with `bash -x`, sending the trace to stderr and the script's stdout unchanged, while printing a final report line on stdout: `status=<exit status of SCRIPT>`. The trace lines must not leak into stdout. The script must exit 0 after printing the report even when SCRIPT fails. Wrong argument count prints `usage: trace-run.sh SCRIPT` on stderr and exit 2; a missing or unreadable SCRIPT prints `trace-run.sh: cannot read: <SCRIPT>` on stderr and exit 1. Use a temp file for trace output so that stdout stays clean; install a trap to clean it up.",
+  "requirements": [
+    "SCRIPT's stdout appears on stdout, while bash -x trace lines go only to stderr.",
+    "The final stdout line is `status=N` with SCRIPT's exit code; trace-run itself exits 0.",
+    "Missing script exits 1 without stdout; wrong usage exits 2; the temporary trace file is removed."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and readability of `$1`.",
+    "Create `trace=$(mktemp)`, `trap 'rm -f -- \"$trace\"' EXIT`; run `set +e; bash -x \"$1\" 2>\"$trace\"; rc=$?; set -e`? avoid changing strict mode: use `bash -x \"$1\" 2>\"$trace\" || rc=$?` with `rc=0`.",
+    "Print `status=$rc`, then optionally `cat \"$trace\" >&2`, and exit 0."
+  ],
+  "solution_explanation": "Redirecting the trace to a temp file keeps stdout strictly the child script's data plus the final report. `|| rc=$?` captures a non-zero child status without triggering errexit, and printing the saved trace to stderr preserves the requested diagnostic channel."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "29-debugging/ex05",
+  "num": 5,
+  "title": "Traced script runner",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `traced-run.sh SCRIPT [ARG...]` that runs SCRIPT with `bash -x`, forwarding any extra arguments to SCRIPT exactly (including spaces and empty arguments). SCRIPT's stdout must pass through to stdout unchanged. Capture everything SCRIPT writes to stderr (its own errors plus the `bash -x` trace) in a temporary file without letting any trace reach stdout or the wrapper's stderr until the end. When SCRIPT finishes, print on stdout `status=<SCRIPT exit status>` and `captured=<number of lines in the captured file>`, then copy the captured file to stderr. The wrapper itself exits 0 even when SCRIPT fails, and removes its temporary file via an EXIT trap. With no arguments print `usage: traced-run.sh SCRIPT [ARG...]` on stderr and exit 2. If SCRIPT is missing, not a regular file or unreadable print `traced-run.sh: cannot read: <SCRIPT>` on stderr and exit 1 with no stdout.",
+  "requirements": [
+    "SCRIPT's stdout appears unchanged, followed by `status=<N>` and `captured=<line count>`; the captured stderr is emitted only on stderr.",
+    "A failing SCRIPT still makes the wrapper exit 0 after reporting its status; extra arguments with spaces and empty strings are forwarded.",
+    "Missing SCRIPT exits 1 with no stdout; no arguments exits 2 with usage."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -ge 1`; save `script=$1` and `shift`; check `[ -f \"$script\" ] && [ -r \"$script\" ]`.",
+    "Create `cap=$(mktemp)` and `trap 'rm -f -- \"$cap\"' EXIT`; capture with `rc=0; bash -x \"$script\" \"$@\" 2>\"$cap\" || rc=$?`.",
+    "Count lines with `wc -l < \"$cap\"`, print the two report lines on stdout, then `cat \"$cap\" >&2` if non-empty."
+  ],
+  "solution_explanation": "Redirecting only stderr to the capture file leaves SCRIPT's stdout untouched on stdout. `|| rc=$?` records a non-zero child status without aborting under `set -e`, so the report always prints and the script ends with `exit 0`. Shifting SCRIPT away leaves `\"$@\"` as the exact argument list to forward."
+}

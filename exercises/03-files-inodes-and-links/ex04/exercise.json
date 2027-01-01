@@ -1,0 +1,21 @@
+{
+  "id": "03-files-inodes-and-links/ex04",
+  "num": 4,
+  "title": "Hard and soft, after the original is gone",
+  "difficulty": "Hard",
+  "minutes": 10,
+  "prompt": "Write a script that demonstrates the difference between a hard link and a symbolic link. It must, in the current directory:\n\n1. Create `orig.txt` containing exactly `payload`.\n2. Create a hard link `same.txt` to `orig.txt` and a symbolic link `shortcut.txt` pointing at `orig.txt`.\n3. Delete `orig.txt`.\n4. Print exactly these lines, deriving the values from the filesystem rather than hard-coding them:\n\n```text\nsame=<contents of the hard link>\nshortcut_alive=<yes|no>\nshortcut_valid=<yes|no>\nsame_same_inode=<yes|no>\n```\n\n`shortcut_alive` answers `[ -L shortcut.txt ]` and `shortcut_valid` answers `[ -e shortcut.txt ]`. `same_same_inode` compares `same.txt` and `shortcut.txt`, but only after checking both exist in a way that cannot print errors. Then recreate `orig.txt` with the line `revived`, and print one final line:\n\n```text\nshortcut_now=<contents read through shortcut.txt>\n```\n\nNothing may be written to standard error.",
+  "requirements": [
+    "Create `orig.txt`, `same.txt` (hard link) and `shortcut.txt` (symbolic link) in the current directory.",
+    "Delete `orig.txt`, then print `same=`, `shortcut_alive=`, `shortcut_valid=` and `same_same_inode=`.",
+    "Recreate `orig.txt` with the line `revived` and print `shortcut_now=` read through the symbolic link.",
+    "Nothing may be written to standard error; the script exits 0."
+  ],
+  "fixtures": [],
+  "hints": [
+    "`ln orig.txt same.txt` makes the hard link; `ln -s orig.txt shortcut.txt` makes the symbolic link. Create the symlink before deleting `orig.txt`.",
+    "After `rm orig.txt`, `[ -L shortcut.txt ]` is still true but `[ -e shortcut.txt ]` is false. Do not call `cat shortcut.txt` until you have recreated the target.",
+    "`[ same.txt -ef shortcut.txt ]` follows the symlink and fails cleanly (status 2, no output) when the target is missing; checking `[ -e shortcut.txt ]` first keeps stderr silent."
+  ],
+  "solution_explanation": "Removing `orig.txt` drops the inode's link count from 2 to 1, so the hard link still holds `payload`. The symlink still exists as a link but its target path is gone. Recreating the target path revives the link. The `-ef` test returns false (status 2) when it cannot follow the link, so guarding it with a test keeps stderr empty."
+}

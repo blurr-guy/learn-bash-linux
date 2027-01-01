@@ -1,0 +1,21 @@
+{
+  "id": "11-awk-text-processing/ex03",
+  "num": 3,
+  "title": "Region sales summary with grand total",
+  "difficulty": "Medium",
+  "minutes": 10,
+  "prompt": "`sales.csv` has a header and 40 orders:\n\n```csv\norder_id,date,region,product,units,unit_price\nSO-1001,2026-11-02,East,Backpack,5,1500\nSO-1002,2026-11-04,East,Water Bottle,9,375\n...\n```\n\nEach row's revenue is `units * unit_price`. Write an awk script that prints one line per **region** with the region's total revenue and total units sold, in the fixed order **East, North, South, West**, followed by a `TOTAL` line for all regions:\n\n```text\nEast 41690 93\nNorth 27895 90\nSouth 49675 72\nWest 4065 29\nTOTAL 123325 284\n```\n\nRevenues are whole numbers here: format them with `%.0f` (or `%d`).",
+  "requirements": [
+    "Read `sales.csv` with awk using `-F,` and skip the header row.",
+    "Compute each order's revenue as `$5 * $6` and accumulate revenue and units per region (`$3`) in associative arrays.",
+    "Print regions in the fixed order East, North, South, West, then `TOTAL <revenue> <units>`.",
+    "Print exactly six lines, exit 0 and write nothing to standard error."
+  ],
+  "fixtures": ["sales.csv"],
+  "hints": [
+    "With `-F,`, `$3` is the region, `$5` is units and `$6` is unit price. Skip the header with `NR > 1`.",
+    "Keep two arrays: `rev[$3] += $5 * $6` and `units[$3] += $5`. You can also add to grand totals `trev` and `tunits` in the same action.",
+    "In `END`, use `split(\"East North South West\", order)` and loop `i = 1..4` printing `printf \"%s %.0f %d\\n\", order[i], rev[order[i]], units[order[i]]`; finish with `printf \"TOTAL %.0f %d\\n\", trev, tunits`."
+  ],
+  "solution_explanation": "Every data row adds `units * unit_price` to `rev[$3]` and units to `units[$3]`, while the scalars `trev` and `tunits` accumulate the grand totals. The END block loops over the explicit order array and then prints TOTAL, so the output order is deterministic regardless of awk's internal array order. The checker compares the six lines with expected/11-awk-text-processing/ex03.out."
+}

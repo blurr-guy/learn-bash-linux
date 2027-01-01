@@ -1,0 +1,20 @@
+{
+  "id": "29-debugging/ex06",
+  "num": 6,
+  "title": "Executed line tracer",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `line-trace.sh SCRIPT [ARG...]` that runs SCRIPT with xtrace enabled and a `PS4` of the form `@<line>: ` where `<line>` is the source line number of the command being traced (use `PS4='@${LINENO}: '` in the environment of the traced Bash process). Forward extra arguments to SCRIPT exactly. Send the traced process's stdout to stdout unchanged, capture its stderr (trace plus any error messages) in a temporary file, and pass the temporary file's contents to stderr after the report. From the captured trace, collect every **distinct** line beginning with `@<digits>: `, in ascending numeric order. On stdout, after SCRIPT's own output, print `status=<SCRIPT exit status>`, then one line `line <n>` for each distinct traced source line number, then `lines=<count of distinct traced lines>`. Exit with SCRIPT's exit status (so a failing SCRIPT makes the wrapper fail with the same code) and clean up the temporary file in an EXIT trap. With no arguments print `usage: line-trace.sh SCRIPT [ARG...]` on stderr and exit 2. Missing/unreadable SCRIPT prints `line-trace.sh: cannot read: <SCRIPT>` on stderr and exits 1 with no stdout.",
+  "requirements": [
+    "SCRIPT output comes first, then `status=<N>`, then `line <n>` lines in ascending numeric order without duplicates, then `lines=<count>`.",
+    "Lines executed repeatedly by a loop are listed once; lines skipped after an early exit are not listed; the wrapper exits with SCRIPT's status.",
+    "Trace text and error messages appear only on stderr; missing SCRIPT exits 1 with no stdout; no arguments exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments, save `script=$1`, `shift`, and check readability.",
+    "Capture with `rc=0; PS4='@${LINENO}: ' bash -x \"$script\" \"$@\" 2>\"$cap\" || rc=$?` so the child inherits the custom PS4.",
+    "Extract numbers with `awk '/^@[0-9]+: / { n=$1; sub(/^@/,\"\",n); sub(/:$/,\"\",n); print n }' \"$cap\" | LC_ALL=C sort -n -u`, loop to print `line <n>` and count, then `cat \"$cap\" >&2` and `exit \"$rc\"`."
+  ],
+  "solution_explanation": "Setting `PS4='@${LINENO}: '` in the child's environment makes Bash expand the line number when each trace line is printed. The marker lets the parser ignore ordinary error messages and collect distinct executed lines; sorting numerically with `-u` both orders and deduplicates them. Forwarding the child's stderr and exiting with its status preserves the original failure for callers."
+}

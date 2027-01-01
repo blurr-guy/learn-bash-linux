@@ -1,0 +1,20 @@
+{
+  "id": "13-processes-and-jobs/ex06",
+  "num": 6,
+  "title": "Retry a command until it succeeds",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `retry.sh MAX COMMAND...` that runs COMMAND (with its arguments) up to MAX attempts, stopping at the first success (exit 0). After each failed attempt print `attempt=<K> failed status=<S>` on stdout; on success print `ok attempt=<K>` and exit 0. If all MAX attempts fail print `gave-up attempts=<MAX>` on stdout and exit with the last command's non-zero status. MAX must be an integer 1–20 and COMMAND must be non-empty; otherwise print `usage: retry.sh MAX COMMAND...` on stderr and exit 2. A COMMAND that cannot be executed is a failed attempt with exit status 127.",
+  "requirements": [
+    "The command runs with all its own arguments intact; the script stops on the first exit status 0.",
+    "Each failed attempt prints its 1-based number and status; eventual success prints `ok attempt=K` and exits 0.",
+    "Exhaustion prints `gave-up attempts=MAX` and returns the last non-zero status; bad MAX or no command exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -ge 2` and MAX before running anything; use `\"${@:2}\"` to keep COMMAND arguments intact.",
+    "Loop `i` from 1 to MAX; run `\"${@:2}\"` inside `if`, saving `$?` in the else branch.",
+    "On success print `ok attempt=$i` and exit 0; after the loop print gave-up and round-trip the saved last status with `exit`."
+  ],
+  "solution_explanation": "`\"${@:2}\"` forwards the command and every argument as separate words. `if cmd; then` prevents `set -e` from aborting on failure and gives the else branch the non-zero status. Remaining in the loop retries; `exit \"$last\"` preserves the command's own failure code beyond 0–255 truncation semantics."
+}

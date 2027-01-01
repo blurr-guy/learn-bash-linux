@@ -1,0 +1,20 @@
+{
+  "id": "31-real-data-csv-logs-json/ex01",
+  "num": 1,
+  "title": "CSV score summary",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `csv-stats.sh FILE` for a two-column CSV with a header line `name,score` followed by data rows. Ignore the header; strip a trailing carriage return from the score field on each data row; compute the number of data rows, total score, maximum score and average with two decimals. Print `rows=<n>`, `total=<sum>`, `max=<max>`, `avg=<avg>` one per line and exit 0. For a file with only the header print `rows=0`, `total=0`, `max=0`, `avg=0.00`. If FILE is missing, not a regular file or unreadable print `csv-stats.sh: cannot read: <FILE>` on stderr and exit 1 with no stdout; wrong argument count prints `usage: csv-stats.sh FILE` on stderr and exits 2.",
+  "requirements": [
+    "Normal rows compute exact row count, sum, maximum and two-decimal average, including names containing spaces.",
+    "CRLF files work because the carriage return is stripped from the score; header-only files print zeros.",
+    "Missing files exit 1 with the exact message; wrong usage exits 2 with no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and `[ -f \"$file\" ] && [ -r \"$file\" ]`.",
+    "Run `awk -F, 'NR == 1 { next } { sub(/\\r$/, \"\", $2); sum += $2; if ($2 > max) max = $2; n++ } END { ... }' \"$file\"`.",
+    "In END handle `n == 0` with the four zero lines, otherwise `printf \"rows=%d\\ntotal=%d\\nmax=%d\\navg=%.2f\\n\"`."
+  ],
+  "solution_explanation": "A single awk pass skips the header, cleans the CRLF suffix from the numeric field and accumulates all statistics. Handling `n == 0` separately avoids division by zero, and pre-validation keeps error paths free of stdout."
+}

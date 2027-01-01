@@ -1,0 +1,479 @@
+{
+  "id": "C",
+  "slug": "final-exam-c",
+  "title": "Final Exam C — The C Environment",
+  "summary": "A 60-minute paper over the C development environment: vi, gcc stages and flags, Makefiles and dependencies, memory management, static and shared libraries, the dynamic loader, processes and signals.",
+  "minutes": 60,
+  "passPercent": 60,
+  "coverage": [
+    "34-c-vi-and-gcc",
+    "35-c-projects-and-make",
+    "36-c-memory-management",
+    "37-c-libraries-and-gdb",
+    "38-c-processes-and-signals"
+  ],
+  "instructions": "**How to answer.** Sections A, B and C are auto-graded: choose one option, select every correct option, or type the exact output or command. Section D is written: answer on paper first, then compare with the model answer and award yourself marks using the marking points. GDB questions are paper exercises: you interpret or choose commands, you do not need to run GDB.\n\n**Marks.** 29 questions, 100 marks. Sections A–C are worth 60 marks and are marked automatically; Section D is worth 40 marks and is self-marked. The pass mark is **60%**. Allow about 25 minutes for Sections A–C and 35 minutes for Section D.\n\n**Conventions.** Assume a Linux system with GCC, GNU Make, GNU binutils and glibc unless a question says otherwise. Write commands as you would type them, without a shell prompt.",
+  "sections": [
+    {
+      "id": "a",
+      "title": "Section A — Objective questions",
+      "kind": "objective",
+      "instructions": "Choose the best answer. Each question is worth 2 marks.",
+      "questions": [
+        {
+          "id": "a01",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "vi survival kit",
+          "prompt": "You are in vi normal mode with unsaved edits. Which key sequence writes the file to disk and quits?",
+          "options": [
+            "`Esc`, `:wq`, `Enter`",
+            "`Esc`, `:q!`, `Enter`",
+            "`i`, `:wq`, `Enter`",
+            "`Esc`, `dd`, `:q`, `Enter`"
+          ],
+          "answer": 0,
+          "explanation": "Normal mode is where you give commands. `:` opens the last-line (Ex) command mode, where `w` writes and `q` quits; `:wq` followed by Enter does both, and `:x` or `ZZ` are alternatives. `:q!` quits and **discards** changes. Pressing `i` first enters insert mode, where `:wq` is just typed text, and `dd` deletes the current line."
+        },
+        {
+          "id": "a02",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "gcc stages",
+          "prompt": "Which command stops after preprocessing and writes the preprocessed source (with header contents and macro expansion) to standard output?",
+          "options": [
+            "`gcc -E hello.c`",
+            "`gcc -S hello.c`",
+            "`gcc -c hello.c`",
+            "`gcc hello.c -o hello`"
+          ],
+          "answer": 0,
+          "explanation": "`gcc -E hello.c` runs only the preprocessor: it includes headers, expands macros and writes C source to stdout. `-S` goes further and produces assembly in `hello.s`, `-c` compiles and assembles to the object file `hello.o`, and `gcc hello.c -o hello` runs all stages and links an executable."
+        },
+        {
+          "id": "a03",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "gcc stages",
+          "prompt": "What does `gcc -c util.c` produce by default?",
+          "options": [
+            "`util.i`",
+            "`util.s`",
+            "`util.o`",
+            "`a.out`"
+          ],
+          "answer": 2,
+          "explanation": "`-c` means compile and assemble, but do not link. The result is the relocatable object file `util.o`, which contains machine code and symbol references that the linker resolves later. `util.i` is preprocessed source, `util.s` is assembly (`-S`), and `a.out` is the default executable when linking succeeds."
+        },
+        {
+          "id": "a04",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Running a compiled program",
+          "prompt": "`gcc hello.c` finishes without errors and creates `a.out`, but typing `a.out` prints `a.out: command not found`. Why?",
+          "options": [
+            "The current directory is not on `PATH`; `./a.out` names the file explicitly.",
+            "`a.out` is not executable and must be run as `sh a.out`.",
+            "The linker failed silently and produced an empty file.",
+            "You must run `gcc ./a.out` to execute the program."
+          ],
+          "answer": 0,
+          "explanation": "The shell looks up a command name without a slash in the directories listed in `PATH`, and the current directory is not on `PATH` for good security reasons. `./a.out` contains a slash, so the shell runs the file in the current directory. The binary itself is executable; no root privilege is involved."
+        },
+        {
+          "id": "a05",
+          "type": "multi",
+          "marks": 2,
+          "topic": "Debug build flags",
+          "prompt": "Which flags are appropriate for a build that you will step through in GDB? (Select all that apply.)",
+          "options": [
+            "`-g`",
+            "`-O0`",
+            "`-Wall -Wextra`",
+            "`-O2`",
+            "`-s`"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "`-g` emits debug information (source lines, variable locations). `-O0` disables optimisation so statements map cleanly to machine code and variables are not optimised away. `-Wall -Wextra` enables warnings that catch bugs early. `-O2` aggressively optimises and reorders code, which makes stepping and inspecting variables confusing, and `-s` strips symbol information, the opposite of what a debugger needs."
+        },
+        {
+          "id": "a06",
+          "type": "truefalse",
+          "marks": 2,
+          "topic": "Optimisation and GDB",
+          "prompt": "Compiling with `-O2` generally makes GDB stepping easier because the program runs faster.",
+          "answer": false,
+          "explanation": "Speed is not the goal of a debugging build. Optimisation can remove variables, inline functions, reorder statements and eliminate branches, so `next` appears to jump around and `print` may report `<optimized out>`. Use `-g -O0` while debugging and switch to `-O2` for release builds."
+        },
+        {
+          "id": "a07",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Include and library flags",
+          "prompt": "Header files for a project are in `./include` and the static library is `./lib/libcalc.a`. Which command compiles and links `src/main.c` into `app`?",
+          "options": [
+            "`gcc -I./include src/main.c -L./lib -lcalc -o app`",
+            "`gcc -L./include src/main.c -I./lib -lcalc -o app`",
+            "`gcc -I./lib src/main.c -L./include -lcalc -o app`",
+            "`gcc src/main.c ./include/libcalc.a -o app`"
+          ],
+          "answer": 0,
+          "explanation": "`-I./include` adds a directory searched for `#include` files. `-L./lib` adds a directory where the linker searches for libraries, and `-lcalc` asks for `libcalc.a` (the `lib` prefix and extension are not written). `-I` never takes a library directory and `-L` never takes a header directory."
+        },
+        {
+          "id": "a08",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Make automatic variables",
+          "prompt": "A Makefile has the rule `app: main.o util.o` and the recipe `$(CC) $^ -o $@`. With `CC = cc`, which command does make run?",
+          "options": [
+            "`cc main.o util.o -o app`",
+            "`cc app -o main.o util.o`",
+            "`cc main.o -o app`",
+            "`cc $^ -o $@`"
+          ],
+          "answer": 0,
+          "explanation": "In a recipe, `$@` is the target (`app`), `$^` is the list of all prerequisites (`main.o util.o`), and `$<` would be only the first prerequisite (`main.o`). So `$(CC) $^ -o $@` expands to `cc main.o util.o -o app`. The recipe line must begin with a literal TAB."
+        },
+        {
+          "id": "a09",
+          "type": "truefalse",
+          "marks": 2,
+          "topic": "Makefile syntax",
+          "prompt": "Recipe lines in a Makefile must begin with a literal TAB character; spaces produce an error such as `missing separator`.",
+          "answer": true,
+          "explanation": "Make recognises a recipe line by its leading TAB. Indenting with spaces yields `Makefile:5: *** missing separator.  Stop.` Some editors replace TABs with spaces, so this is a classic failure; the fix is to reinsert a real TAB (or set the Makefile recipe prefix, but TAB is the standard)."
+        },
+        {
+          "id": "a10",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Phony targets",
+          "prompt": "Why should a clean rule be declared with `.PHONY: clean`?",
+          "options": [
+            "It tells make that `clean` is not a real file, so the recipe runs even if a file named `clean` exists.",
+            "It makes the `clean` recipe run before every other target.",
+            "It removes the `clean` target from the default goal.",
+            "It makes every other target depend on `clean`."
+          ],
+          "answer": 0,
+          "explanation": "A `.PHONY` target is never treated as an up-to-date file. Without it, if a file named `clean` happens to exist, make sees no prerequisites with newer timestamps and reports ``clean is up to date'' instead of running the recipe. `.PHONY` does not make `clean` run before every build, does not delete it, and does not attach it as a prerequisite of everything else."
+        },
+        {
+          "id": "a11",
+          "type": "fill",
+          "marks": 2,
+          "topic": "Static libraries",
+          "prompt": "Which command lists the object files stored in the static library `libmymath.a`?",
+          "accept": [
+            "ar t libmymath.a"
+          ],
+          "placeholder": "command",
+          "explanation": "The `ar` archiver manages static libraries. `ar t libmymath.a` prints the table of contents (member names). `ar rcs` would create or update the archive, and `ar x` extracts members into the current directory."
+        },
+        {
+          "id": "a12",
+          "type": "fill",
+          "marks": 2,
+          "topic": "malloc idiom",
+          "prompt": "Complete the declaration `int *p = ____;` so that it allocates room for `n` integers using `malloc`, and remains correct even if the type of `*p` changes later.",
+          "accept": [
+            "malloc(n * sizeof *p)",
+            "malloc(n * sizeof(*p))",
+            "malloc(sizeof *p * n)"
+          ],
+          "placeholder": "expression without semicolon",
+          "explanation": "`malloc` takes a byte count. `n * sizeof *p` computes the number of elements times the size of one element, and `sizeof *p` follows the pointer's target type, so changing `int` to `double` or a struct requires no edit. `malloc(n)` would allocate only `n` bytes (the notes' byte-count bug), and `malloc(n * sizeof(int))` breaks when the type changes."
+        },
+        {
+          "id": "a13",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "Storage duration",
+          "prompt": "Inside a function, the declaration `static int calls;` has which properties?",
+          "options": [
+            "It has static storage duration, starts at 0, and keeps its value between calls.",
+            "It is stored on the stack and is uninitialised on every call.",
+            "It is allocated on the heap the first time the function runs.",
+            "It is visible to every source file that includes the header."
+          ],
+          "answer": 0,
+          "explanation": "A static local variable has static storage duration: it is allocated once for the life of the program, is zero-initialised, and keeps its value between calls. Its name is still visible only inside the function (block scope), unlike a file-scope static. It is not on the stack and is not allocated on the heap."
+        },
+        {
+          "id": "a14",
+          "type": "multi",
+          "marks": 2,
+          "topic": "Memory bugs",
+          "prompt": "Which of these are memory bugs? (Select all that apply.)",
+          "options": [
+            "The only pointer to a `malloc`ed block is overwritten before `free`, so the block is never released.",
+            "Reading through a pointer after its block was `free`d.",
+            "Calling `free` twice on the same non-NULL pointer.",
+            "Writing `p[10]` when only ten elements were allocated.",
+            "Calling `free(NULL)`."
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "explanation": "Overwriting the only pointer to a `malloc`ed block before freeing it leaks the block. Reading through a pointer after `free` is a use-after-free (dangling pointer). Freeing the same non-NULL pointer twice is a double free, which corrupts allocator state. Writing `p[10]` when only ten elements were allocated is an out-of-bounds write. `free(NULL)` is guaranteed to do nothing and is safe."
+        },
+        {
+          "id": "a15",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "fork return value",
+          "prompt": "For `pid_t pid = fork();`, what does `fork` return in the child and in the parent on success?",
+          "options": [
+            "0 in the child; the child's PID in the parent.",
+            "The child's PID in the child; 0 in the parent.",
+            "0 in both processes.",
+            "-1 in the child on success; the child's PID in the parent."
+          ],
+          "answer": 0,
+          "explanation": "`fork` creates a near-identical child process. In the child it returns 0, which is how the child knows it is the child. In the parent it returns the child's PID so the parent can `wait` for it or send it signals. On failure it returns -1 in the parent and no child is created. Code must test for all three cases."
+        },
+        {
+          "id": "a16",
+          "type": "mcq",
+          "marks": 2,
+          "topic": "sigaction versus signal",
+          "prompt": "Why is `sigaction()` preferred over `signal()` for portable signal handling?",
+          "options": [
+            "`signal()` semantics vary between systems, while `sigaction()` lets you set the handler, mask and flags explicitly.",
+            "`signal()` cannot handle SIGINT.",
+            "`sigaction()` runs the handler in a separate thread.",
+            "`signal()` is not defined by POSIX at all."
+          ],
+          "answer": 0,
+          "explanation": "Historically `signal()` has different semantics across Unix systems (for example whether the disposition is reset to default before the handler runs), and the C standard offers no portability guarantees beyond basic installation. `sigaction()` lets you specify the handler, the blocked signal mask during the handler, and flags such as `SA_RESTART`, so behaviour is explicit and portable. The handler still runs in the same thread/process context, and `signal()` is part of POSIX these days, so option D is false."
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "title": "Section B — Command output and syntax",
+      "kind": "objective",
+      "instructions": "Type the exact output or command. Each question is worth 3 marks.",
+      "questions": [
+        {
+          "id": "b01",
+          "type": "output",
+          "marks": 3,
+          "topic": "C integer arithmetic",
+          "prompt": "The program `arith.c` shown below is compiled and run. What does it print?",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    printf(\"%d %d\\n\", 7 / 2, 7 % 2);\n    return 0;\n}\n",
+          "codeLang": "c",
+          "accept": [
+            "3 1"
+          ],
+          "placeholder": "program output",
+          "explanation": "Both operands of `/` are `int`, so integer division truncates toward zero: `7 / 2` is 3. `%` gives the remainder, `7 % 2` is 1. The format string prints the two values separated by one space and ends the line, giving `3 1`."
+        },
+        {
+          "id": "b02",
+          "type": "fill",
+          "marks": 3,
+          "topic": "Building shared libraries",
+          "prompt": "Which command compiles `foo.c` into the position-independent object file `foo.o` needed for a shared library?",
+          "accept": [
+            "gcc -fPIC -c foo.c -o foo.o",
+            "gcc -fpic -c foo.c -o foo.o",
+            "cc -fPIC -c foo.c -o foo.o",
+            "gcc -c -fPIC foo.c -o foo.o",
+            "gcc -fPIC -c foo.c"
+          ],
+          "placeholder": "command",
+          "explanation": "Shared libraries are loaded at an unpredictable address, so their code must be position-independent: compile with `-fPIC` (or `-fpic`). `-c` stops before linking to produce `foo.o`. Without `-fPIC`, linking into a shared library fails on many architectures with relocation errors."
+        },
+        {
+          "id": "b03",
+          "type": "output",
+          "marks": 3,
+          "topic": "wait status macros",
+          "prompt": "After `waitpid` returns, the parent's `status` variable holds the value 768 (`0x0300`). What does `WEXITSTATUS(status)` return?",
+          "accept": [
+            "3"
+          ],
+          "placeholder": "number",
+          "explanation": "The wait status encodes more than the exit code. `WIFEXITED(status)` checks the low-order bits to confirm normal exit, and `WEXITSTATUS(status)` extracts bits 8–15: `(768 >> 8) & 0xff = 3`. If the child had been killed by a signal instead, `WIFSIGNALED` would be true and `WTERMSIG(status)` would give the signal number. Always test `WIFEXITED` before calling `WEXITSTATUS`."
+        },
+        {
+          "id": "b04",
+          "type": "fill",
+          "marks": 3,
+          "topic": "Inspecting a binary",
+          "prompt": "Which command prints the dynamic section of `./app` so you can inspect its `NEEDED`, `SONAME`, `RPATH` or `RUNPATH` entries?",
+          "accept": [
+            "readelf -d ./app",
+            "readelf -d app",
+            "readelf --dynamic ./app",
+            "readelf --dynamic app"
+          ],
+          "placeholder": "command",
+          "explanation": "`readelf -d ./app` (or `--dynamic`) displays the ELF dynamic section, including `NEEDED` shared libraries, `RPATH`/`RUNPATH`, and `SONAME` for a shared library. `ldd ./app` shows which libraries the loader would use, which is useful for missing-library errors, but does not list `SONAME` or search paths directly."
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "title": "Section C — Applied objective questions",
+      "kind": "objective",
+      "instructions": "Read the scenario and choose the best answer. Each question is worth 4 marks.",
+      "questions": [
+        {
+          "id": "c01",
+          "type": "mcq",
+          "marks": 4,
+          "topic": "Soname and symlink chain",
+          "prompt": "A shared library is installed as `libcalc.so.2.4.1`, with symlinks `libcalc.so.2` and `libcalc.so`. Which name is the **soname** that executables linked against it record as `NEEDED`?",
+          "options": [
+            "`libcalc.so`",
+            "`libcalc.so.2`",
+            "`libcalc.so.2.4.1`",
+            "`calc`"
+          ],
+          "answer": 1,
+          "explanation": "The soname names the ABI series and is embedded in the library with `-Wl,-soname,libcalc.so.2`. Executables linked against `-lcalc` record `libcalc.so.2` as their `NEEDED` entry and request that name at run time. `libcalc.so` is the link-time symlink used by `-lcalc` when the executable is built, and `libcalc.so.2.4.1` is the real file that the `.2` symlink points to. The dynamic loader follows `libcalc.so.2` to the real file."
+        },
+        {
+          "id": "c02",
+          "type": "mcq",
+          "marks": 4,
+          "topic": "GDB stepping (paper exercise)",
+          "prompt": "In a GDB session, a breakpoint is set at the line `result = calculate(a, b);` inside `main`. When execution stops there, you type `next` and press Enter. What happens?",
+          "code": "(gdb) break main.c:25\nBreakpoint 1 at 0x1149: file main.c, line 25.\n(gdb) run\nBreakpoint 1, main () at main.c:25\n25          result = calculate(a, b);\n(gdb) next",
+          "codeLang": "text",
+          "options": [
+            "`calculate` runs to completion and execution stops at the next line in `main`.",
+            "GDB enters `calculate` and stops at its first statement.",
+            "The program runs to completion without stopping again.",
+            "The breakpoint is deleted and the line is skipped."
+          ],
+          "answer": 0,
+          "explanation": "`next` (n) executes the whole source line at the current level. The call to `calculate` runs to completion, and execution stops at the following line in `main`, with `result` assigned. `step` (s) would enter `calculate` and stop at its first line. `continue` would run until the next breakpoint or the end of the program. None of these delete the breakpoint, which is done with `delete`."
+        },
+        {
+          "id": "c03",
+          "type": "multi",
+          "marks": 4,
+          "topic": "Static versus shared libraries",
+          "prompt": "Which statements are correct? (Select all that apply.)",
+          "options": [
+            "Static linking copies the needed object code from `libfoo.a` into the executable.",
+            "A shared library can be updated without relinking programs, provided the ABI stays compatible and the soname is unchanged.",
+            "`ldd ./app` lists resolved shared libraries and shows `not found` for a missing one.",
+            "`-L.` also makes the runtime loader search the current directory.",
+            "A statically linked executable still needs `libfoo.so` at run time."
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Static linking copies the object code from `libfoo.a` into the executable, producing a larger binary with no run-time dependency on that library. Shared libraries are mapped by the dynamic loader at run time, so a compatible updated library (same ABI, same soname) is picked up without relinking. `ldd ./app` shows both resolved libraries and `not found` entries. `-L` only affects link-time search; the runtime loader uses `LD_LIBRARY_PATH`, RPATH/RUNPATH, the cache and default directories. A statically linked executable is therefore self-contained with respect to the library linked into it, so the last statement is wrong."
+        },
+        {
+          "id": "c04",
+          "type": "mcq",
+          "marks": 4,
+          "topic": "Zombies and wait",
+          "prompt": "A child process exits, but the parent keeps running and never calls `wait` or `waitpid`. What is the child's state?",
+          "options": [
+            "It is a zombie: its entry and exit status are kept until the parent waits or exits.",
+            "It is an orphan adopted immediately by init/systemd.",
+            "It is fully removed from the process table as soon as it exits.",
+            "It is stopped (state T) until the parent sends SIGCONT."
+          ],
+          "answer": 0,
+          "explanation": "When a child exits, the kernel keeps its process-table entry, including the exit status, until the parent collects it. The child is then a zombie (`Z` in `ps`), not a running process. Once the parent waits, the entry is freed. If the parent exits first, the child becomes an orphan and is adopted by init/systemd, which waits for it. Calling `waitpid` before the child exits blocks until the status is available, so there is no zombie in that case."
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "title": "Section D — Written answers",
+      "kind": "written",
+      "instructions": "Answer on paper first. Model answers and marking points are revealed after you submit.",
+      "questions": [
+        {
+          "id": "d01",
+          "type": "written",
+          "marks": 8,
+          "topic": "Multi-file builds and Makefiles",
+          "prompt": "A project has `main.c`, `calc.c` and `calc.h`; both `.c` files include `calc.h`. `main.c` calls a function defined in `calc.c`.\n**(a)** Show the separate compilation commands and the link command that produce `calculator`.\n**(b)** Write a Makefile using `CC`, `CFLAGS`, `LDFLAGS`, automatic variables `$@`, `$<` and `$^`, a pattern rule, a `clean` target and `.PHONY`.\n**(c)** Explain why editing `calc.h` must rebuild both object files, and how `-MMD -MP` with `.d` files makes header dependencies automatic.",
+          "modelAnswer": "**(a) Separate compilation and link**\n\n```bash\ngcc -Wall -Wextra -g -O0 -c main.c -o main.o\ngcc -Wall -Wextra -g -O0 -c calc.c -o calc.o\ngcc main.o calc.o -o calculator\n```\n\nEach `.c` file is compiled independently into a relocatable object file; the linker then resolves `main.o`'s call to the function defined in `calc.o` and produces the executable. Only the translation unit that changed needs recompiling, which is the benefit of separate compilation.\n\n**(b) Makefile** (recipe lines begin with a real TAB)\n\n```make\nCC      = gcc\nCFLAGS  = -Wall -Wextra -g -O0 -MMD -MP\nLDFLAGS =\nTARGET  = calculator\nOBJS    = main.o calc.o\n\n$(TARGET): $(OBJS)\n\t$(CC) $(LDFLAGS) $^ -o $@\n\n%.o: %.c\n\t$(CC) $(CFLAGS) -c $< -o $@\n\n-include $(OBJS:.o=.d)\n\n.PHONY: clean\nclean:\n\trm -f -- $(OBJS) $(TARGET) $(OBJS:.o=.d)\n```\n\n- `$@` is the target, `$<` the first prerequisite, `$^` all prerequisites.\n- `-include $(OBJS:.o=.d)` reads `main.d` and `calc.d`; the leading `-` stops make from complaining on the first build before the files exist.\n- `.PHONY` stops a real file named `clean` from disabling the target.\n\n**(c) Header dependencies**\n\n`main.c` and `calc.c` both include `calc.h`, so both `main.o` and `calc.o` depend on `calc.h`. Make rebuilds a target when any prerequisite is newer. After editing `calc.h`, both `.o` files are older than `calc.h`, so both recipe lines run and the executable is relinked. Editing `calc.c` alone rebuilds only `calc.o`.\n\nHand-written dependency lines become stale as headers include other headers. With `-MMD` the compiler writes a `.d` file next to each object listing the user headers that translation unit depends on (for example `main.o: main.c calc.h`), and `-MP` adds phony dummy targets for each header so that deleting a header produces a sensible rebuild error instead of `No rule to make target`. `-MM` prints those dependencies to stdout, `-M` includes system headers too. With the `.d` files included, no header dependency is forgotten.\n",
+          "markingPoints": [
+            "Award 2 marks for the three separate compile/link commands and the resulting `calculator` executable.",
+            "Award 2 marks for a correct Makefile with `CC`/`CFLAGS`, pattern rule, TAB-indented recipes and `$@`, `$<`, `$^`.",
+            "Award 2 marks for `clean`, `.PHONY`, and `-include` of the `.d` files.",
+            "Award 2 marks for explaining mtime-based rebuilds when `calc.h` changes and what `-MMD` and `-MP` generate."
+          ]
+        },
+        {
+          "id": "d02",
+          "type": "written",
+          "marks": 8,
+          "topic": "Memory management review",
+          "prompt": "Review this C program:\n\n```c\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nchar *make_greeting(const char *name)\n{\n    char *buf = malloc(32);\n    strcpy(buf, \"Hello, \");\n    strcat(buf, name);\n    return buf;\n}\n\nint main(void)\n{\n    char *g = make_greeting(\"amit\");\n    printf(\"%s\\n\", g);\n    free(g);\n    free(g);\n    return 0;\n}\n```\n\n**(a)** Identify every memory-management defect in the program and explain the consequence of each.\n**(b)** Rewrite `make_greeting` and `main` correctly: compute the required size with `sizeof *buf`, check `malloc` for `NULL`, handle `free` safely by setting the pointer to `NULL` after the first call and removing the second call.\n**(c)** Explain the difference between a memory leak, a dangling pointer/use-after-free, and a double free.\n**(d)** Show the safe `realloc` idiom using a temporary pointer and explain why `p = realloc(p, new_size)` is unsafe.",
+          "modelAnswer": "**(a) Defects**\n\n1. **No `NULL` check after `malloc`.** `strcpy` and `strcat` would dereference `NULL` if allocation fails.\n2. **Fixed 32-byte buffer.** `\"Hello, \"` plus any name longer than 24 characters overflows the allocation. The size should be computed from `strlen(\"Hello, \") + strlen(name) + 1` (the `+1` is for the terminating NUL).\n3. **Double free.** `free(g); free(g);` frees the same block twice, which corrupts the allocator's free lists and causes undefined behaviour (often an abort or crash).\n4. After `free(g)` the pointer is **dangling**; setting `g = NULL` makes an accidental second `free` harmless.\n\n**(b) Corrected version**\n\n```c\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nchar *make_greeting(const char *name)\n{\n    const char *prefix = \"Hello, \";\n    size_t need = strlen(prefix) + strlen(name) + 1;\n    char *buf = malloc(need * sizeof *buf);\n    if (buf == NULL) {\n        return NULL;\n    }\n    snprintf(buf, need, \"%s%s\", prefix, name);\n    return buf;\n}\n\nint main(void)\n{\n    char *g = make_greeting(\"amit\");\n    if (g == NULL) {\n        fprintf(stderr, \"out of memory\\n\");\n        return 1;\n    }\n    printf(\"%s\\n\", g);\n    free(g);\n    g = NULL;\n    return 0;\n}\n```\n\n`malloc(need * sizeof *buf)` scales correctly for the type of `*buf`; `need` includes room for the NUL terminator. `snprintf` cannot write past `need` bytes. `free(NULL)` would be safe, but the second `free(g)` is omitted and `g` is set to `NULL`.\n\n**(c) Definitions**\n\n- **Leak**: allocated memory is no longer reachable and never freed (for example, the only pointer is overwritten or the function returns without freeing). The program's memory use grows until it exits.\n- **Dangling pointer / use-after-free**: a pointer still holds the old address after `free`; reading or writing through it is undefined behaviour, and the block may already have been reused.\n- **Double free**: `free` is called twice on the same allocation, or on a copy of the pointer that was not set to `NULL`. It corrupts the heap, and with modern allocators it often aborts the program.\n\n**(d) Safe `realloc`**\n\n```c\nsize_t new_count = 20;\nint *tmp = realloc(p, new_count * sizeof *p);\nif (tmp == NULL) {\n    /* realloc failed: p still owns the original block and is still valid */\n    /* handle the error and free p later */\n} else {\n    p = tmp;   /* only assign after success */\n}\n```\n\nIf `realloc` fails it returns `NULL` and leaves the original block untouched. Writing `p = realloc(p, ...)` overwrites `p` with `NULL` on failure, losing the only pointer to the original block: a memory leak. Saving the result in `tmp` and assigning only on success keeps the original pointer usable. `p[new_count - 1]` is only valid after a successful reallocation.\n",
+          "markingPoints": [
+            "Award 2 marks for identifying the missing NULL check, the fixed 32-byte size, the double free, and the dangling pointer after free.",
+            "Award 2 marks for a corrected function that computes the size from both strings plus 1, uses `malloc(need * sizeof *buf)` and checks for NULL.",
+            "Award 2 marks for the corrected `main` with a single `free` (or `g = NULL`) and no path that frees twice.",
+            "Award 2 marks for defining leak, use-after-free and double free, and for the temp-pointer `realloc` idiom with the reason `p = realloc(p, ...)` leaks on failure."
+          ]
+        },
+        {
+          "id": "d03",
+          "type": "written",
+          "marks": 8,
+          "topic": "Static and shared libraries",
+          "prompt": "The library source is `mymath.c`; the program `main.c` calls it.\n**(a)** Give the commands to build the static library `libmymath.a` and link `app` against it using `-L. -lmymath`.\n**(b)** Give the commands to build a shared library whose real file is `libmymath.so.1.2.0` and whose soname is `libmymath.so.1`, create the symlink chain, and link `app`.\n**(c)** After building, `./app` prints `error while loading shared libraries: libmymath.so.1: cannot open shared object file`. Explain why linking succeeded but running failed, and give three fixes.\n**(d)** What does each of `ldd ./app`, `readelf -d ./app` and `ldconfig -p | grep mymath` show?",
+          "modelAnswer": "**(a) Static library**\n\n```bash\ngcc -Wall -Wextra -g -O0 -c mymath.c -o mymath.o\nar rcs libmymath.a mymath.o\nar t libmymath.a                     # lists: mymath.o\ngcc main.c -L. -lmymath -o app\n```\n\n`ar rcs` creates the archive (`r`), inserts members (`c`), and writes a symbol index (`s`, equivalent to running `ranlib`). `-L.` adds the current directory to the linker's search path; `-lmymath` names `libmymath.a` (the linker prefers `.so` over `.a` if both exist in the same directory). The object code is copied into `app`, so `app` has no run-time dependency on `libmymath`.\n\n**(b) Shared library with soname**\n\n```bash\ngcc -Wall -Wextra -g -O0 -fPIC -c mymath.c -o mymath.o\ngcc -shared -Wl,-soname,libmymath.so.1 -o libmymath.so.1.2.0 mymath.o\nln -s libmymath.so.1.2.0 libmymath.so.1\nln -s libmymath.so.1 libmymath.so\ngcc main.c -L. -lmymath -o app\n```\n\n- `-fPIC` produces position-independent code for mapping at any address.\n- `-shared` asks for a shared object.\n- `-Wl,-soname,libmymath.so.1` passes `-soname libmymath.so.1` to the linker, storing the ABI name in the library's dynamic section.\n- `libmymath.so` is the link-time name that `-lmymath` finds; `libmymath.so.1` is the run-time name; `libmymath.so.1.2.0` is the real file.\n\n**(c) Link-time success, run-time failure**\n\nAt link time the linker found `./libmymath.so` through `-L.` and recorded the soname `libmymath.so.1` in `app`'s `NEEDED` entry. At run time the dynamic loader does not use `-L`; it searches `RPATH`/`RUNPATH` compiled into the executable, `LD_LIBRARY_PATH`, the `ldconfig` cache and the default system directories such as `/lib` and `/usr/lib`. It cannot find `libmymath.so.1` in any of them.\n\nThree fixes (any of these):\n\n```bash\nLD_LIBRARY_PATH=. ./app                                   # test only\ngcc main.c -L. -lmymath -Wl,-rpath,'$ORIGIN' -o app      # embed run path\nsudo cp libmymath.so.1.2.0 /usr/local/lib/ &&   sudo ln -s libmymath.so.1.2.0 /usr/local/lib/libmymath.so.1 &&   sudo ldconfig                                           # install for the system\n```\n\n**(d) Tools**\n\n- `ldd ./app` asks the dynamic loader which shared libraries `app` would use: it lists resolved paths and prints `libmymath.so.1 => not found` for a missing library.\n- `readelf -d ./app` dumps the ELF dynamic section: `NEEDED` (the soname `libmymath.so.1`), and `RPATH`/`RUNPATH` if present. On the library itself it shows `SONAME`.\n- `ldconfig -p | grep mymath` searches the loader cache for libraries the system knows about. After installing a library in a cached directory and running `ldconfig`, the entry appears; it will not list `./libmymath.so.1` unless it was installed.\n",
+          "markingPoints": [
+            "Award 2 marks for compiling to an object, `ar rcs libmymath.a mymath.o`, and linking with `-L. -lmymath`.",
+            "Award 2 marks for `-fPIC`, `-shared -Wl,-soname,libmymath.so.1`, the `.so.1.2.0` output, and the two symlinks.",
+            "Award 2 marks for explaining link-time `-L` versus run-time search, plus three valid fixes (`LD_LIBRARY_PATH`, RPATH, install + ldconfig).",
+            "Award 2 marks for the distinct roles of `ldd`, `readelf -d` and `ldconfig -p`."
+          ]
+        },
+        {
+          "id": "d04",
+          "type": "written",
+          "marks": 8,
+          "topic": "fork, exec and wait",
+          "prompt": "Write a C program that:\n- calls `fork()` twice, so there are two children;\n- in the first child runs `ls -l` with `execlp`, reporting an error and exiting with status 127 if `exec` fails;\n- in the second child exits with status 3;\n- in the parent waits for each child with `waitpid`, prints each child's PID, and reports whether it exited normally (and with what status) or was terminated by a signal (and which one);\n\nUse `WIFEXITED`, `WEXITSTATUS`, `WIFSIGNALED` and `WTERMSIG`. Then explain what happens to the children if the parent exits before calling `waitpid`, and why `_exit` is used in a child after a failed `exec`.",
+          "modelAnswer": "```c\n#include <stdio.h>\n#include <stdlib.h>\n#include <sys/types.h>\n#include <sys/wait.h>\n#include <unistd.h>\n\nstatic void report(pid_t child, int status)\n{\n    if (WIFEXITED(status)) {\n        printf(\"child %ld exited normally with status %d\\n\",\n               (long)child, WEXITSTATUS(status));\n    } else if (WIFSIGNALED(status)) {\n        printf(\"child %ld terminated by signal %d\\n\",\n               (long)child, WTERMSIG(status));\n    } else {\n        printf(\"child %ld ended in another state\\n\", (long)child);\n    }\n}\n\nint main(void)\n{\n    pid_t pid1 = fork();\n    if (pid1 < 0) {\n        perror(\"fork\");\n        return 1;\n    }\n    if (pid1 == 0) {\n        execlp(\"ls\", \"ls\", \"-l\", (char *)NULL);\n        perror(\"execlp\");\n        _exit(127);\n    }\n\n    pid_t pid2 = fork();\n    if (pid2 < 0) {\n        perror(\"fork\");\n        return 1;\n    }\n    if (pid2 == 0) {\n        _exit(3);\n    }\n\n    int status;\n    pid_t done;\n\n    done = waitpid(pid1, &status, 0);\n    if (done == -1) {\n        perror(\"waitpid\");\n    } else {\n        report(done, status);\n    }\n\n    done = waitpid(pid2, &status, 0);\n    if (done == -1) {\n        perror(\"waitpid\");\n    } else {\n        report(done, status);\n    }\n\n    return 0;\n}\n```\n\n**Points to notice**\n\n- `fork()` returns 0 in the child and the child's PID in the parent; both children continue after their own `fork`, so the child branches must not fall through into the parent code and call `fork()` again.\n- `execlp(\"ls\", \"ls\", \"-l\", (char *)NULL)` replaces the child's program image with `ls` found on `PATH`. The argument list must end with a null pointer; the first `\"ls\"` is `argv[0]`.\n- `execlp` only returns on failure. `perror` writes the reason to stderr and `_exit(127)` ends the child with a conventional \"command not found\" status.\n- `waitpid(pid, &status, 0)` returns the PID of the reaped child, or -1 on error. The status must be interpreted with macros: `WIFEXITED` then `WEXITSTATUS` gives 0 for child 1 (if `ls` succeeded) and 3 for child 2. If a child is killed by a signal, `WIFSIGNALED` is true and `WTERMSIG` gives the signal number.\n- `_exit` is used instead of `exit` after a failed exec because `exit` flushes stdio buffers that the child inherited from the parent; flushing them in both processes would duplicate buffered output. `_exit` terminates immediately without flushing.\n\n**If the parent exits first**\n\nThe children become orphans and are adopted by init (PID 1) or by systemd's user instance, which waits for them and collects their exit status. They are not killed merely because the parent exited. Conversely, if the parent stays alive and never waits, exited children remain zombies until the parent waits or exits. A child that keeps running after the parent dies is an orphan, not a zombie.\n",
+          "markingPoints": [
+            "Award 2 marks for two `fork()` calls with correct child branches and `execlp(\"ls\", \"ls\", \"-l\", (char *)NULL)` plus 127 on failure.",
+            "Award 2 marks for `waitpid` on each child and printing the child PID.",
+            "Award 2 marks for correct use of `WIFEXITED`, `WEXITSTATUS`, `WIFSIGNALED` and `WTERMSIG` (status 3 reported for child 2).",
+            "Award 2 marks for explaining orphan adoption by init/systemd and why `_exit` avoids flushing inherited stdio buffers."
+          ]
+        },
+        {
+          "id": "d05",
+          "type": "written",
+          "marks": 8,
+          "topic": "Signals and clean termination",
+          "prompt": "Write a C program that:\n- installs one handler for both `SIGINT` and `SIGTERM` using `sigaction()`;\n- records the request in a flag declared `static volatile sig_atomic_t`;\n- waits until the flag is set, then prints `cleaning up` and exits with status 0.\n\nExplain:\n1. why the handler must not call `printf` or `malloc`;\n2. what `volatile sig_atomic_t` guarantees;\n3. what `SA_RESTART` changes;\n4. how a parent process can send `SIGTERM` to this program, and how the program would distinguish which signal arrived if it wanted to.",
+          "modelAnswer": "```c\n#include <signal.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <unistd.h>\n\nstatic volatile sig_atomic_t stop_requested = 0;\n\nstatic void on_signal(int signo)\n{\n    (void)signo;\n    stop_requested = 1;\n}\n\nint main(void)\n{\n    struct sigaction sa;\n\n    sa.sa_handler = on_signal;\n    sigemptyset(&sa.sa_mask);\n    sa.sa_flags = 0;\n\n    if (sigaction(SIGINT, &sa, NULL) == -1 ||\n        sigaction(SIGTERM, &sa, NULL) == -1) {\n        perror(\"sigaction\");\n        return 1;\n    }\n\n    while (!stop_requested) {\n        pause();   /* sleep until a signal arrives; returns -1/EINTR */\n    }\n\n    puts(\"cleaning up\");\n    return 0;\n}\n```\n\n`sa.sa_mask` lists signals blocked while the handler runs; an empty set is fine for a handler that only sets a flag. Installing the same `struct sigaction` for `SIGINT` and `SIGTERM` means Ctrl+C and `kill` both request a clean stop. `SIGKILL` cannot be caught, so it remains the last resort.\n\n**1. Async-signal-safe functions only**\n\nA signal handler runs asynchronously in the middle of whatever the program was doing. It could interrupt `malloc` while the heap lock is held, or `printf` while the stdio lock is held; calling `printf` or `malloc` from the handler would then deadlock or corrupt state. Only async-signal-safe functions are permitted, such as `write(2)`, `_exit(2)` and simple assignments to `volatile sig_atomic_t` variables. The handler therefore sets the flag and returns; the main loop performs the cleanup.\n\n**2. `volatile sig_atomic_t`**\n\n`volatile` stops the compiler from keeping the variable in a register or caching it across loop iterations, because the compiler cannot know the signal handler modifies it. `sig_atomic_t` is an integer type whose reads and writes are atomic with respect to signals, so a read in main cannot observe a half-written value. Using a plain `int` risks an infinite loop under optimisation; using a larger type such as `long long` is not guaranteed atomic on every platform.\n\n**3. `SA_RESTART`**\n\nBy default, when a signal handler runs, some blocking system calls (such as `read`, `write` or `accept`) return -1 with `errno == EINTR`. With `SA_RESTART`, the kernel transparently restarts many of those interrupted calls after the handler returns. That can be convenient for I/O loops, but it means code must still check for `EINTR` where the call is not restartable. `pause()` is not restarted by `SA_RESTART`; it always returns after a signal. Setting `sa_flags = 0` makes the interruption explicit. A race exists if the signal arrives between testing the flag and calling `pause()`; production code blocks the signals with `sigprocmask` and uses `sigsuspend` (or a self-pipe) to avoid losing the wakeup.\n\n**4. Sending `SIGTERM`**\n\nThe parent knows the child's PID from `fork()`, so it calls `kill(pid, SIGTERM)`, or from a shell you run `kill -TERM <pid>` (same as `kill <pid>`). `kill` returns 0 on success and -1 with `errno` such as `ESRCH` (no such process) or `EPERM` (not permitted). If the program needs to know which signal arrived, it can store the signal number: `static volatile sig_atomic_t got = 0;` and in the handler `got = signo;`, then test `got == SIGTERM` versus `got == SIGINT` in main. It can then choose different exit codes, for example 143 for SIGTERM and 130 for SIGINT.\n",
+          "markingPoints": [
+            "Award 2 marks for installing `sigaction()` for SIGINT and SIGTERM with a handler that only sets the flag.",
+            "Award 2 marks for the `static volatile sig_atomic_t` flag, the wait loop (`pause()` or equivalent), and printing `cleaning up` on exit.",
+            "Award 2 marks for explaining async-signal safety (deadlock risk with printf/malloc) and what `volatile sig_atomic_t` guarantees.",
+            "Award 2 marks for explaining `SA_RESTART`/EINTR and how the parent sends SIGTERM with `kill(pid, SIGTERM)` (plus storing `signo` to distinguish signals)."
+          ]
+        }
+      ]
+    }
+  ]
+}

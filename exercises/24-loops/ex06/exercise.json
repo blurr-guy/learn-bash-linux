@@ -1,0 +1,20 @@
+{
+  "id": "24-loops/ex06",
+  "num": 6,
+  "title": "Collatz sequence length",
+  "difficulty": "Challenge",
+  "minutes": 7,
+  "prompt": "Write a script `collatz.sh N` that prints the Collatz sequence starting at N on one line, numbers separated by single spaces. For a number n: if n is even replace it with n/2; if odd and greater than 1 replace it with 3n+1. Stop when the value reaches 1 (include it). Print a second line `steps=<number of transitions>`. N must be a decimal integer from 1 to 1000000 (leading zeros allowed); otherwise print `usage: collatz.sh N` on stderr and exit 2 with no stdout.",
+  "requirements": [
+    "N=1 prints `1` followed by `steps=0`.",
+    "Each transition is counted; N=6 prints `6 3 10 5 16 8 4 2 1` and `steps=8`.",
+    "Non-integers, zero, values over 1000000, extra arguments or missing arguments exit 2 with usage and no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1`, digits only, then `n=$((10#$1))` and range 1..1000000.",
+    "Print the first number without a newline, loop while `n -gt 1`, and print each new value prefixed by a space.",
+    "For the update use `if (( n % 2 == 0 )); then n=$((n / 2)); else n=$((3 * n + 1)); fi`, incrementing steps each time."
+  ],
+  "solution_explanation": "Keeping the sequence on one line requires printing spaces before subsequent numbers. Arithmetic `(( ))` handles the parity test and recurrence directly, and validation before printing prevents partial output for bad input."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "16-path-environment-and-packages/ex04",
+  "num": 4,
+  "title": "PATH shadowing report",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `shadow.sh SEARCHPATH COMMAND` that scans the non-empty colon-separated directories in SEARCHPATH from left to right. Number the non-empty directories from 1 in order. For every directory containing an executable regular file named COMMAND, print `<index> <dir>/<COMMAND>` (using the directory text as written in SEARCHPATH). After all matches print `winner=<dir>` for the first match. If there are no matches print only `not-found <COMMAND>` and exit 1. Wrong argument count prints `usage: shadow.sh SEARCHPATH COMMAND` on stderr and exits 2; empty COMMAND or a COMMAND containing `/` prints `shadow.sh: bad command: <COMMAND>` on stderr and exits 2.",
+  "requirements": [
+    "All executable matches are listed in PATH order using sequential indexes among non-empty entries, followed by winner.",
+    "Non-executable files, directories named COMMAND and empty entries are ignored and do not increase the index.",
+    "No matches print only not-found and exit 1; bad COMMAND or wrong argument count exit 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments and `$2` first.",
+    "Split `SEARCHPATH` into an array; increment the index only for non-empty entries.",
+    "Track the first match in `winner`; test `-f` and `-x`, print each match with printf, then print winner or not-found."
+  ],
+  "solution_explanation": "The sequential index reflects how many non-empty PATH entries have been examined, and testing `-f` plus `-x` matches the shell's executable-file rule. Collecting matches and winner in one pass avoids scanning twice."
+}

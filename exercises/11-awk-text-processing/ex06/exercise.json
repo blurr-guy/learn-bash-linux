@@ -1,0 +1,21 @@
+{
+  "id": "11-awk-text-processing/ex06",
+  "num": 6,
+  "title": "Payroll report with a quarantine file",
+  "difficulty": "Challenge",
+  "minutes": 20,
+  "prompt": "Combine validation and reporting in one awk script. `employees.csv` has the header `id,name,department,salary,start_date` and then a deliberately messy set of rows: some names contain quoted commas (`2,\"Doe, Jane\",...`, `7,\"Singh, Ankit\",...`, `13,\"D'Souza, Maria\",...`) and there is a blank line.\n\nYour script must:\n\n1. Skip the header and skip blank lines.\n2. Treat any remaining row as **rejected** if it does not have exactly 5 comma-separated fields or if field 4 is not all digits. Append every rejected raw line, unchanged, to a file named `rejects.txt` in the current directory (in input order).\n3. For valid rows, accumulate head-count and salary per department and overall.\n4. Print a department report in alphabetical order, then a `TOTAL` line, then the highest-paid valid employee as `TOP <name> <salary>`.\n\nExact standard output:\n\n```text\nEngineering 5 355500\nFinance 3 175000\nHR 1 47000\nMarketing 1 52000\nSupport 2 85500\nTOTAL 12 715000\nTOP Vikram Joshi 81000\n```\n\nExact contents of `rejects.txt` (three lines, newline at the end):\n\n```text\n2,\"Doe, Jane\",Marketing,58000,2020-11-03\n7,\"Singh, Ankit\",Engineering,75000,2017-05-30\n13,\"D'Souza, Maria\",HR,49000,2020-10-22\n```",
+  "requirements": [
+    "Use awk to validate each non-header row: `NF != 5` or `$4 !~ /^[0-9]+$/` means rejected.",
+    "Skip blank lines without writing them to `rejects.txt`; write each rejected non-blank row verbatim to `rejects.txt` with awk output redirection (`print > \"rejects.txt\"`).",
+    "Compute per-department count and salary sum, the grand total and count, and the top salary with its employee name from valid rows only.",
+    "Print the five departments in alphabetical order (Engineering, Finance, HR, Marketing, Support), then `TOTAL <count> <sum>`, then `TOP <name> <salary>`; write nothing to standard error."
+  ],
+  "fixtures": ["employees.csv"],
+  "hints": [
+    "Read the header with `NR == 1 { next }` and blank lines with `NF == 0 { next }`. Then a single condition `NF != 5 || $4 !~ /^[0-9]+$/` catches every remaining bad row.",
+    "Inside the reject branch use `print > \"rejects.txt\"; next`. For valid rows remember `sum[$3] += $4`, `cnt[$3]++`, `total += $4`, `n++`, and track the top earner with `if ($4 > max) { max = $4; who = $2 }`.",
+    "In `END`, loop over `split(\"Engineering Finance HR Marketing Support\", order)` to print departments in alphabetical order. Remember the top row needs the name from `$2`, which still contains a space (`Vikram Joshi`) — print it with `%s %d`."
+  ],
+  "solution_explanation": "After skipping the header and the blank line, rows whose field count is not 5 (the three quoted-comma rows) are written verbatim to rejects.txt and skipped. The 12 valid rows feed associative arrays keyed by department, the grand totals, and a running maximum on salary. In END the explicit alphabetical order array makes the report deterministic, followed by TOTAL and TOP. The checker compares stdout with expected/11-awk-text-processing/ex06.out and rejects.txt with the three exact malformed rows."
+}

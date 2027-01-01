@@ -1,0 +1,20 @@
+{
+  "id": "13-processes-and-jobs/ex04",
+  "num": 4,
+  "title": "Process table snapshot report",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `proc-report.sh FILE PID` that reads a whitespace-separated process table with header columns `user pid ppid state comm` and prints information about the process PID:\n\n- If PID does not appear as a process: print `missing <PID>` and exit 1.\n- Otherwise print `process <pid> <comm> state=<state> parent=<ppid>`.\n- Then print `children=<N>` followed by one line `<child-pid> <child-comm>` for each direct child (ppid equals PID) sorted numerically by child PID; if none, print `children=0` only.\n\nHeader line is always skipped. Wrong argument count prints `usage: proc-report.sh FILE PID` on stderr and exit 2; unreadable FILE prints `proc-report.sh: cannot read: <FILE>` on stderr and exit 1.",
+  "requirements": [
+    "The target line and its parent are reported from the matching row.",
+    "Children are only rows whose ppid equals PID, sorted by numeric PID; none prints only `children=0`.",
+    "Missing PID exits 1 with `missing <PID>`; missing file exits 1 with the file message; usage exits 2."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate arguments and the file before running awk.",
+    "In awk, do two passes: first store rows and capture target; then print the target and scan for `$3 == pid` children, piping child lines to `sort -n` (or sort inside awk via a simple selection).",
+    "Simpler: awk prints target and a marker section; collect children into an awk array, sort with `asorti` unavailable in mawk, so output children then `LC_ALL=C sort -n` in a shell pipeline."
+  ],
+  "solution_explanation": "The target row supplies comm, state and parent. A second awk pass (or the same program storing children in an array printed unsorted) emits children only when their ppid matches; piping those `pid comm` lines to numeric sort gives deterministic order. The count is the number of printed child lines."
+}

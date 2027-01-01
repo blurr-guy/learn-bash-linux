@@ -1,0 +1,74 @@
+{
+  "id": 1,
+  "slug": "c1-backup-rotation-logging",
+  "title": "Backup with Rotation and Logging",
+  "summary": "Build a defensive nightly backup job that creates timestamped archives, rotates only its own files, and keeps an audit log.",
+  "scenario": "A shared lab machine needs a trustworthy nightly copy of project documents, configuration and a small database. Previous attempts left partial archives, deleted unrelated files during cleanup, and produced no usable audit trail. You will build a backup script that is atomic, observable and safe to run from cron.",
+  "level": "Intermediate",
+  "minutes": 120,
+  "modules": [
+    "14-archives-and-transfer",
+    "19-first-script",
+    "27-exit-codes-and-traps",
+    "30-script-safety-and-style"
+  ],
+  "brief": "brief.md",
+  "starterDir": "starter",
+  "starter": [
+    "backup.sh",
+    "config/backup.conf",
+    "sample-src/docs/readme.txt",
+    "sample-src/config/settings.conf",
+    "sample-src/db/seed.sql",
+    "sample-src/cache/thumb.tmp"
+  ],
+  "deliverables": [
+    "backup.sh — executable Bash program implementing the full CLI, atomic archive creation, logging and rotation",
+    "config/backup.conf — documented defaults that the script may source, with command-line options taking precedence",
+    "README.md — operating notes and a reproducible restore test with its expected result"
+  ],
+  "checklist": [
+    "backup.sh is executable, uses #!/usr/bin/env bash, and passes bash -n and ShellCheck.",
+    "--help exits 0 and documents every option, default and exit code.",
+    "A default run creates a valid backup-YYYYMMDD-HHMMSS.tar.gz containing docs, config and db but no cache or *.tmp entries.",
+    "The archive is written through a .part file and no .part file remains after a successful run.",
+    "A missing source or unwritable destination exits 2, prints a clear stderr message and leaves no published archive.",
+    "Three runs with --keep 2 retain the two newest matching archives and leave an unrelated file in the destination untouched.",
+    "backups/backup.log records the start, included file count, archive name and size, rotation actions and errors with timestamps.",
+    "Source and destination paths containing spaces work, including the restore test.",
+    "--dry-run prints the planned archive and rotation without creating, deleting or logging anything.",
+    "README.md contains a restore test that was actually run and reproduces the source minus the excluded paths."
+  ],
+  "rubric": [
+    {
+      "criterion": "Core backup behaviour",
+      "weight": 30,
+      "detail": "Correct timestamped archive name, correct contents, default and custom exclusions, included-file count and summary on a normal run."
+    },
+    {
+      "criterion": "Safety and atomicity",
+      "weight": 20,
+      "detail": "Uses a .part file, renames only on success, cleans up on failure with a trap, never overwrites and never deletes files it does not recognise as its own archives."
+    },
+    {
+      "criterion": "Rotation and logging",
+      "weight": 20,
+      "detail": "Keeps exactly the newest N matching archives, leaves unrelated files alone, and logs start, counts, archive details, rotation actions and errors with timestamps."
+    },
+    {
+      "criterion": "CLI and validation",
+      "weight": 15,
+      "detail": "All documented options and defaults work; invalid options, missing values and bad keep counts exit 1; runtime failures exit 2 with stderr messages."
+    },
+    {
+      "criterion": "Robustness and style",
+      "weight": 10,
+      "detail": "Quoted expansions, spaces in paths, operation from any current directory, ShellCheck-clean code and a readable structure with small functions."
+    },
+    {
+      "criterion": "Restore documentation",
+      "weight": 5,
+      "detail": "README.md gives a concrete, reproducible restore test with the exact commands and the expected comparison result."
+    }
+  ]
+}

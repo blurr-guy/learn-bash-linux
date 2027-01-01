@@ -1,0 +1,110 @@
+{
+  "module": "20-variables-and-expansion",
+  "title": "Variables and Expansion — Quiz",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "mcq",
+      "topic": "assignment",
+      "prompt": "Which line correctly assigns the text `hello world` to variable `msg`?",
+      "options": [
+        "msg = 'hello world'",
+        "msg='hello world'",
+        "msg='hello world' ; export msg=1",
+        "set msg=hello world"
+      ],
+      "answer": 1,
+      "explanation": "No spaces around `=`; single quotes preserve the space as one value."
+    },
+    {
+      "id": "q02",
+      "type": "mcq",
+      "topic": "quoting",
+      "prompt": "What does `printf '<%s>\\n' $x` print when `x='a  b'`?",
+      "options": [
+        "<a  b>",
+        "<a>\\n<b>",
+        "<a><b>",
+        "<a b>"
+      ],
+      "answer": 1,
+      "explanation": "Unquoted expansion is word-split on spaces, producing two arguments; printf repeats the format for each."
+    },
+    {
+      "id": "q03",
+      "type": "truefalse",
+      "topic": "export",
+      "prompt": "A variable set with `X=1` inside `( ... )` is still `1` after the subshell ends.",
+      "answer": false,
+      "explanation": "The subshell gets a copy; its assignments disappear when it exits."
+    },
+    {
+      "id": "q04",
+      "type": "output",
+      "topic": "arithmetic",
+      "prompt": "What does `echo $(( 010 + 16#10 ))` print?",
+      "accept": [
+        "24",
+        "24\\n"
+      ],
+      "explanation": "010 is octal 8 and 16#10 is hex 16, so the sum is 24."
+    },
+    {
+      "id": "q05",
+      "type": "fill",
+      "topic": "special",
+      "prompt": "Which variable holds the exit status of the last command?",
+      "accept": [
+        "$?",
+        "?",
+        "$status"
+      ],
+      "explanation": "`$?` is updated after each command and read with `$?`."
+    },
+    {
+      "id": "q06",
+      "type": "mcq",
+      "topic": "command substitution",
+      "prompt": "Which statement about `out=$(printf 'a\\n\\n')` is true?",
+      "options": [
+        "out contains `a` plus one trailing newline",
+        "out is exactly `a`, trailing newlines removed",
+        "out contains a literal $()",
+        "The command runs in the current shell and changes parent variables"
+      ],
+      "answer": 1,
+      "explanation": "Command substitution strips all trailing newlines and runs in a subshell."
+    },
+    {
+      "id": "q07",
+      "type": "multi",
+      "topic": "expansion",
+      "prompt": "Which practices prevent word-splitting bugs? Select all that apply.",
+      "options": [
+        "Quote variables: `\"$name\"`",
+        "Quote the array/list expansion: `\"$@\"`",
+        "Use `\"$@\"` instead of `$*` in a loop",
+        "Leave expansions unquoted when values come from users"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Quoting expansions stops splitting and globbing; `\"$@\"` preserves each argument separately. Trusting user text unquoted is unsafe."
+    },
+    {
+      "id": "q08",
+      "type": "order",
+      "topic": "Command line processing",
+      "prompt": "Put the steps Bash performs on a simple command line in order.",
+      "items": [
+        "Tokenise and parse the line",
+        "Expand variables, command substitution and arithmetic",
+        "Perform word splitting and pathname expansion on unquoted results",
+        "Execute the resulting command with its arguments"
+      ],
+      "explanation": "Expansion happens after parsing, then unquoted expansions split into words and globs before execution."
+    }
+  ]
+}

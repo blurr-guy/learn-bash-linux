@@ -1,0 +1,20 @@
+{
+  "id": "32-networking-from-scripts/ex04",
+  "num": 4,
+  "title": "Bounded retry fetcher",
+  "difficulty": "Hard",
+  "minutes": 7,
+  "prompt": "Write a script `retry-fetch.sh SOURCE DEST MAX` that makes up to MAX attempts (decimal integer 1–5, leading zeros allowed) to fetch valid JSON from SOURCE into DEST. SOURCE is handled like `fetch-source.sh` (explicit URL with `://` or local path made into a `file://` URL from `$PWD`). Each attempt runs `curl -fsS --connect-timeout 3 --max-time 5` into a temporary file in DEST's directory and then validates it with `jq empty`; validation must succeed for the attempt to count as successful. On each failed attempt print `attempt=<n> failed` on stderr. On success move the temporary file to DEST (replacing it), print `attempts=<n> bytes=<byte count>` on stdout and exit 0. If all attempts fail, leave any existing DEST untouched, print `retry-fetch.sh: failed after <MAX> attempts: <SOURCE>` on stderr, and exit 1 with no stdout (the per-attempt lines are also on stderr). Wrong argument count, empty SOURCE/DEST or invalid MAX prints `usage: retry-fetch.sh SOURCE DEST MAX` on stderr and exits 2. If DEST cannot be written (missing parent or DEST is a directory) print `retry-fetch.sh: cannot write: <DEST>` on stderr and exit 1 with no stdout. Temporary files must be removed by an EXIT trap; produce no stdout on failure.",
+  "requirements": [
+    "Valid JSON succeeds on the first attempt with `attempts=1` and exact byte count; MAX with leading zeros is accepted.",
+    "Invalid JSON or a missing source prints one `attempt=<n> failed` line per attempt plus the final failure line, exits 1 with empty stdout, removes temp files, and does not create or modify DEST.",
+    "Missing parent directory and directory DEST exit 1 with the cannot-write message; invalid MAX (0, 6, non-numeric) and wrong argument counts exit 2 with usage."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 3`, non-empty SOURCE/DEST, `[[ $max_raw =~ ^[0-9]+$ ]]`, and range `max=$((10#$max_raw))` 1..5. Validate destination parent with `dirname -- \"$dest\"` and `[ ! -d \"$dest\" ]`.",
+    "Convert URL with a `case`; create `tmp=$(mktemp \"$dir/.retry.XXXXXX\")` and `trap 'rm -f -- \"$tmp\"' EXIT`.",
+    "Loop `for ((i = 1; i <= max; i++)); do if curl ... -o \"$tmp\" \"$url\" 2>/dev/null && jq empty \"$tmp\" >/dev/null 2>&1; then bytes=...; mv -f -- \"$tmp\" \"$dest\"; printf 'attempts=%d bytes=%d\\n' \"$i\" \"$bytes\"; exit 0; fi; printf 'attempt=%d failed\\n' \"$i\" >&2; done`; after the loop print the failure line and exit 1."
+  ],
+  "solution_explanation": "Keeping a single temp file and overwriting it on every attempt avoids partial files in DEST. The `&&` between curl and `jq empty` means an attempt succeeds only when both transfer and JSON validation pass, and exiting immediately on success avoids extra attempts. The final error after the loop reports the exact bound so callers know retries were exhaustive."
+}

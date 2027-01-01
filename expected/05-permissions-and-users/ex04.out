@@ -1,0 +1,7 @@
+world-writable:
+audit/open.txt
+audit/shared
+special:
+audit/helper
+audit/runner
+audit/shared

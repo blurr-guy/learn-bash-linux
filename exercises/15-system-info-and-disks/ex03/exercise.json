@@ -1,0 +1,20 @@
+{
+  "id": "15-system-info-and-disks/ex03",
+  "num": 3,
+  "title": "Memory and swap summary from free output",
+  "difficulty": "Medium",
+  "minutes": 7,
+  "prompt": "Write a script `mem-report.sh` that reads `free -m`-style output from stdin and prints `mem=<used>/<total> swap=<used>/<total>` using fields 3 and 2 of the `Mem:` line and the `Swap:` line. If Swap line is missing use 0/0. Exit 0. With any arguments print `usage: mem-report.sh` on stderr and exit 2.",
+  "requirements": [
+    "The summary uses Mem used/total and Swap used/total from columns 2 and 3.",
+    "A missing Swap line reports swap=0/0; empty input prints mem=0/0 swap=0/0.",
+    "Arguments exit 2 with usage; no stderr otherwise."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 0` first.",
+    "In awk, when `$1 == \"Mem:\"` store total/used; when `$1 == \"Swap:\"` store swap values.",
+    "Print the single summary in END with defaults 0 for unset values."
+  ],
+  "solution_explanation": "awk remembers the first matching lines and defers printing to `END`, so missing lines simply retain zero defaults. One summary line is emitted regardless of whitespace in the input."
+}

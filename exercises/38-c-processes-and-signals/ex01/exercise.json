@@ -1,0 +1,20 @@
+{
+  "id": "38-c-processes-and-signals/ex01",
+  "num": 1,
+  "title": "Child exit status",
+  "difficulty": "Easy",
+  "minutes": 7,
+  "prompt": "Write a script `child-status.sh N` that validates N as a decimal integer from 0 to 255 (leading zeros allowed, canonical value printed) and compiles a C program that forks one child. The child must terminate immediately with `_exit(N)` and print nothing. The parent must wait for the child with `waitpid`, verify it exited normally, print `child-exited=1 child-status=<N>` using the canonical N, and exit 0. Wrong argument count, empty or non-numeric input, negative values or values above 255 print `usage: child-status.sh N` on stderr and exit 2 with no stdout. Compile with `gcc -std=c11 -Wall -Wextra -Werror` in a temporary directory cleaned on exit.",
+  "requirements": [
+    "N=0 prints `child-exited=1 child-status=0`, N=7 prints `child-exited=1 child-status=7`, and N=255 prints `child-exited=1 child-status=255`.",
+    "Leading zeros such as 042 are accepted and printed canonically as `child-status=42`.",
+    "Values 256 and above, negatives, non-numeric input and missing arguments print usage on stderr with exit 2 and no stdout."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate `$# -eq 1` and match `^0*([0-9]{1,3})$`; compute `n=$((10#${BASH_REMATCH[1]}))` and reject if `n > 255`.",
+    "Create `tmp=$(mktemp -d)` with an EXIT trap. Write a C program that reads `argv[1]` with `atoi`, calls `fork()`, and in the child calls `_exit(code)`.",
+    "In the parent loop on `waitpid(pid, &status, 0)` for `EINTR`, then print `child-exited=%d child-status=%d\\n` using `WIFEXITED(status)` and `WEXITSTATUS(status)`. Run the compiled binary with canonical N."
+  ],
+  "solution_explanation": "Passing the validated number to the compiled program via `argv` avoids generating C source for each value. The child uses `_exit` rather than `exit` so no inherited stdio buffers are flushed and the child produces no output. The parent extracts the status with the portable `WIFEXITED`/`WEXITSTATUS` macros, and the wrapper's own exit status remains 0 even when the child exits with a non-zero code."
+}

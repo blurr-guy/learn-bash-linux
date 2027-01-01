@@ -1,0 +1,20 @@
+{
+  "id": "04-globbing-and-quoting/ex06",
+  "num": 6,
+  "title": "Rename an extension recursively without clobbering",
+  "difficulty": "Challenge",
+  "minutes": 16,
+  "prompt": "Write a script `rename-ext.sh DIR OLDEXT NEWEXT` that recursively renames regular files ending in `.OLDEXT` to end in `.NEWEXT`.\n\n- Work on every regular file at any depth below DIR (skip symlinks and directories). Match names ending exactly with `.OLDEXT`.\n- Process files in ascending byte order of their full path (LC_ALL=C).\n- If the destination path already exists (checked with `-e` or `-L`), do not overwrite it: print `skip <from>: <to> exists` on stderr, leave both files untouched, and increment the skipped count.\n- Otherwise rename with `mv --` and print `renamed <from> -> <to>` on stdout, incrementing the renamed count.\n- After all files, print `renamed=<R> skipped=<S>` on stdout.\n- Validate: wrong argument count prints `usage: rename-ext.sh DIR OLDEXT NEWEXT` on stderr and exits 2. An empty OLDEXT or NEWEXT, or one containing `/`, prints `rename-ext.sh: bad extension: <EXT>` on stderr and exits 2. DIR missing or not a directory prints `rename-ext.sh: not a directory: <DIR>` on stderr and exits 1.",
+  "requirements": [
+    "Every matching regular file gets the new suffix and prints a `renamed` line; non-matching files are untouched.",
+    "Existing destinations are never overwritten: a `skip` line goes to stderr and the counts reflect it.",
+    "The final stdout line is `renamed=R skipped=S`; bad extensions exit 2, a missing directory exits 1."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Validate the three arguments, both extensions and the directory before scanning.",
+    "Use `find \"$dir\" -type f -print0 | LC_ALL=C sort -z` with `read -r -d ''`; test the suffix with `[[ \"$name\" == *.\"$old\" ]]` or a parameter-expansion comparison.",
+    "Build `dest=\"${f%.$old}.$new\"`; test `[ -e \"$dest\" ] || [ -L \"$dest\" ]` before `mv -- \"$f\" \"$dest\"`, keeping counters in the shell."
+  ],
+  "solution_explanation": "Processing sorted NUL-delimited find output makes results deterministic and immune to spaces and unusual characters. `${f%.$old}` strips only a matching suffix, and the existence check with `-e`/`-L` protects both regular files and symlinks (including dangling ones) from being clobbered. Counters printed at the end summarise the run."
+}

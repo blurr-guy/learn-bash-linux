@@ -1,0 +1,20 @@
+{
+  "id": "01-unix-shell-and-help/ex02",
+  "num": 2,
+  "title": "Say it exactly: quoting with echo",
+  "difficulty": "Easy",
+  "minutes": 5,
+  "prompt": "`echo` prints its arguments separated by single spaces. That means the shell's splitting of your line is part of the result: unquoted runs of spaces collapse, while a quoted string keeps every space.\n\nWrite a script that prints these three lines **exactly**:\n\n```text\nUnix\n  Bash\nBash  is  fun\n```\n\nLine 2 starts with two spaces. Line 3 has two spaces between `Bash` and `is`, and two spaces between `is` and `fun`.",
+  "requirements": [
+    "Use `echo` to produce the output.",
+    "Print exactly three lines: `Unix`, then two spaces followed by `Bash`, then `Bash  is  fun`.",
+    "Preserve every space — no tabs, no trailing spaces, no extra blank lines."
+  ],
+  "fixtures": [],
+  "hints": [
+    "Without quotes, `echo a    b` collapses the run of spaces to one. You need the whole line to reach `echo` as a single argument.",
+    "Double quotes keep spaces: `echo \"  Bash\"` prints two spaces and then `Bash`. Single quotes would work too because there are no variables to expand.",
+    "Write three `echo` commands: `echo \"Unix\"`, `echo \"  Bash\"`, and `echo \"Bash  is  fun\"`. Check the number of spaces in the third one carefully."
+  ],
+  "solution_explanation": "Each line is one double-quoted argument, so the shell performs no word splitting on it and `echo` prints it exactly as written, leading and repeated spaces included."
+}

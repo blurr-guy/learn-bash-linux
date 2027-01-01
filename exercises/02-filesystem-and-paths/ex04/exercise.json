@@ -1,0 +1,21 @@
+{
+  "id": "02-filesystem-and-paths/ex04",
+  "num": 4,
+  "title": "The flag detective",
+  "difficulty": "Hard",
+  "minutes": 12,
+  "prompt": "The fixture `fakefs/` contains a `logs/` directory whose four files have different sizes. Write a script that uses `ls` flags to answer five questions and prints this exact report:\n\n```text\nlargest: <largest file in fakefs/logs>\nsmallest: <smallest file in fakefs/logs>\nreverse:\n<all entries of fakefs/logs in reverse alphabetical order, one per line>\nclassified:\n<all entries of fakefs, one per line, with -F markers>\ncount: <number of entries in fakefs/logs>\n```\n\nWork from inside `fakefs`, and do not hard-code any filename or count — let `ls` compute them.",
+  "requirements": [
+    "Start with `export LC_ALL=C` so ordering is reproducible.",
+    "Use `ls -1S` (largest first) and `ls -1Sr` (smallest first) on `logs` to find the largest and smallest names.",
+    "Use `ls -1r logs` for the `reverse:` section and `ls -1F` for the `classified:` section.",
+    "Compute the count with `ls -1 logs | wc -l` and print it as `count: N`."
+  ],
+  "fixtures": ["fakefs"],
+  "hints": [
+    "`ls -S` sorts largest first and `-r` reverses a sort, so `ls -1Sr logs` puts the smallest file at the top. `head -n 1` keeps only the first line.",
+    "For the sections with several lines, print the heading with `echo 'reverse:'` and let the `ls` command print the lines directly underneath.",
+    "The five pieces are: `echo \"largest: $(ls -1S logs | head -n 1)\"`, the same with `-1Sr` for smallest, `ls -1r logs`, `ls -1F`, and `echo \"count: $(ls -1 logs | wc -l)\"`."
+  ],
+  "solution_explanation": "With sizes 120, 77, 70 and 27 bytes, `ls -1S logs` puts `error.log` first and `ls -1Sr logs` puts `run.log` first. `ls -1r logs` reverses the default name sort. `ls -1F` marks directories with `/` and leaves `README.md` unmarked. `wc -l` counts the four lines of `ls -1 logs`. The checker compares the complete report with the expected file."
+}

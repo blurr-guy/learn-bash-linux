@@ -1,0 +1,46 @@
+{
+  "id": "37-c-libraries-and-gdb",
+  "num": 37,
+  "part": "C",
+  "title": "C Libraries, Linking and Debugging",
+  "tagline": "Build static archives and versioned shared libraries, inspect symbols and dependencies with nm/readelf/ldd, and debug with traces, sanitizers and gdb concepts.",
+  "level": "Advanced",
+  "minutes": 70,
+  "prerequisites": [
+    "35-c-projects-and-make",
+    "36-c-memory-management"
+  ],
+  "objectives": [
+    "Create and link static libraries with ar, -L and -l in the correct order.",
+    "Compile position-independent code and build versioned shared libraries with sonames.",
+    "Inspect object symbols and binary dependencies with nm, readelf and ldd.",
+    "Design library headers and APIs with clean symbol names and ABI-aware versioning.",
+    "Debug C programs with debug builds, conditional traces, sanitizers and essential gdb commands."
+  ],
+  "sections": [
+    {
+      "file": "01-static-libraries.md",
+      "title": "Static Libraries with ar"
+    },
+    {
+      "file": "02-shared-libraries.md",
+      "title": "Shared Libraries with -fPIC and -shared"
+    },
+    {
+      "file": "03-linking-and-inspection.md",
+      "title": "Link Resolution, Search Paths and Binary Inspection"
+    },
+    {
+      "file": "04-debugging-workflow.md",
+      "title": "Debug Builds, printf Trips and gdb"
+    },
+    {
+      "file": "05-library-api-design.md",
+      "title": "Library APIs, Symbols and ABI Stability"
+    },
+    {
+      "file": "06-mistakes-cheatsheet.md",
+      "title": "Common Mistakes, Cheat Sheet, and Checkpoint"
+    }
+  ]
+}
