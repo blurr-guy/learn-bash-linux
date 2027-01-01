@@ -1,4 +1,8 @@
-# Unix & Bash Lab
+<p align="center">
+  <img src="app/favicon.svg" alt="Unix & Bash Lab logo" width="80" height="80">
+</p>
+
+<h1 align="center">Unix &amp; Bash Lab</h1>
 
 An interactive, fully offline lab that takes you from **"what is a terminal?"** to **writing
 safe, well-tested automation scripts** — plus the C environment and process topics.
@@ -301,4 +305,4 @@ All data in `data/` is **fake**: documentation IP ranges only (`192.0.2.0/24`,
 MIT — see [`LICENSE`](LICENSE).
 
 Made with purpose ♡  
-by **Dhakad Labs**.
+by **Blurr Guy**.

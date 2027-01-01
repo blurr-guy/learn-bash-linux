@@ -139,7 +139,7 @@ Shortcuts are ignored while typing in an input, textarea or select.
 - **Settings** — theme choice, export progress as a `.json` download, import from file with
   validation, reset progress (with confirmation), sync terminal results, storage availability
   notice, and a **Support this project** card linking to GitHub. A shared `.site-footer` with
-  “Made with purpose ♡ / by Dhakad Labs” closes every page. The main `.wrap` is full-width (fluid gutters) and the root font size is slightly larger for readability.
+  “Made with purpose ♡ / by Blurr Guy” closes every page. The main `.wrap` is full-width (fluid gutters) and the root font size is slightly larger for readability.
 - **Reference / Cheat sheet / Glossary / Guide** — searchable command cards (synopsis, summary,
   example with copy, link to the teaching module); long-form printable pages rendered by the
   same Markdown renderer, with a print button and print-specific CSS.

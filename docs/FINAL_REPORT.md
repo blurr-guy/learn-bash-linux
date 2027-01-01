@@ -54,7 +54,7 @@ exercise page falls back to the `./check` terminal workflow and manual marking.
 - **Beginner onboarding.** `./start.sh` auto-prepares/repairs `workspace/` (with
   `--keep-answers` semantics), prints a short banner with the URL and stop hint, and opens the
   browser by default. No separate setup, checker, or reset step is required before learning.
-- **Branding and footer.** A visible **“Made with purpose ♡ / by Dhakad Labs”** footer closes every page (hidden in
+- **Branding and footer.** A visible **“Made with purpose ♡ / by Blurr Guy”** footer closes every page (hidden in
   print). All source-note, institution, exam-paper and programme-code references were removed
   from content, capstones, exams, manifest metadata, quizzes, docs and app copy. The separate
   `notes/` source folder was accidentally removed during that pass and has been restored
@@ -126,7 +126,7 @@ CDP pass for screenshots:
 - **Themes:** toggling to light sets `data-theme="light"`, the warm sand background `#E8D2A6`,
   and updates `meta[name="theme-color"]`; toggling back restores dark `#17120F`. Settings radio
   pills and the status-bar theme indicator stay in sync.
-- **Footer and sanitisation:** **“Made with purpose ♡ / by Dhakad Labs”** was present on 13 key routes (Home,
+- **Footer and sanitisation:** **“Made with purpose ♡ / by Blurr Guy”** was present on 13 key routes (Home,
   Modules, Module overview, Learn, Quiz, Exercises, Results, Reference, Capstones, Final exams,
   Settings, Cheat Sheet, Glossary). A text scan of those routes for removed source-note, institution,
   exam-paper and programme-code identifiers returned no hits.
@@ -183,7 +183,7 @@ progress stored in the browser's `localStorage`):
 | ![Search palette](screenshots/search.jpg) | **Quick search** — `Ctrl+K` palette showing mixed results for `trap` |
 | ![Lesson in warm sand light theme](screenshots/light-theme.jpg) | **Warm sand light theme** — lesson reader with TOC, section progress and callouts |
 | ![In-browser exercise editor and checker](screenshots/exercise-checker.jpg) | **In-browser checker** — exercise editor, **Run checker**, PASS output and automatic pass mark in the light theme |
-| ![Settings support card and footer](screenshots/settings-support.jpg) | **Settings & footer** — warm sand light theme, **Support this project** GitHub card and the “Made with purpose ♡ / by Dhakad Labs” footer |
+| ![Settings support card and footer](screenshots/settings-support.jpg) | **Settings & footer** — warm sand light theme, **Support this project** GitHub card and the “Made with purpose ♡ / by Blurr Guy” footer |
 | ![Mobile home](screenshots/mobile-home.jpg) | **Mobile (390 px)** — responsive Home layout in the light theme |
 
 Full-size files are in [`screenshots/`](screenshots/).
